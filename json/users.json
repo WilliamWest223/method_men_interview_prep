@@ -1,0 +1,90 @@
+)
+  "userId": "0",
+  "username": "codewarrior67",
+  "passwordHash": "298392910",
+  "email": "johndoe@email.sc.edu",
+  "dateOfBirth": "2004-05-15",
+  "status": "ACTIVE",
+  "createdAt": "2026-01-10",
+  "currentStreak": 5,
+  "longestStreak": 12,
+  "lastActivityDate": "2026-02-22",
+  "questionsPerDay": 3,
+  "currentProgress": 1,
+  "goalDate": "2026-12-31", 
+  "attemptedQuestions": {
+    "question1": 1,
+    "question2": 2
+  },
+  
+ "solutions": [
+    {
+      "solutionId": "solution1",
+      "author": {
+        "userId": "0",
+        "username": "codewarrior67"
+      },
+      "content": "public class QuestionNode { private Question question;  private QuestionNode next;...",
+      "codeFile": "LinkedListSolution.java",
+      "imagePath": "assets/images/sol1_diagram.png",
+      "submittedAt": "2026-02-22",
+      "timeSpent": 25,
+      "upvotes": 10,
+      "downvotes": 1,
+      "comments": []
+    }
+  ]
+  
+  "bookmarkedQuestions": [
+    {
+      "questionId": "question1",
+      "title": "Create a Linked List",
+      "difficulty": "Medium"
+    }
+  ]
+  "isAdmin": false
+}
+
+)
+  "userId": "1",
+  "username": "ILOVECOMPSCI",
+  "passwordHash": "8309283018",
+  "email": "janedoe@email.sc.edu",
+  "dateOfBirth": "2005-05-15",
+  "status": "ACTIVE",
+  "createdAt": "2026-01-17",
+  "currentStreak": 3,
+  "longestStreak": 8,
+  "lastActivityDate": "2026-02-15",
+  "questionsPerDay": 2,
+  "currentProgress": 4,
+  "goalDate": "2026-12-31", 
+  "attemptedQuestions": {
+    "question2": 2
+  },
+    "solutions": [
+      {
+        "solutionId": "solution2",
+        "author": {
+          "userId": "1",
+          "username": "ILOVECOMPSCI"
+        },
+        "content": "Built a recursive function for fibonacci number ",
+        "codeFile": "Solution.java",
+        "imagePath": "assets/images/solution2.JPG",
+        "submittedAt": "2026-02-15",
+        "timeSpent": 45,
+        "upvotes": 5,
+        "downvotes": 0,
+        "comments": []
+      }
+    ]
+  "bookmarkedQuestions": [
+    {
+      "questionId": "question2",
+      "title": "Recursive Function",
+      "difficulty": "Easy"
+    }
+  ]
+  "isAdmin": false
+ }
