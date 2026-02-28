@@ -4,6 +4,7 @@ import java.io.File;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.Objects;
 import java.util.UUID;
 
 /**
@@ -53,21 +54,98 @@ public class User {
         this.bookmarkedQuestions = bookmarkedQuestions;
     }
 
-    public boolean verifyPassword(String password) { return false; }
-    public boolean deleteAccount() { return false; }
-    public int updateStreak() { return 0; }
-    public int resetStreak() { return 0; }
-    public void incrementGoalProgress() {}
-    public void resetGoalProgress() {}
-    public boolean isGoalMet() { return false; }
-    public void attemptQuestion(Question question) {}
-    public void submitSolution(Question question, String content, String codeFile, String imagePath) {}
-    public void addBookmark(Question question) {}
-    public void removeBookmark(Question question) {}
-    public boolean isMatched() { return false; }
+    public boolean verifyPassword(String password) {
+        // TODO: Replace with BCrypt hashing
+        return Objects.equals(passwordHash, String.valueOf(password.hashCode()));
+    }
+
+    public boolean deleteAccount() {
+        this.accountStatus = AccountStatus.BANNED;
+        if (bookmarkedQuestions != null) bookmarkedQuestions.clear();
+        if (solutions != null) solutions.clear();
+        if (attemptedQuestions != null) attemptedQuestions.clear();
+        return true;
+    }
+
+    public int updateStreak() {
+        LocalDate today = LocalDate.now();
+        LocalDate yesterday = today.minusDays(1);
+
+        if (lastActivityDate == null) {
+            currentStreak = 1;
+        } else if (lastActivityDate.equals(yesterday)) {
+            currentStreak++;
+            if (currentStreak > longestStreak) {
+                longestStreak = currentStreak;
+            }
+        } else if (lastActivityDate.equals(today)) {
+            // already counted today, do nothing
+            return currentStreak;
+        } else {
+            // streak broken
+            currentStreak = 1;
+        }
+
+        lastActivityDate = today;
+        return currentStreak;
+    }
+
+    public int resetStreak() {
+        currentStreak = 0;
+        return currentStreak;
+    }
+
+    public void incrementGoalProgress() {
+        currentProgress++;
+    }
+
+    public void resetGoalProgress() {
+        currentProgress = 0;
+    }
+
+    public boolean isGoalMet() {
+        return currentProgress >= questionsPerDay;
+    }
+
+    public void attemptQuestion(Question question) {
+        if (attemptedQuestions == null) attemptedQuestions = new HashMap<>();
+        if (attemptedQuestions.containsKey(question)) {
+            attemptedQuestions.put(question, attemptedQuestions.get(question) + 1);
+        } else {
+            attemptedQuestions.put(question, 1);
+        }
+        incrementGoalProgress();
+        updateStreak();
+    }
+
+    public void submitSolution(Question question, String content, String codeFile, String imagePath) {
+        if (solutions == null) solutions = new ArrayList<>();
+        Solution solution = new Solution(question, this, content, codeFile, imagePath, 0);
+        solutions.add(solution);
+        question.addSolution(solution);
+    }
+
+    public void addBookmark(Question question) {
+        if (bookmarkedQuestions == null) bookmarkedQuestions = new ArrayList<>();
+        if (!bookmarkedQuestions.contains(question)) {
+            bookmarkedQuestions.add(question);
+        }
+    }
+
+    public void removeBookmark(Question question) {
+        if (bookmarkedQuestions != null) {
+            bookmarkedQuestions.remove(question);
+        }
+    }
+
+    public boolean isMatched() {
+        return this.userId != null && this.username != null;
+    }
 
     @Override
-    public String toString() { return null; }
+    public String toString() {
+        return "User{username='" + username + "', email='" + email + "', streak=" + currentStreak + ", status=" + accountStatus + "}";
+    }
 
     // Getters and Setters
     public UUID getUserId() { return userId; }

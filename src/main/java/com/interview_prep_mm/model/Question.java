@@ -99,10 +99,31 @@ public class Question {
     public void removeTag(String tag) {}
     public void addHint(String hint) {}
     public void addTopic(Topic topic) {}
-    public void addSolution(Solution solution) {}
-    public void removeSolution(Solution solution) {}
-    public void addComment(Comment comment) {}
-    public void removeComment(Comment comment) {}
+    public void addSolution(Solution solution) {
+        if (solutions == null) solutions = new ArrayList<>();
+        if (!solutions.contains(solution)) {
+            solutions.add(solution);
+        }
+    }
+
+    public void removeSolution(Solution solution) {
+        if (solutions != null) {
+            solutions.remove(solution);
+        }
+    }
+
+    public void addComment(Comment comment) {
+        if (comments == null) comments = new ArrayList<>();
+        if (!comments.contains(comment)) {
+            comments.add(comment);
+        }
+    }
+
+    public void removeComment(Comment comment) {
+        if (comments != null) {
+            comments.remove(comment);
+        }
+    }
     public void upvote() {}
     public void downvote() {}
     public int getVoteScore() { return 0; }
