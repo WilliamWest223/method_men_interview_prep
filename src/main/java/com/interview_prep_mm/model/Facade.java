@@ -1,11 +1,12 @@
 package com.interview_prep_mm.model;
 import java.util.ArrayList;
-
-
+/**
+ * @author Phoenix Toon
+ */
 public class Facade {
 
     private User currentUser;
-    
+
     private static Facade instance;
 
     private Facade() {}
