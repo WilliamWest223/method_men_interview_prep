@@ -1,0 +1,198 @@
+package com.interview_prep_mm.model;
+
+import java.io.File;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Objects;
+import java.util.UUID;
+
+/**
+ * User
+ * @author Will West
+ */
+public class User {
+
+    private UUID userId;
+    private String username;
+    private String passwordHash;
+    private String email;
+    private LocalDate dateOfBirth;
+    private LocalDate createdAt;
+    private int currentStreak;
+    private int longestStreak;
+    private LocalDate lastActivityDate;
+    private int questionsPerDay;
+    private int currentProgress;
+    private LocalDate goalDate;
+    private HashMap<Question, Integer> attemptedQuestions;
+    private ArrayList<Question> bookmarkedQuestions;
+    private ArrayList<Solution> solutions;
+    private AccountStatus accountStatus;
+
+    public User(UUID userId, String username, String passwordHash, String email,
+                LocalDate dateOfBirth, AccountStatus status, LocalDate createdAt,
+                int currentStreak, int longestStreak, LocalDate lastActivityDate,
+                int questionsPerDay, int currentProgress, LocalDate goalDate,
+                HashMap<Question, Integer> attemptedQuestions, ArrayList<Solution> solutions,
+                ArrayList<Question> bookmarkedQuestions) {
+        this.userId = userId;
+        this.username = username;
+        this.passwordHash = passwordHash;
+        this.email = email;
+        this.dateOfBirth = dateOfBirth;
+        this.accountStatus = status;
+        this.createdAt = createdAt;
+        this.currentStreak = currentStreak;
+        this.longestStreak = longestStreak;
+        this.lastActivityDate = lastActivityDate;
+        this.questionsPerDay = questionsPerDay;
+        this.currentProgress = currentProgress;
+        this.goalDate = goalDate;
+        this.attemptedQuestions = attemptedQuestions;
+        this.solutions = solutions;
+        this.bookmarkedQuestions = bookmarkedQuestions;
+    }
+
+    public boolean verifyPassword(String password) {
+        // TODO: Replace with BCrypt hashing
+        return Objects.equals(passwordHash, String.valueOf(password.hashCode()));
+    }
+
+    public boolean deleteAccount() {
+        this.accountStatus = AccountStatus.BANNED;
+        if (bookmarkedQuestions != null) bookmarkedQuestions.clear();
+        if (solutions != null) solutions.clear();
+        if (attemptedQuestions != null) attemptedQuestions.clear();
+        return true;
+    }
+
+    public int updateStreak() {
+        LocalDate today = LocalDate.now();
+        LocalDate yesterday = today.minusDays(1);
+
+        if (lastActivityDate == null) {
+            currentStreak = 1;
+        } else if (lastActivityDate.equals(yesterday)) {
+            currentStreak++;
+            if (currentStreak > longestStreak) {
+                longestStreak = currentStreak;
+            }
+        } else if (lastActivityDate.equals(today)) {
+            // already counted today, do nothing
+            return currentStreak;
+        } else {
+            // streak broken
+            currentStreak = 1;
+        }
+
+        lastActivityDate = today;
+        return currentStreak;
+    }
+
+    public int resetStreak() {
+        currentStreak = 0;
+        return currentStreak;
+    }
+
+    public void incrementGoalProgress() {
+        currentProgress++;
+    }
+
+    public void resetGoalProgress() {
+        currentProgress = 0;
+    }
+
+    public boolean isGoalMet() {
+        return currentProgress >= questionsPerDay;
+    }
+
+    public void attemptQuestion(Question question) {
+        if (attemptedQuestions == null) attemptedQuestions = new HashMap<>();
+        if (attemptedQuestions.containsKey(question)) {
+            attemptedQuestions.put(question, attemptedQuestions.get(question) + 1);
+        } else {
+            attemptedQuestions.put(question, 1);
+        }
+        incrementGoalProgress();
+        updateStreak();
+    }
+
+    public void submitSolution(Question question, String content, String codeFile, String imagePath) {
+        if (solutions == null) solutions = new ArrayList<>();
+        Solution solution = new Solution(question, this, content, codeFile, imagePath, 0);
+        solutions.add(solution);
+        question.addSolution(solution);
+    }
+
+    public void addBookmark(Question question) {
+        if (bookmarkedQuestions == null) bookmarkedQuestions = new ArrayList<>();
+        if (!bookmarkedQuestions.contains(question)) {
+            bookmarkedQuestions.add(question);
+        }
+    }
+
+    public void removeBookmark(Question question) {
+        if (bookmarkedQuestions != null) {
+            bookmarkedQuestions.remove(question);
+        }
+    }
+
+    public boolean isMatched() {
+        return this.userId != null && this.username != null;
+    }
+
+    @Override
+    public String toString() {
+        return "User{username='" + username + "', email='" + email + "', streak=" + currentStreak + ", status=" + accountStatus + "}";
+    }
+
+    // Getters and Setters
+    public UUID getUserId() { return userId; }
+    public void setUserId(UUID userId) { this.userId = userId; }
+
+    public String getUsername() { return username; }
+    public void setUsername(String username) { this.username = username; }
+
+    public String getPasswordHash() { return passwordHash; }
+    public void setPasswordHash(String passwordHash) { this.passwordHash = passwordHash; }
+
+    public String getEmail() { return email; }
+    public void setEmail(String email) { this.email = email; }
+
+    public LocalDate getDateOfBirth() { return dateOfBirth; }
+    public void setDateOfBirth(LocalDate dateOfBirth) { this.dateOfBirth = dateOfBirth; }
+
+    public LocalDate getCreatedAt() { return createdAt; }
+    public void setCreatedAt(LocalDate createdAt) { this.createdAt = createdAt; }
+
+    public int getCurrentStreak() { return currentStreak; }
+    public void setCurrentStreak(int currentStreak) { this.currentStreak = currentStreak; }
+
+    public int getLongestStreak() { return longestStreak; }
+    public void setLongestStreak(int longestStreak) { this.longestStreak = longestStreak; }
+
+    public LocalDate getLastActivityDate() { return lastActivityDate; }
+    public void setLastActivityDate(LocalDate lastActivityDate) { this.lastActivityDate = lastActivityDate; }
+
+    public int getQuestionsPerDay() { return questionsPerDay; }
+    public void setQuestionsPerDay(int questionsPerDay) { this.questionsPerDay = questionsPerDay; }
+
+    public int getCurrentProgress() { return currentProgress; }
+    public void setCurrentProgress(int currentProgress) { this.currentProgress = currentProgress; }
+
+    public LocalDate getGoalDate() { return goalDate; }
+    public void setGoalDate(LocalDate goalDate) { this.goalDate = goalDate; }
+
+    public HashMap<Question, Integer> getAttemptedQuestions() { return attemptedQuestions; }
+    public void setAttemptedQuestions(HashMap<Question, Integer> attemptedQuestions) { this.attemptedQuestions = attemptedQuestions; }
+
+    public ArrayList<Question> getBookmarkedQuestions() { return bookmarkedQuestions; }
+    public void setBookmarkedQuestions(ArrayList<Question> bookmarkedQuestions) { this.bookmarkedQuestions = bookmarkedQuestions; }
+
+    public ArrayList<Solution> getSolutions() { return solutions; }
+    public void setSolutions(ArrayList<Solution> solutions) { this.solutions = solutions; }
+
+    public AccountStatus getAccountStatus() { return accountStatus; }
+    public void setAccountStatus(AccountStatus accountStatus) { this.accountStatus = accountStatus; }
+}
