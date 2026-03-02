@@ -1,5 +1,6 @@
-}
-  "userId": "0",
+[
+{
+  "userId": "00000000-0000-0000-0000-000000000000",
   "username": "codewarrior67",
   "passwordHash": "298392910",
   "email": "johndoe@email.sc.edu",
@@ -21,7 +22,7 @@
     {
       "solutionId": "solution1",
       "author": {
-        "userId": "0",
+        "userId": "00000000-0000-0000-0000-000000000000",
         "username": "codewarrior67"
       },
       "content": "public class QuestionNode { private Question question;  private QuestionNode next;...",
@@ -33,7 +34,7 @@
       "downvotes": 1,
       "comments": []
     }
-  ]
+  ],
   
   "bookmarkedQuestions": [
     {
@@ -41,12 +42,12 @@
       "title": "Create a Linked List",
       "difficulty": "Medium"
     }
-  ]
+  ],
   "isAdmin": false
-}
+},
 
-}
-  "userId": "1",
+{
+  "userId": "00000000-0000-0000-0000-000000000001",
   "username": "ILOVECOMPSCI",
   "passwordHash": "8309283018",
   "email": "janedoe@email.sc.edu",
@@ -66,7 +67,7 @@
       {
         "solutionId": "solution2",
         "author": {
-          "userId": "1",
+          "userId": "00000000-0000-0000-0000-000000000001",
           "username": "ILOVECOMPSCI"
         },
         "content": "Built a recursive function for fibonacci number ",
@@ -78,13 +79,14 @@
         "downvotes": 0,
         "comments": []
       }
-    ]
+    ],
   "bookmarkedQuestions": [
     {
       "questionId": "question2",
       "title": "Recursive Function",
       "difficulty": "Easy"
     }
-  ]
+  ],
   "isAdmin": false
  }
+]
