@@ -25,7 +25,7 @@ public class Solution
     private int downvotes;
 
     
-    public Solution(Question question, Contributor author, String content,
+    public Solution(Question question, User author, String content,
                     String codeFile, String imagePath, LocalDate submittedAt,
                     int timeSpent, ArrayList<Comment> comments, int upvotes, int downvotes) {
         this.question = question;
@@ -41,7 +41,7 @@ public class Solution
     }
 
     // Constructor for new submissions
-    public Solution(Question question, Contributor author, String content,
+    public Solution(Question question, User author, String content,
                     String codeFile, String imagePath, int timeSpent) {
         this.question = question;
         this.author = author;
