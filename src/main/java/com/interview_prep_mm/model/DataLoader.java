@@ -4,7 +4,6 @@ import java.io.FileReader;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.UUID;
-
 import org.json.simple.JSONArray;
 import org.json.simple.JSONObject;
 import org.json.simple.parser.JSONParser;
@@ -36,17 +35,54 @@ public class DataLoader extends DataConstants {
                 LocalDate goalDate = LocalDate.parse((String) userJSON.get(USER_GOAL_DATE));
                 boolean isAdmin = (boolean) userJSON.get(USER_IS_ADMIN);
 
+                // Solutions
+                ArrayList<Solution> solutions = new ArrayList<>();
+                JSONArray solutionsJSON = (JSONArray) userJSON.get(USER_SOLUTIONS);
+                if (solutionsJSON != null) {
+                    for (int j = 0; j < solutionsJSON.size(); j++) {
+                        JSONObject solutionJSON = (JSONObject) solutionsJSON.get(j);
+                        Solution solution = parseSolution(solutionJSON);
+                        if (solution != null) solutions.add(solution);
+                    }
+                }
+
                 users.add(new User(userId, username, passwordHash, email, dateOfBirth,
                         status, createdAt, currentStreak, longestStreak, lastActivityDate,
-                        questionsPerDay, currentProgress, goalDate, isAdmin));
+                        questionsPerDay, currentProgress, goalDate, isAdmin, solutions));
             }
 
             return users;
-            
+
         } catch (Exception e) {
             e.printStackTrace();
         }
+
         return users;
+    }
+
+    private static Solution parseSolution(JSONObject solutionJSON) {
+        try {
+            String solutionId = (String) solutionJSON.get(SOLUTION_ID);
+            String content = (String) solutionJSON.get(SOLUTION_CONTENT);
+            String codeFile = (String) solutionJSON.get(SOLUTION_CODE_FILE);
+            String imagePath = (String) solutionJSON.get(SOLUTION_IMAGE_PATH);
+            LocalDate submittedAt = LocalDate.parse((String) solutionJSON.get(SOLUTION_SUBMITTED_AT));
+            int timeSpent = ((Long) solutionJSON.get(SOLUTION_TIME_SPENT)).intValue();
+            int upvotes = ((Long) solutionJSON.get(SOLUTION_UPVOTES)).intValue();
+            int downvotes = ((Long) solutionJSON.get(SOLUTION_DOWNVOTES)).intValue();
+
+            // Author
+            JSONObject authorJSON = (JSONObject) solutionJSON.get(SOLUTION_AUTHOR);
+            UUID authorId = UUID.fromString((String) authorJSON.get(USER_ID));
+            String authorUsername = (String) authorJSON.get(USER_USERNAME);
+
+            return new Solution(solutionId, authorId, authorUsername, content,
+                    codeFile, imagePath, submittedAt, timeSpent, upvotes, downvotes);
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            return null;
+        }
     }
 
     public static void main(String[] args) {
