@@ -9,8 +9,7 @@ import java.util.UUID;
  */
 
 public class Comment {
-       private UUID commentId;
-    private UUID parentCommentId;
+    private UUID commentId;
     private User author;
     private String content;
     private LocalDate createdAt;
@@ -18,25 +17,17 @@ public class Comment {
     private int downvotes;
 
     public Comment(UUID commentId, Contributor author, String content,
-                   LocalDate createdAt, UUID parentCommentId, int upvotes, int downvotes) {
+                   LocalDate createdAt, int upvotes, int downvotes) {
         this.commentId = commentId;
         this.author = author;
         this.content = content;
         this.createdAt = createdAt;
-        this.parentCommentId = parentCommentId;
         this.upvotes = upvotes;
         this.downvotes = downvotes;
     }
 
-
     //TODO addComment and removeComment Methods, not featured on UML.
 
-
-
-    public Comment(UUID commentId, Contributor author, String content,
-                   LocalDate createdAt, int upvotes, int downvotes) {
-        this(commentId, author, content, createdAt, null, upvotes, downvotes);
-    }
 
     public void upvote() {
         upvotes++;
