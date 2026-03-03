@@ -27,10 +27,10 @@ public class Facade {
         for (User user : lodedUsers) {
             userList.addUser(user);
         }
-        ArrayList<Question> loadQuestions = DataLoader.getQuestions();
+        /**ArrayList<Question> loadQuestions = DataLoader.getQuestions();
         for (Question question : loadQuestions){
             questionList.addQuestion(question);
-        }
+        }*/
 
     }
 
@@ -43,9 +43,9 @@ public class Facade {
         if (userList != null) {
             DataWriter.saveUsers(userList.getUsers());
         }
-        if (questionList != null) {
+        /**if (questionList != null) {
             DataWriter.saveQuestions(questionList.getQuestions());
-        }
+        }*/
     }
 
     public User login(String username, String password) {
@@ -75,11 +75,11 @@ public class Facade {
         return questionList.getQuestions();
     }
 
-    public Question getQuestion(Question question) {
+    /**public Question getQuestion(Question question) {
         if (questionList == null || question == null) return null;
         return questionList.findQuestionById(question.getQuestionId());
-    }
-
+    }*/
+    
     public Question getDailyQuestion() {
         if (questionList == null) return null;
         return questionList.getDailyQuestion();
