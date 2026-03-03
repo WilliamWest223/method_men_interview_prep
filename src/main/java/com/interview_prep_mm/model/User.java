@@ -1,6 +1,5 @@
 package com.interview_prep_mm.model;
 
-import java.io.File;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -25,6 +24,7 @@ public class User {
     private int questionsPerDay;
     private int currentProgress;
     private LocalDate goalDate;
+    private boolean isAdmin;
     private HashMap<Question, Integer> attemptedQuestions;
     private ArrayList<Question> bookmarkedQuestions;
     private ArrayList<Solution> solutions;
@@ -53,6 +53,53 @@ public class User {
         this.solutions = solutions;
         this.bookmarkedQuestions = bookmarkedQuestions;
     }
+
+    public User(UUID userId, String username, String passwordHash, String email,
+        LocalDate dateOfBirth, AccountStatus status, LocalDate createdAt,
+        int currentStreak, int longestStreak, LocalDate lastActivityDate,
+        int questionsPerDay, int currentProgress, LocalDate goalDate, boolean isAdmin) {
+    this.userId = userId;
+    this.username = username;
+    this.passwordHash = passwordHash;
+    this.email = email;
+    this.dateOfBirth = dateOfBirth;
+    this.accountStatus = status;
+    this.createdAt = createdAt;
+    this.currentStreak = currentStreak;
+    this.longestStreak = longestStreak;
+    this.lastActivityDate = lastActivityDate;
+    this.questionsPerDay = questionsPerDay;
+    this.currentProgress = currentProgress;
+    this.goalDate = goalDate;
+    this.isAdmin = isAdmin;
+    this.attemptedQuestions = new HashMap<>();
+    this.solutions = new ArrayList<>();
+    this.bookmarkedQuestions = new ArrayList<>();
+}
+
+public User(UUID userId, String username, String passwordHash, String email,
+    LocalDate dateOfBirth, AccountStatus status, LocalDate createdAt,
+    int currentStreak, int longestStreak, LocalDate lastActivityDate,
+    int questionsPerDay, int currentProgress, LocalDate goalDate,
+    boolean isAdmin, ArrayList<Solution> solutions) {
+this.userId = userId;
+this.username = username;
+this.passwordHash = passwordHash;
+this.email = email;
+this.dateOfBirth = dateOfBirth;
+this.accountStatus = status;
+this.createdAt = createdAt;
+this.currentStreak = currentStreak;
+this.longestStreak = longestStreak;
+this.lastActivityDate = lastActivityDate;
+this.questionsPerDay = questionsPerDay;
+this.currentProgress = currentProgress;
+this.goalDate = goalDate;
+this.isAdmin = isAdmin;
+this.solutions = solutions;
+this.attemptedQuestions = new HashMap<>();
+this.bookmarkedQuestions = new ArrayList<>();
+}
 
     public boolean verifyPassword(String password) {
         // TODO: Replace with BCrypt hashing
