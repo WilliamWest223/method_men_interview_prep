@@ -26,8 +26,6 @@ public class Comment {
         this.downvotes = downvotes;
     }
 
-    //TODO addComment and removeComment Methods, not featured on UML.
-
 
     public void upvote() {
         upvotes++;
