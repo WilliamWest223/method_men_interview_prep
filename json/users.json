@@ -2,7 +2,7 @@
   {
     "userId": "00000000-0000-0000-0000-000000000000",
     "username": "codewarrior67",
-    "passwordHash": "298392910",
+    "passwordHash": "1180409264",
     "email": "johndoe@email.sc.edu",
     "dateOfBirth": "2004-05-15",
     "status": "ACTIVE",
@@ -46,7 +46,7 @@
   {
     "userId": "00000000-0000-0000-0000-000000000001",
     "username": "ILOVECOMPSCI",
-    "passwordHash": "8309283018",
+    "passwordHash": "-343029944",
     "email": "janedoe@email.sc.edu",
     "dateOfBirth": "2005-05-15",
     "status": "ACTIVE",
