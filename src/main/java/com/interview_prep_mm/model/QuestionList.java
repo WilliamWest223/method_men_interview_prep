@@ -20,6 +20,10 @@ public class QuestionList {
         }
         return instance;
     }
+    
+    public ArrayList<Question> getQuestions() {
+        return questions;
+    }
 
     public void addQuestion(Question question) {
 

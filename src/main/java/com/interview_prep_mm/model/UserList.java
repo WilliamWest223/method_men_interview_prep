@@ -20,6 +20,10 @@ public class UserList {
         return instance;
     }
 
+    public ArrayList<User> getUsers() {
+        return users;
+    }
+
     public void addUser(User user) {
 
     }
