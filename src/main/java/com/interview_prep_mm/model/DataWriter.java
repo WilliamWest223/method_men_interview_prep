@@ -3,14 +3,16 @@ package com.interview_prep_mm.model;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
-import org.json.simple.JSONArray;
-import org.json.simple.JSONObject;
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
 
 public class DataWriter extends DataConstants {
 
     public static boolean saveUsers(ArrayList<User> users) {
-        JSONArray usersJSON = new JSONArray();
+        ArrayList<Map<String, Object>> usersJSON = new ArrayList<>();
 
         for (User user : users) {
             usersJSON.add(getUserJSON(user));
@@ -19,10 +21,9 @@ public class DataWriter extends DataConstants {
         return writeToFile(USER_TEMP_FILE_NAME, usersJSON);
     }
 
-    private static JSONObject getUserJSON(User user) {
-        JSONObject userJSON = new JSONObject();
+    private static Map<String, Object> getUserJSON(User user) {
+        Map<String, Object> userJSON = new LinkedHashMap<>();
 
-        // Basic user info
         userJSON.put(USER_ID, user.getUserId().toString());
         userJSON.put(USER_USERNAME, user.getUsername());
         userJSON.put(USER_PASSWORD_HASH, user.getPasswordHash());
@@ -39,19 +40,19 @@ public class DataWriter extends DataConstants {
         //userJSON.put(USER_IS_ADMIN, user.isAdmin());
 
         // Solutions
-        JSONArray solutionsJSON = new JSONArray();
-
-        for (Solution solution : user.getSolutions()) {
-            solutionsJSON.add(getSolutionJSON(solution));
+        ArrayList<Map<String, Object>> solutionsJSON = new ArrayList<>();
+        if (user.getSolutions() != null) {
+            for (Solution solution : user.getSolutions()) {
+                solutionsJSON.add(getSolutionJSON(solution));
+            }
         }
-
         userJSON.put(USER_SOLUTIONS, solutionsJSON);
 
         return userJSON;
     }
 
-    private static JSONObject getSolutionJSON(Solution solution) {
-        JSONObject solutionJSON = new JSONObject();
+    private static Map<String, Object> getSolutionJSON(Solution solution) {
+        Map<String, Object> solutionJSON = new LinkedHashMap<>();
 
         solutionJSON.put(SOLUTION_ID, solution.getSolutionId().toString());
         solutionJSON.put(SOLUTION_CONTENT, solution.getContent());
@@ -62,29 +63,27 @@ public class DataWriter extends DataConstants {
         solutionJSON.put(SOLUTION_UPVOTES, solution.getUpvotes());
         solutionJSON.put(SOLUTION_DOWNVOTES, solution.getDownvotes());
 
-        // Author temp fix
-        JSONObject authorJSON = new JSONObject();
-
+        // Author
+        Map<String, Object> authorJSON = new LinkedHashMap<>();
         if (solution.getAuthor() != null) {
             authorJSON.put(USER_ID, solution.getAuthor().getUserId().toString());
             authorJSON.put(USER_USERNAME, solution.getAuthor().getUsername());
         } else {
-            // Temporary fallback to prevent crash
             authorJSON.put(USER_ID, "unknown");
             authorJSON.put(USER_USERNAME, "unknown");
         }
-
         solutionJSON.put(SOLUTION_AUTHOR, authorJSON);
-
-        // Comments (empty for now)
-        solutionJSON.put(SOLUTION_COMMENTS, new JSONArray());
+        solutionJSON.put(SOLUTION_COMMENTS, new ArrayList<>());
 
         return solutionJSON;
     }
 
-    private static boolean writeToFile(String fileName, JSONArray data) {
+    private static boolean writeToFile(String fileName, ArrayList<Map<String, Object>> data) {
         try (FileWriter file = new FileWriter(fileName)) {
-            file.write(data.toJSONString());
+            Gson gson = new GsonBuilder()
+                    .setPrettyPrinting()
+                    .create();
+            file.write(gson.toJson(data));
             file.flush();
             return true;
         } catch (IOException e) {
