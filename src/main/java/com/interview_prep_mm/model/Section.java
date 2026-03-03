@@ -23,6 +23,20 @@ public class Section {
         this.solutions = solutions;
     }
 
+    public void addSolution(Solution solution) {
+        if (solutions == null) solutions = new ArrayList<>();
+        if (!solutions.contains(solution)) solutions.add(solution);
+    }
+
+    public void removeSolution(Solution solution) {
+        if (solutions != null) solutions.remove(solution);
+    }
+
+    @Override
+    public String toString() {
+        return "Section{title='" + title + "', solutions=" + (solutions != null ? solutions.size() : 0) + "}";
+    }
+
     // Getters and Setters
     public String getTitle() { return title; }
     public void setTitle(String title) { this.title = title; }
