@@ -95,10 +95,24 @@ public class Question {
         this.sections = new ArrayList<>();
     }
 
-    public void addTag(String tag) {}
-    public void removeTag(String tag) {}
-    public void addHint(String hint) {}
-    public void addTopic(Topic topic) {}
+    public void addTag(String tag) {
+        if (tags == null) tags = new ArrayList<>();
+        tags.add(tag);
+    }
+
+    public void removeTag(String tag) {
+        if (tags != null) tags.remove(tag);
+    }
+
+    public void addHint(String hint) {
+        if (hints == null) hints = new ArrayList<>();
+        hints.add(hint);
+    }
+
+    public void addTopic(Topic topic) {
+        if (topics == null) topics = new ArrayList<>();
+        if (!topics.contains(topic)) topics.add(topic);
+    }
     public void addSolution(Solution solution) {
         if (solutions == null) solutions = new ArrayList<>();
         if (!solutions.contains(solution)) {
@@ -124,17 +138,35 @@ public class Question {
             comments.remove(comment);
         }
     }
-    public void upvote() {}
-    public void downvote() {}
-    public int getVoteScore() { return 0; }
-    public void markAsDailyQuestion() {}
-    public void unmarkAsDailyQuestion() {}
-    public boolean contains(String keyword) { return false; }
-    public void addImage(String path) {}
-    public void removeImage(String path) {}
+    public void upvote() { upvotes++; }
+
+    public void downvote() { downvotes++; }
+
+    public int getVoteScore() { return upvotes - downvotes; }
+
+    public void markAsDailyQuestion() { isDailyQuestion = true; }
+
+    public void unmarkAsDailyQuestion() { isDailyQuestion = false; }
+
+    public boolean contains(String keyword) {
+        if (keyword == null) return false;
+        String lower = keyword.toLowerCase();
+        return (name != null && name.toLowerCase().contains(lower))
+            || (description != null && description.toLowerCase().contains(lower));
+    }
+
+    public void addImage(String path) { imagePath = path; }
+
+    public void removeImage(String path) {
+        if (imagePath != null && imagePath.equals(path)) imagePath = null;
+    }
 
     @Override
-    public String toString() { return null; }
+    public String toString() {
+        return "Question{name='" + name + "', description='" + description + "', difficulty=" + difficulty
+            + ", course=" + course + ", questionType=" + questionType + ", tags=" + tags
+            + ", voteScore=" + getVoteScore() + "}";
+    }
 
     // Getters and Setters
     public UUID getQuestionId() { return questionId; }
