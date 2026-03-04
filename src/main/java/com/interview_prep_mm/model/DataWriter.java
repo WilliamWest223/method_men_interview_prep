@@ -24,6 +24,16 @@ public class DataWriter extends DataConstants {
         return writeToFile(USER_TEMP_FILE_NAME, usersJSON);
     }
 
+    public static boolean saveQuestions(ArrayList<Question> questions) {
+        ArrayList<Map<String, Object>> questionsJSON = new ArrayList<>();
+    
+        for (Question question : questions) {
+            questionsJSON.add(getQuestionJSON(question));
+        }
+    
+        return writeToFile(QUESTION_TEMP_FILE_NAME, questionsJSON);
+    }
+
     private static Map<String, Object> getUserJSON(User user) {
         Map<String, Object> userJSON = new LinkedHashMap<>();
 
@@ -81,6 +91,24 @@ public class DataWriter extends DataConstants {
         return solutionJSON;
     }
 
+    private static Map<String, Object> getQuestionJSON(Question question) {
+        Map<String, Object> questionJSON = new LinkedHashMap<>();
+    
+        questionJSON.put(QUESTION_ID, question.getQuestionId().toString());
+        questionJSON.put(QUESTION_NAME, question.getName());
+        questionJSON.put(QUESTION_DESCRIPTION, question.getDescription());
+        questionJSON.put(QUESTION_TYPE, question.getQuestionType().toString());
+        questionJSON.put(QUESTION_DIFFICULTY, question.getDifficulty().toString());
+        questionJSON.put(QUESTION_GOAL_TIME, question.getGoalTime());
+        questionJSON.put(QUESTION_COURSE, question.getCourse().toString());
+        questionJSON.put(QUESTION_CREATED_AT, question.getCreatedAt().toString());
+        questionJSON.put(QUESTION_UPVOTES, question.getUpvotes());
+        questionJSON.put(QUESTION_DOWNVOTES, question.getDownvotes());
+        questionJSON.put(QUESTION_IS_DAILY, question.isDailyQuestion());
+    
+        return questionJSON;
+    }
+
     private static boolean writeToFile(String fileName, ArrayList<Map<String, Object>> data) {
         try (FileWriter file = new FileWriter(fileName)) {
             Gson gson = new GsonBuilder()
@@ -97,12 +125,20 @@ public class DataWriter extends DataConstants {
 
     public static void main(String[] args) {
         ArrayList<User> users = DataLoader.getUsers();
-        boolean success = saveUsers(users);
+        boolean userSuccess = saveUsers(users);
 
-        if (success) {
+        if (userSuccess) {
             System.out.println("Users saved successfully.");
         } else {
             System.out.println("Failed to save users.");
+        }
+
+        ArrayList<Question> questions = DataLoader.getQuestions();
+        boolean questionSuccess = saveQuestions(questions);
+        if (questionSuccess) {
+            System.out.println("Questions saved successfully.");
+        } else {
+            System.out.println("Failed to save Questions");
         }
     }
 }
