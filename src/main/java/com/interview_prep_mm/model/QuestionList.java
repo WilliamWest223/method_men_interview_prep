@@ -11,7 +11,7 @@ public class QuestionList {
     private ArrayList<Question> questions;
 
     private QuestionList() {
-        questions = new ArrayList<Question>();
+        questions = DataLoader.getQuestions();
     }
 
     public static QuestionList getInstance() {
