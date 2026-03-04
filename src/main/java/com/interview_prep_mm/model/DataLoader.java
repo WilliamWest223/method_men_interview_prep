@@ -10,8 +10,7 @@ import org.json.simple.parser.JSONParser;
 
 /**
  * @author Hayden Gregoire
-*/
-
+ */
 public class DataLoader extends DataConstants {
 
     public static ArrayList<User> getUsers() {
@@ -46,7 +45,9 @@ public class DataLoader extends DataConstants {
                     for (int j = 0; j < solutionsJSON.size(); j++) {
                         JSONObject solutionJSON = (JSONObject) solutionsJSON.get(j);
                         Solution solution = parseSolution(solutionJSON);
-                        if (solution != null) solutions.add(solution);
+                        if (solution != null) {
+                            solutions.add(solution);
+                        }
                     }
                 }
 
@@ -62,6 +63,42 @@ public class DataLoader extends DataConstants {
         }
 
         return users;
+    }
+
+    public static ArrayList<Question> getQuestions() {
+        ArrayList<Question> questions = new ArrayList<Question>();
+
+        try {
+            FileReader reader = new FileReader(QUESTION_FILE_NAME);
+            JSONArray questionsJSON = (JSONArray) new JSONParser().parse(reader);
+
+            for (int i = 0; i < questionsJSON.size(); i++) {
+                JSONObject questionJSON = (JSONObject) questionsJSON.get(i);
+
+                UUID questionId = UUID.fromString((String) questionJSON.get(QUESTION_ID));
+                String name = (String) questionJSON.get(QUESTION_NAME);
+                String description = (String) questionJSON.get(QUESTION_DESCRIPTION);
+                QuestionType questionType = QuestionType.valueOf((String) questionJSON.get(QUESTION_TYPE));
+                Difficulty difficulty = Difficulty.valueOf((String) questionJSON.get(QUESTION_DIFFICULTY));
+                int goalTime = ((Long) questionJSON.get(QUESTION_GOAL_TIME)).intValue();
+                Course course = Course.valueOf((String) questionJSON.get(QUESTION_COURSE));
+                LocalDate createdAt = LocalDate.parse((String) questionJSON.get(QUESTION_CREATED_AT));
+                int upvotes = ((Long) questionJSON.get(QUESTION_UPVOTES)).intValue();
+                int downvotes = ((Long) questionJSON.get(QUESTION_DOWNVOTES)).intValue();
+                boolean isDailyQuestion = (boolean) questionJSON.get(QUESTION_IS_DAILY);
+
+                questions.add(new Question(questionId, name, description, questionType,
+                        difficulty, goalTime, course, createdAt,
+                        upvotes, downvotes, isDailyQuestion));
+            }
+
+            return questions;
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        return questions;
     }
 
     private static Solution parseSolution(JSONObject solutionJSON) {
@@ -93,6 +130,10 @@ public class DataLoader extends DataConstants {
         ArrayList<User> users = DataLoader.getUsers();
         for (User user : users) {
             System.out.println(user);
+        }
+        ArrayList<Question> questions = DataLoader.getQuestions();
+        for (Question question : questions) {
+            System.out.println(question);
         }
     }
 }

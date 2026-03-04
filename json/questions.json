@@ -1,108 +1,109 @@
+[
+  {
+    "questionId": "348d33a6-43ea-48c1-aa3f-af5ef0be36da",
+    "name": "Create a LinkedList",
+    "description": "Build a LinkedList data structure",
+    "questionType": "FREE_RESPONSE",
+    "tags": [
+      "structures",
+      "searching",
+      "java"
+    ],
+    "hints": [
+      "Think of how the structure travels through the list.",
+      "Track the head"
+    ],
+    "difficulty": "MEDIUM",
+    "goalTime": 15,
+    "course": "CSCE146",
+    "topics": [
+      "DATA_STRUCTURES",
+      "SEARCHING"
+    ],
+    "author": {
+      "userId": "2",
+      "username": "Professor_Aiden"
+    },
+    "createdAt": "2026-02-22",
+    "solutions": [
+      {
+        "solutionId": "solution1",
+        "author": {
+          "userId": "0",
+          "username": "codewarrior67"
+        },
+        "content": "public class QuestionNode { private Question question;  private QuestionNode next;...",
+        "codeFile": "LinkedListSolution.java",
+        "imagePath": "assets/images/sol1_diagram.png",
+        "submittedAt": "2026-02-22",
+        "timeSpent": 25,
+        "upvotes": 10,
+        "downvotes": 1,
+        "comments": []
+      }
+    ],
+    "comments": [
+      {
+        "commentId": "commment1",
+        "content": "This was a great challenge!",
+        "upvotes": 5,
+        "downvotes": 0,
+        "createdAt": "2026-02-22",
+        "comments": []
+      }
+    ],
+    "upvotes": 42,
+    "downvotes": 2,
+    "isDailyQuestion": false,
+    "officialSolution": {
+      "solutionId": "solution5",
+      "content": "Standard LinkedList creation."
+    },
+    "choices": [],
+    "correctAnswerIndex": -1,
+    "template": "",
+    "blanks": [],
+    "imagePath": "assets/images/LinkedList.JPG",
+    "picture": "LinkedListPic",
+    "sections": [
+      {
+        "title": "Introduction",
+        "content": "Data Structure creation"
+      }
+    ]
+  },
+
+
+
+
+
+
 {
-  "questionId": "Question1",
-  "name": "Create a LinkedList",
-  "description": "Build a LinkedList data structure",
-  "questionType": "CODE_WRITING",
-  "tags": [
-    "structures",
-    "searching",
-    "java"
-  ],
-  "hints": [
-    "Think of how the structure travels through the list.",
-    "Track the head"
-  ],
-  "difficulty": "MEDIUM",
-  "goalTime": 15,
-  "course": "CSCE146",
-  "topics": [
-    "DATA_STRUCTURES",
-    "SEARCHING"
-  ],
-  "author": {
-    "userId": "2",
-    "username": "Professor_Aiden"
-  },
-  "createdAt": "2026-02-22",
-  "solutions": [
-    {
-      "solutionId": "solution1",
-      "author": {
-        "userId": "0",
-        "username": "codewarrior67"
-      },
-      "content": "public class QuestionNode { private Question question;  private QuestionNode next;...",
-      "codeFile": "LinkedListSolution.java",
-      "imagePath": "assets/images/sol1_diagram.png",
-      "submittedAt": "2026-02-22",
-      "timeSpent": 25,
-      "upvotes": 10,
-      "downvotes": 1,
-      "comments": []
-    }
-  ],
-  "comments": [
-    {
-      "commentId": "commment1",
-      "content": "This was a great challenge!",
-      "upvotes": 5,
-      "downvotes": 0,
-      "createdAt": "2026-02-22",
-      "comments": []
-    }
-  ],
-  "upvotes": 42,
-  "downvotes": 2,
-  "isDailyQuestion": false,
-  "officialSolution": {
-    "solutionId": "solution5",
-    "content": "Standard LinkedList creation."
-  },
-  "choices": [],
-  "correctAnswerIndex": -1,
-  "template": ""
-  "blanks": [],
-  "imagePath": "assets/images/LinkedList.JPG",
-  "picture": "LinkedListPic",
-  "sections": [
-    {
-      "title": "Introduction",
-      "content": "Data Structure creation"
-    }
-  ]
-}
-
-
-
-
-
-
-{
-  "questionId": "Question2",
-  "name": "Recursive Function",
-  "description": "Write a recursive function for the fibonacci sequence.",
-  "questionType": "CODE_WRITING",
-  "tags": [
-    "algorithims",
-    "recursion",
-    "java"
-  ],
-  "hints": [
-    "Think about how does the fibonacci sequence work?",
-    "Make sure to call the function within the function"
-  ],
-  "difficulty": "Easy",
-  "goalTime": 10,
-  "course": "CSCE145",
-  "topics": [
-    "ALGORITHIMS",
-    "RECURSION"
-  ],
-  "author": {
-    "userId": "2",
-    "username": "Professor_Aiden"
-  },
-  "createdAt": "2026-02-07",
+    "questionId": "7768023b-3834-4273-afa5-37c5b10a6358",
+    "name": "Recursive Function",
+    "description": "Write a recursive function for the fibonacci sequence.",
+    "questionType": "FREE_RESPONSE",
+    "tags": [
+      "algorithms",
+      "recursion",
+      "java"
+    ],
+    "hints": [
+      "Think about how does the fibonacci sequence work?",
+      "Make sure to call the function within the function"
+    ],
+    "difficulty": "EASY",
+    "goalTime": 10,
+    "course": "CSCE145",
+    "topics": [
+      "ALGORITHMS",
+      "RECURSION"
+    ],
+    "author": {
+      "userId": "2",
+      "username": "Professor_Aiden"
+    },
+    "createdAt": "2026-02-07",
     "solutions": [
       {
         "solutionId": "solution2",
@@ -120,33 +121,34 @@
         "comments": []
       }
     ],
-  "comments": [
-    {
-      "commentId": "commment1",
-      "content": "This was a great challenge!",
-      "upvotes": 5,
-      "downvotes": 0,
-      "createdAt": "2026-02-22",
-      "comments": []
-    }
-  ],
-  "upvotes": 42,
-  "downvotes": 2,
-  "isDailyQuestion": false,
-  "officialSolution": {
-    "solutionId": "solution6",
-    "content": "Fibonacci sequence function"
-  },
-  "choices": [],
-  "correctAnswerIndex": -1,
-  "template": ""
-  "blanks": [],
-  "imagePath": "assets/images/Fibonacci.JPG",
-  "picture": "RecursionPicture",
-  "sections": [
-    {
-      "title": "Introduction",
-      "content": "Functions"
-    }
-  ]
-}
+    "comments": [
+      {
+        "commentId": "commment1",
+        "content": "This was a great challenge!",
+        "upvotes": 5,
+        "downvotes": 0,
+        "createdAt": "2026-02-22",
+        "comments": []
+      }
+    ],
+    "upvotes": 42,
+    "downvotes": 2,
+    "isDailyQuestion": false,
+    "officialSolution": {
+      "solutionId": "solution6",
+      "content": "Fibonacci sequence function"
+    },
+    "choices": [],
+    "correctAnswerIndex": -1,
+    "template": "",
+    "blanks": [],
+    "imagePath": "assets/images/Fibonacci.JPG",
+    "picture": "RecursionPicture",
+    "sections": [
+      {
+        "title": "Introduction",
+        "content": "Functions"
+      }
+    ]
+  }
+]
