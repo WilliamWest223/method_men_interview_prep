@@ -4,6 +4,11 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 
+/**
+ * 
+ * @author Jordan Chen
+ */
+
 public class VoteCounter {
 
     // username -> -1 or +1
