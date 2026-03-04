@@ -98,7 +98,7 @@ public class Question {
     //temp constructor for DataLoader testing
     public Question(UUID questionId, String name, String description, QuestionType questionType,
             Difficulty difficulty, int goalTime, Course course, LocalDate createdAt,
-            int upvotes, int downvotes, boolean isDailyQuestion) {
+            int upvotes, int downvotes, boolean isDailyQuestion, ArrayList<Comment> comments) {
         this.questionId = questionId;
         this.name = name;
         this.description = description;
@@ -122,6 +122,7 @@ public class Question {
         this.template = "";
         this.author = null;
         this.officialSolution = null;
+        this.comments = comments;
     }
 
     public void addTag(String tag) {
