@@ -10,7 +10,7 @@ public class UserList {
     private ArrayList<User> users;
 
     private UserList() {
-        users = new ArrayList<User>();
+        users = DataLoader.getUsers();
     }
 
     public static UserList getInstance() {
@@ -70,5 +70,9 @@ public class UserList {
 
     public ArrayList<User> getUsers() {
         return users;
+    }
+
+    public void saveUsers() {
+        DataWriter.saveUsers(users);
     }
 }

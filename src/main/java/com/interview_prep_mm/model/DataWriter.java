@@ -9,6 +9,9 @@ import java.util.Map;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 
+/**
+ * @author Hayden Gregoire
+*/
 public class DataWriter extends DataConstants {
 
     public static boolean saveUsers(ArrayList<User> users) {
