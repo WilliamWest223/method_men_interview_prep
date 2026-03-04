@@ -1,6 +1,5 @@
 package com.interview_prep_mm.model;
 import java.util.ArrayList;
-import java.util.HashMap;
 /**
  * @author Phoenix Toon
  */
@@ -64,5 +63,9 @@ public class QuestionList {
 
     public Question getDailyQuestion() {
         return null;
+    }
+
+    public void saveQuestions() {
+        DataWriter.saveQuestions(questions);
     }
 }
