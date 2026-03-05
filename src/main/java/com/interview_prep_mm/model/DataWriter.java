@@ -106,7 +106,45 @@ public class DataWriter extends DataConstants {
         questionJSON.put(QUESTION_DOWNVOTES, question.getDownvotes());
         questionJSON.put(QUESTION_IS_DAILY, question.isDailyQuestion());
     
+        // Comments
+        ArrayList<Map<String, Object>> commentsJSON = new ArrayList<>();
+        if (question.getComments() != null) {
+            for (Comment comment : question.getComments()) {
+                commentsJSON.add(getCommentJSON(comment));
+            }
+        }
+        questionJSON.put(QUESTION_COMMENTS, commentsJSON);
+    
         return questionJSON;
+    }
+
+    private static Map<String, Object> getCommentJSON(Comment comment) {
+        Map<String, Object> commentJSON = new LinkedHashMap<>();
+    
+        commentJSON.put(COMMENT_CONTENT, comment.getContent());
+        commentJSON.put(COMMENT_UPVOTES, comment.getUpvotes());
+        commentJSON.put(COMMENT_DOWNVOTES, comment.getDownvotes());
+        commentJSON.put(COMMENT_CREATED_AT, comment.getCreatedAt().toString());
+    
+        // Author
+        Map<String, Object> authorJSON = new LinkedHashMap<>();
+        if (comment.getAuthor() != null) {
+            authorJSON.put(USER_USERNAME, comment.getAuthor().getUsername());
+        } else {
+            authorJSON.put(USER_USERNAME, "unknown");
+        }
+        commentJSON.put(COMMENT_AUTHOR, authorJSON);
+    
+        // Nested replies
+        ArrayList<Map<String, Object>> repliesJSON = new ArrayList<>();
+        if (comment.getReplies() != null) {
+            for (Comment reply : comment.getReplies()) {
+                repliesJSON.add(getCommentJSON(reply));
+            }
+        }
+        commentJSON.put(COMMENT_REPLIES, repliesJSON);
+    
+        return commentJSON;
     }
 
     private static boolean writeToFile(String fileName, ArrayList<Map<String, Object>> data) {

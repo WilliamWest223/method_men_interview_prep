@@ -73,6 +73,7 @@ public abstract class DataConstants {
 
     // Comment fields
     protected static final String COMMENT_ID = "commentId";
+    protected static final String COMMENT_AUTHOR = "author";
     protected static final String COMMENT_CONTENT = "content";
     protected static final String COMMENT_UPVOTES = "upvotes";
     protected static final String COMMENT_DOWNVOTES = "downvotes";
