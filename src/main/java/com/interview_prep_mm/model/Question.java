@@ -3,11 +3,6 @@ package com.interview_prep_mm.model;
 import java.io.File;
 import java.time.LocalDate;
 import java.util.ArrayList;
-<<<<<<< HEAD
-import java.util.UUID;
-import java.util.Map;
-=======
->>>>>>> 58d2b3954d30d31eb776e5c3d0c95fbfe9142499
 
 /**
  * Question
