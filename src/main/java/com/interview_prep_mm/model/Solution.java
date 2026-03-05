@@ -22,18 +22,8 @@ public class Solution {
     private final ArrayList<Comment> comments;
     private int upvotes;
     private int downvotes;
-    
-    public Solution(Question question,
-                    User author,
-                    String content,
-                    String codeFile,
-                    String imagePath,
-                    LocalDate submittedAt,
-                    int timeSpent,
-                    ArrayList<Comment> comments,
-                    int upvotes,
-                    int downvotes) {
 
+    public Solution(Question question, User author, String content, String codeFile, String imagePath, LocalDate submittedAt, int timeSpent, ArrayList<Comment> comments, int upvotes, int downvotes) {
         this.question = Objects.requireNonNull(question, "question cannot be null");
         this.author = Objects.requireNonNull(author, "author cannot be null");
         this.content = (content == null) ? "" : content;
@@ -56,26 +46,28 @@ public class Solution {
     }
 
     public Solution(Question question,
-                    User author,
-                    String content,
-                    String codeFile,
-                    String imagePath,
-                    int timeSpent) {
+            User author,
+            String content,
+            String codeFile,
+            String imagePath,
+            int timeSpent) {
 
         this(question,
-             author,
-             content,
-             codeFile,
-             imagePath,
-             LocalDate.now(),
-             timeSpent,
-             new ArrayList<>(),
-             0,
-             0);
+                author,
+                content,
+                codeFile,
+                imagePath,
+                LocalDate.now(),
+                timeSpent,
+                new ArrayList<>(),
+                0,
+                0);
     }
 
+
     public void addComment(Comment comment) {
-        if (comment == null) return;
+        if (comment == null)
+            return;
         comments.add(comment);
     }
 
