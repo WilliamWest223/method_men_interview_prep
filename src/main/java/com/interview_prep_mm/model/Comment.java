@@ -8,7 +8,7 @@ import java.util.ArrayList;
  * @Author Dawson Prewett
  */
 
-public class Comment {
+public class Comment implements Votable{
     private User author;
     private String content;
     private LocalDate createdAt;
@@ -35,22 +35,27 @@ public class Comment {
         if (replies != null) replies.remove(reply);
     }
 
+    @Override
     public void upvote() {
         upvotes++;
     }
 
+    @Override
     public void downvote() {
         downvotes++;
     }
 
+    @Override
     public int getUpvotes() {
         return upvotes;
     }
 
+    @Override
     public int getDownvotes() {
         return downvotes;
     }
 
+    @Override
     public int getVoteScore() {
         return upvotes - downvotes;
     }
