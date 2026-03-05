@@ -67,14 +67,14 @@ public class DataLoader extends DataConstants {
 
     public static ArrayList<Question> getQuestions() {
         ArrayList<Question> questions = new ArrayList<Question>();
-
+    
         try {
             FileReader reader = new FileReader(QUESTION_FILE_NAME);
             JSONArray questionsJSON = (JSONArray) new JSONParser().parse(reader);
-
+    
             for (int i = 0; i < questionsJSON.size(); i++) {
                 JSONObject questionJSON = (JSONObject) questionsJSON.get(i);
-
+    
                 UUID questionId = UUID.fromString((String) questionJSON.get(QUESTION_ID));
                 String name = (String) questionJSON.get(QUESTION_NAME);
                 String description = (String) questionJSON.get(QUESTION_DESCRIPTION);
@@ -86,18 +86,28 @@ public class DataLoader extends DataConstants {
                 int upvotes = ((Long) questionJSON.get(QUESTION_UPVOTES)).intValue();
                 int downvotes = ((Long) questionJSON.get(QUESTION_DOWNVOTES)).intValue();
                 boolean isDailyQuestion = (boolean) questionJSON.get(QUESTION_IS_DAILY);
-
+    
+                // Comments
+                ArrayList<Comment> comments = new ArrayList<>();
+                JSONArray commentsJSON = (JSONArray) questionJSON.get(QUESTION_COMMENTS);
+                if (commentsJSON != null) {
+                    for (int j = 0; j < commentsJSON.size(); j++) {
+                        Comment comment = parseComment((JSONObject) commentsJSON.get(j));
+                        if (comment != null) comments.add(comment);
+                    }
+                }
+    
                 questions.add(new Question(questionId, name, description, questionType,
                         difficulty, goalTime, course, createdAt,
-                        upvotes, downvotes, isDailyQuestion));
+                        upvotes, downvotes, isDailyQuestion, comments));
             }
-
+    
             return questions;
-
+    
         } catch (Exception e) {
             e.printStackTrace();
         }
-
+    
         return questions;
     }
 
@@ -126,6 +136,41 @@ public class DataLoader extends DataConstants {
         }
     }
 
+    private static Comment parseComment(JSONObject commentJSON) {
+        try {
+            String content = (String) commentJSON.get(COMMENT_CONTENT);
+            int upvotes = ((Long) commentJSON.get(COMMENT_UPVOTES)).intValue();
+            int downvotes = ((Long) commentJSON.get(COMMENT_DOWNVOTES)).intValue();
+            LocalDate createdAt = LocalDate.parse((String) commentJSON.get(COMMENT_CREATED_AT));
+    
+            // Look up author by username
+            User author = null;
+            JSONObject authorJSON = (JSONObject) commentJSON.get(COMMENT_AUTHOR);
+            if (authorJSON != null) {
+                String username = (String) authorJSON.get(USER_USERNAME);
+                author = UserList.getInstance().findUserByUsername(username);
+            }
+    
+            Comment comment = new Comment(author, content, createdAt, upvotes, downvotes);
+    
+            // Nested replies
+            JSONArray repliesJSON = (JSONArray) commentJSON.get(COMMENT_REPLIES);
+            if (repliesJSON != null) {
+                for (int i = 0; i < repliesJSON.size(); i++) {
+                    Comment reply = parseComment((JSONObject) repliesJSON.get(i));
+                    if (reply != null) comment.addReply(reply);
+                }
+            }
+    
+            return comment;
+    
+        } catch (Exception e) {
+            e.printStackTrace();
+            return null;
+        }
+    }
+
+    //Main method for testing loading
     public static void main(String[] args) {
         ArrayList<User> users = DataLoader.getUsers();
         for (User user : users) {
@@ -135,5 +180,12 @@ public class DataLoader extends DataConstants {
         for (Question question : questions) {
             System.out.println(question);
         }
+// Generate a new random UUID
+UUID uuid = UUID.randomUUID();
+
+// Convert the UUID to its standard string representation (e.g., "550e8400-e29b-41d4-a716-446655440000")
+String uuidAsString = uuid.toString();
+System.out.println("Generated UUID: " + uuidAsString);
+
     }
 }

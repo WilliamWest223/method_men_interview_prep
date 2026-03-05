@@ -23,50 +23,55 @@ public class Solution {
     private int upvotes;
     private int downvotes;
     
-    public Solution(Question question, User author, String content,
-                    String codeFile, String imagePath, LocalDate submittedAt,
-                    int timeSpent, ArrayList<Comment> comments, int upvotes, int downvotes) {
-        this.question = question;
-        this.author = author;
-        this.content = content;
+    public Solution(Question question,
+                    User author,
+                    String content,
+                    String codeFile,
+                    String imagePath,
+                    LocalDate submittedAt,
+                    int timeSpent,
+                    ArrayList<Comment> comments,
+                    int upvotes,
+                    int downvotes) {
+
+        this.question = Objects.requireNonNull(question, "question cannot be null");
+        this.author = Objects.requireNonNull(author, "author cannot be null");
+        this.content = (content == null) ? "" : content;
         this.codeFile = codeFile;
         this.imagePath = imagePath;
-        this.submittedAt = submittedAt;
+        this.submittedAt = (submittedAt == null) ? LocalDate.now() : submittedAt;
+
+        if (timeSpent < 0) {
+            throw new IllegalArgumentException("timeSpent cannot be negative");
+        }
         this.timeSpent = timeSpent;
-        this.comments = comments;
+
+        this.comments = (comments == null) ? new ArrayList<>() : comments;
+
+        if (upvotes < 0 || downvotes < 0) {
+            throw new IllegalArgumentException("Votes cannot be negative");
+        }
         this.upvotes = upvotes;
         this.downvotes = downvotes;
     }
 
-    // Constructor for new submissions
-    public Solution(Question question, User author, String content,
-                    String codeFile, String imagePath, int timeSpent) {
-        this.question = question;
-        this.author = author;
-        this.content = content;
-        this.codeFile = codeFile;
-        this.imagePath = imagePath;
-        this.submittedAt = LocalDate.now();
-        this.timeSpent = timeSpent;
-        this.comments = new ArrayList<>();
-        this.upvotes = 0;
-        this.downvotes = 0;
-    }
+    public Solution(Question question,
+                    User author,
+                    String content,
+                    String codeFile,
+                    String imagePath,
+                    int timeSpent) {
 
-    public Solution(String solutionId, UUID authorId, String authorUsername, String content,
-                String codeFile, String imagePath, LocalDate submittedAt,
-                int timeSpent, int upvotes, int downvotes) {
-    this.solutionId = solutionId;
-    this.content = content;
-    this.codeFile = codeFile;
-    this.imagePath = imagePath;
-    this.submittedAt = submittedAt;
-    this.timeSpent = timeSpent;
-    this.upvotes = upvotes;
-    this.downvotes = downvotes;
-    this.comments = new ArrayList<>();
-    this.question = null;
-    this.author = null;
+        this(question,
+             author,
+             content,
+             codeFile,
+             imagePath,
+             LocalDate.now(),
+             timeSpent,
+             new ArrayList<>(),
+             0,
+             0);
     }
 
     public void addComment(Comment comment) {

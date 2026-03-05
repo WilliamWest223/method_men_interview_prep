@@ -2,6 +2,7 @@ package com.interview_prep_mm.model;
 import java.util.ArrayList;
 /**
  * @author Phoenix Toon
+ * @author Dawson Prewett
  */
 public class QuestionList {
 
@@ -25,18 +26,26 @@ public class QuestionList {
     }
 
     public void addQuestion(Question question) {
-
+         if (question != null && !questions.contains(question)) {
+            questions.add(question);
+        }
     }
 
     public void removeQuestion(Question question) {
-
+        questions.remove(question);
     }
 
     public void updateQuestion(Question question) {
-
+        
     }
 
     public Question findQuestionByName(String name) {
+        if (name == null) return null;
+        for (Question q : questions) {
+            if (name.equalsIgnoreCase(q.getName())) {
+                return q;
+            }
+        }
         return null;
     }
 
@@ -46,11 +55,25 @@ public class QuestionList {
     }
 
     public ArrayList<Question> getQuestionsByAuthor(Contributor author) {
-        return null;
+        ArrayList<Question> results = new ArrayList<>();
+        if (author == null) return results;
+        for (Question q : questions) {
+            if (author.equals(q.getAuthor())) {
+                results.add(q);
+            }
+        }
+        return results;
     }
 
     public ArrayList<Question> getQuestionsByDifficulty(Difficulty difficulty) {
-        return null;
+         ArrayList<Question> results = new ArrayList<>();
+        if (difficulty == null) return results;
+        for (Question q : questions) {
+            if (difficulty.equals(q.getDifficulty())) {
+                results.add(q);
+            }
+        }
+        return results;
     }
 
     public ArrayList<Question> getQuestionsByCourse(Course course) {
