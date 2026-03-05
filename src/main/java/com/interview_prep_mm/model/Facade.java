@@ -193,40 +193,12 @@ public class Facade {
         return false;
     }
 
-    public void upvoteQuestion(Question question) {
-        if (isLoggedIn() && question != null) {
-            question.upvote();
-        }
+    public void upvote(Votable item) {
+        if (isLoggedIn() && item != null) item.upvote(currentUser);
     }
-
-    public void downvoteQuestion(Question question) {
-        if (isLoggedIn() && question != null) {
-            question.downvote();
-        }
-    }
-
-    public void upvoteSolution(Solution solution) {
-        if (isLoggedIn() && solution != null) {
-            solution.upvote();
-        }
-    }
-
-    public void downvoteSolution(Solution solution) {
-        if (isLoggedIn() && solution != null) {
-            solution.downvote();
-        }
-    }
-
-    public void upvoteComment(Comment comment) {
-        if (isLoggedIn() && comment != null) {
-            comment.upvote();
-        }
-    }
-
-    public void downvoteComment(Comment comment) {
-        if (isLoggedIn() && comment != null) {
-            comment.downvote();
-        }
+    
+    public void downvote(Votable item) {
+        if (isLoggedIn() && item != null) item.downvote(currentUser);
     }
 
     public void bookmarkQuestion(Question question) {
