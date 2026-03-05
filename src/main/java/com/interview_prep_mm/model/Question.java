@@ -3,12 +3,16 @@ package com.interview_prep_mm.model;
 import java.io.File;
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Random;
 
 /**
  * Question
+ *
+ * @author Will West
  */
 public class Question {
 
+    private String questionId;
     private String name;
     private String description;
     private QuestionType questionType;
@@ -34,14 +38,14 @@ public class Question {
     private File picture;
     private ArrayList<Section> sections;
 
-    // Full constructor for DataLoader reconstruction
-    public Question(String name, String description, QuestionType questionType,
+    public Question(String questionId, String name, String description, QuestionType questionType,
             ArrayList<String> tags, ArrayList<String> hints, Difficulty difficulty,
             int goalTime, Course course, ArrayList<Topic> topics, Contributor author,
             LocalDate createdAt, ArrayList<Solution> solutions, ArrayList<Comment> comments,
             int upvotes, int downvotes, boolean isDailyQuestion, Solution officialSolution,
             ArrayList<String> choices, int correctAnswerIndex, String template,
             ArrayList<String> blanks) {
+        this.questionId = questionId;
         this.name = name;
         this.description = description;
         this.questionType = questionType;
@@ -63,10 +67,8 @@ public class Question {
         this.correctAnswerIndex = correctAnswerIndex;
         this.template = template;
         this.blanks = blanks;
-        this.sections = new ArrayList<>();
     }
 
-    // Convenience constructor for new question creation
     public Question(String name, String description, QuestionType questionType,
             ArrayList<String> tags, ArrayList<String> hints, Difficulty difficulty,
             int goalTime, Course course, ArrayList<Topic> topics, Contributor author) {
@@ -80,6 +82,7 @@ public class Question {
         this.course = course;
         this.topics = topics;
         this.author = author;
+        this.questionId = String.valueOf(new Random().nextInt(Integer.MAX_VALUE));
         this.createdAt = LocalDate.now();
         this.solutions = new ArrayList<>();
         this.comments = new ArrayList<>();
@@ -93,10 +96,11 @@ public class Question {
         this.sections = new ArrayList<>();
     }
 
-    // Constructor for DataLoader testing (no UUID)
-    public Question(String name, String description, QuestionType questionType,
+    //temp constructor for DataLoader testing
+    public Question(String questionId, String name, String description, QuestionType questionType,
             Difficulty difficulty, int goalTime, Course course, LocalDate createdAt,
             int upvotes, int downvotes, boolean isDailyQuestion, ArrayList<Comment> comments) {
+        this.questionId = questionId;
         this.name = name;
         this.description = description;
         this.questionType = questionType;
@@ -107,11 +111,11 @@ public class Question {
         this.upvotes = upvotes;
         this.downvotes = downvotes;
         this.isDailyQuestion = isDailyQuestion;
-        this.comments = comments;
         this.tags = new ArrayList<>();
         this.hints = new ArrayList<>();
         this.topics = new ArrayList<>();
         this.solutions = new ArrayList<>();
+        this.comments = new ArrayList<>();
         this.choices = new ArrayList<>();
         this.blanks = new ArrayList<>();
         this.sections = new ArrayList<>();
@@ -119,6 +123,7 @@ public class Question {
         this.template = "";
         this.author = null;
         this.officialSolution = null;
+        this.comments = comments;
     }
 
     public void addTag(String tag) {
@@ -227,6 +232,14 @@ public class Question {
     }
 
     // Getters and Setters
+    public String getQuestionId() {
+        return questionId;
+    }
+
+    public void setQuestionId(String questionId) {
+        this.questionId = questionId;
+    }
+
     public String getName() {
         return name;
     }
