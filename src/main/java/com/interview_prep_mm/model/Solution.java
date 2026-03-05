@@ -2,28 +2,26 @@ package com.interview_prep_mm.model;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
-import java.util.UUID;
+import java.util.Objects;
 
 /**
  * 
  * @author Dawson Prewett
  * @author Hayden Gregoire
+ * @author Jordan Chen
  */
 
-public class Solution
-{
-    private Question question;
-    private User author;
-    private String solutionId;
+public class Solution {
+    private final Question question;
+    private final User author;
     private String content;
     private String codeFile;
     private String imagePath;
-    private LocalDate submittedAt;
+    private final LocalDate submittedAt;
     private int timeSpent;
-    private ArrayList<Comment> comments;
+    private final ArrayList<Comment> comments;
     private int upvotes;
     private int downvotes;
-
     
     public Solution(Question question, User author, String content,
                     String codeFile, String imagePath, LocalDate submittedAt,
@@ -72,6 +70,7 @@ public class Solution
     }
 
     public void addComment(Comment comment) {
+        if (comment == null) return;
         comments.add(comment);
     }
 
@@ -91,8 +90,8 @@ public class Solution
         return upvotes - downvotes;
     }
 
-    public String getSolutionId() {
-        return solutionId;
+    public Question getQuestion() {
+        return question;
     }
 
     public String getContent() {
@@ -124,7 +123,7 @@ public class Solution
     }
 
     public ArrayList<Comment> getComments() {
-        return comments;
+        return new ArrayList<>(comments);
     }
 
     public User getAuthor() {
@@ -134,13 +133,12 @@ public class Solution
     @Override
     public String toString() {
         return "Solution{" +
-                "question=" + question.getName() +
-                ", author=" + author.getUsername() +
-                ", content='" + content + '\'' +
+                "question=" + question +
+                ", author=" + author +
                 ", submittedAt=" + submittedAt +
                 ", timeSpent=" + timeSpent +
-                ", score=" + getVoteScore() +
+                ", voteScore=" + getVoteScore() +
+                ", comments=" + comments.size() +
                 '}';
-    }  
-
+    }
 }
