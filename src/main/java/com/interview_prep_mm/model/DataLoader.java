@@ -180,12 +180,5 @@ public class DataLoader extends DataConstants {
         for (Question question : questions) {
             System.out.println(question);
         }
-// Generate a new random UUID
-UUID uuid = UUID.randomUUID();
-
-// Convert the UUID to its standard string representation (e.g., "550e8400-e29b-41d4-a716-446655440000")
-String uuidAsString = uuid.toString();
-System.out.println("Generated UUID: " + uuidAsString);
-
     }
 }

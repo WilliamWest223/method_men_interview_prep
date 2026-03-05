@@ -2,22 +2,25 @@ package com.interview_prep_mm.model;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.HashMap;
 
 /**
- * 
- * @Author Dawson Prewett
+ *
+ * @author Dawson Prewett
+ * @author Hayden Gregoire
  */
+public class Comment implements Votable {
 
-public class Comment implements Votable{
     private User author;
     private String content;
     private LocalDate createdAt;
     private int upvotes;
     private int downvotes;
     private ArrayList<Comment> replies;
+    private HashMap<User, Integer> userVotes = new HashMap<>();
 
     public Comment(User author, String content,
-                   LocalDate createdAt, int upvotes, int downvotes) {
+            LocalDate createdAt, int upvotes, int downvotes) {
         this.author = author;
         this.content = content;
         this.createdAt = createdAt;
@@ -27,22 +30,44 @@ public class Comment implements Votable{
     }
 
     public void addReply(Comment reply) {
-        if (replies == null) replies = new ArrayList<>();
+        if (replies == null) {
+            replies = new ArrayList<>();
+        }
         replies.add(reply);
     }
 
     public void removeReply(Comment reply) {
-        if (replies != null) replies.remove(reply);
+        if (replies != null) {
+            replies.remove(reply);
+        }
     }
 
     @Override
-    public void upvote() {
+    public void upvote(User user) {
+        int status = getVoteStatus(user);
+        if (status == 1) {
+            return; // already upvoted
+
+        }
+        if (status == -1) {
+            downvotes--; // switching from downvote
+
+        }
         upvotes++;
+        userVotes.put(user, 1);
     }
 
     @Override
-    public void downvote() {
-        downvotes++;
+    public void downvote(User user) {
+        int status = getVoteStatus(user);
+        if (status == -1) {
+            return; // already downvoted
+
+                }if (status == 1) {
+            upvotes--; // switching from upvote
+
+                }downvotes++;
+        userVotes.put(user, -1);
     }
 
     @Override
@@ -58,6 +83,11 @@ public class Comment implements Votable{
     @Override
     public int getVoteScore() {
         return upvotes - downvotes;
+    }
+
+    @Override
+    public int getVoteStatus(User user) {
+        return userVotes.getOrDefault(user, 0);
     }
 
     public User getAuthor() {
@@ -78,11 +108,11 @@ public class Comment implements Votable{
 
     @Override
     public String toString() {
-        return "Comment{" +
-                ", author=" + author.getUsername() +
-                ", content='" + content + '\'' +
-                ", createdAt=" + createdAt +
-                ", score=" + getVoteScore() +
-                '}';
+        return "Comment{"
+                + ", author=" + author.getUsername()
+                + ", content='" + content + '\''
+                + ", createdAt=" + createdAt
+                + ", score=" + getVoteScore()
+                + '}';
     }
 }
