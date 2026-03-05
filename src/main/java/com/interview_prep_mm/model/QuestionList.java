@@ -1,10 +1,13 @@
 package com.interview_prep_mm.model;
 import java.util.ArrayList;
+import java.util.Random;
 /**
  * @author Phoenix Toon
  * @author Dawson Prewett
  */
 public class QuestionList {
+
+    Random random = new Random();
 
     private static QuestionList instance;
     
@@ -77,15 +80,31 @@ public class QuestionList {
     }
 
     public ArrayList<Question> getQuestionsByCourse(Course course) {
-        return null;
+        ArrayList<Question> results = new ArrayList<>();
+        if (course == null) return results;
+        for (Question q : questions) {
+            if (course.equals(q)) {
+                results.add(q);
+            }
+        }
+        return results;
     }
 
     public ArrayList<Question> getQuestionsByTopic(Topic topic) {
-        return null;
+       ArrayList<Question> results = new ArrayList<>();
+        if (topic == null) return results;
+        for (Question q : questions) {
+            if (q.getTopics() != null && q.getTopics().contains(topic)) {
+                results.add(q);
+            }
+        }
+        return results;
     }
 
     public Question getDailyQuestion() {
-        return null;
+         if (questions.isEmpty()) return null;
+        return questions.get(random.nextInt(questions.size()));
+        
     }
 
     public void saveQuestions() {
