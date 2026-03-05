@@ -9,6 +9,7 @@ import java.util.Random;
 /**
  * Question
  *
+ * @author Dawson Prewett 
  * @author Will West
  */
 public class Question {
