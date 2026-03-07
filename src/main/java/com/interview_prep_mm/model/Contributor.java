@@ -14,7 +14,6 @@ public class Contributor extends Player {
 
     private ArrayList<Question> createdQuestions;
     private String contributorStatus;
-    private boolean isAdmin;
     private File resume;
     private String degree;
 
@@ -32,7 +31,8 @@ public class Contributor extends Player {
         this.contributorStatus = contributorStatus;
         this.resume = resume;
         this.degree = degree;
-        this.isAdmin = isAdmin;
+        // isAdmin is set on User via the inherited setter
+        this.setAdmin(isAdmin);
     }
 
     public Contributor(Player player, String contributorStatus, File resume, String degree) {
@@ -45,7 +45,8 @@ public class Contributor extends Player {
         this.contributorStatus = contributorStatus;
         this.resume = resume;
         this.degree = degree;
-        this.isAdmin = false;
+        // New contributors are not admins by default
+        this.setAdmin(false);
     }
 
     public Question createQuestion(String name, String description, ArrayList<String> tags,
@@ -63,7 +64,7 @@ public class Contributor extends Player {
                                 ArrayList<String> tags, ArrayList<String> hints,
                                 ArrayList<Topic> topics, Difficulty difficulty,
                                 int goalTime, Course course) {
-        if (!isAdmin && (createdQuestions == null || !createdQuestions.contains(question))) {
+        if (!isAdmin() && (createdQuestions == null || !createdQuestions.contains(question))) {
             return false;
         }
         question.setName(name);
@@ -78,7 +79,7 @@ public class Contributor extends Player {
     }
 
     public boolean deleteQuestion(Question question) {
-        if (!isAdmin && (createdQuestions == null || !createdQuestions.contains(question))) {
+        if (!isAdmin() && (createdQuestions == null || !createdQuestions.contains(question))) {
             return false;
         }
         if (createdQuestions != null) createdQuestions.remove(question);
@@ -86,12 +87,12 @@ public class Contributor extends Player {
     }
 
     public Contributor promoteUser(File resume, String degree, Player player) {
-        if (!isAdmin) return null;
+        if (!isAdmin()) return null;
         return new Contributor(player, "APPROVED", resume, degree);
     }
 
     public Contributor demoteUser(Player player) {
-        if (!isAdmin) return null;
+        if (!isAdmin()) return null;
         // Caller should replace the Contributor in UserList with a new Player object
         return null;
     }
@@ -102,9 +103,6 @@ public class Contributor extends Player {
 
     public String getContributorStatus() { return contributorStatus; }
     public void setContributorStatus(String contributorStatus) { this.contributorStatus = contributorStatus; }
-
-    public boolean isAdmin() { return isAdmin; }
-    public void setAdmin(boolean isAdmin) { this.isAdmin = isAdmin; }
 
     public File getResume() { return resume; }
     public void setResume(File resume) { this.resume = resume; }
