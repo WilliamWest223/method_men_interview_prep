@@ -38,10 +38,9 @@ public class Facade {
         if (userList != null) {
             DataWriter.saveUsers(userList.getUsers());
         }
-        /**
-         * if (questionList != null) {
-         * DataWriter.saveQuestions(questionList.getQuestions()); }
-         */
+        if (questionList != null) {
+            DataWriter.saveQuestions(questionList.getQuestions());
+        }
     }
 
     public User login(String username, String password) {
@@ -75,11 +74,6 @@ public class Facade {
         return questionList.getQuestions();
     }
 
-    /**
-     * public Question getQuestion(Question question) { if (questionList == null
-     * || question == null) return null; return
-     * questionList.findQuestionById(question.getQuestionId()); }
-     */
     public Question getDailyQuestion() {
         if (questionList == null) {
             return null;
@@ -138,8 +132,8 @@ public class Facade {
         }
         boolean isAuthor = solution.getAuthor() != null
                 && solution.getAuthor().getUserId().equals(currentUser.getUserId());
-        boolean isAdmin = currentUser instanceof Contributor && ((Contributor) currentUser).isAdmin();
-        if (!isAuthor && !isAdmin) {
+        // Admin check now uses User.isAdmin() directly
+        if (!isAuthor && !currentUser.isAdmin()) {
             return false;
         }
         currentUser.getSolutions().remove(solution);
@@ -193,10 +187,11 @@ public class Facade {
         return false;
     }
 
+    // Voting — uses Votable interface
     public void upvote(Votable item) {
         if (isLoggedIn() && item != null) item.upvote(currentUser);
     }
-    
+
     public void downvote(Votable item) {
         if (isLoggedIn() && item != null) item.downvote(currentUser);
     }
@@ -221,6 +216,7 @@ public class Facade {
         return bookmarks != null ? bookmarks : new ArrayList<>();
     }
 
+    // Contributor-specific actions — still require instanceof Contributor
     public Question createQuestion(String name, String description, QuestionType type,
             ArrayList<String> tags, ArrayList<String> hints,
             Difficulty difficulty, int goalTime,
@@ -271,6 +267,86 @@ public class Facade {
             question.setImagePath(null);
         }
     }
+
+    // --- Admin actions — gated on User.isAdmin() ---
+
+    public boolean promoteUser(Player player, java.io.File resume, String degree) {
+        if (!isLoggedIn() || !currentUser.isAdmin()) {
+            return false;
+        }
+        if (!(currentUser instanceof Contributor)) {
+            return false;
+        }
+        Contributor admin = (Contributor) currentUser;
+        Contributor promoted = admin.promoteUser(resume, degree, player);
+        if (promoted != null) {
+            userList.updateUser(promoted);
+            return true;
+        }
+        return false;
+    }
+
+    public boolean demoteUser(Contributor contributor) {
+        if (!isLoggedIn() || !currentUser.isAdmin()) {
+            return false;
+        }
+        // Replace the Contributor with a plain Player in UserList
+        Player demoted = new Player(contributor.getUserId(), contributor.getUsername(),
+                contributor.getPasswordHash(), contributor.getEmail(),
+                contributor.getDateOfBirth(), contributor.getAccountStatus(),
+                contributor.getCreatedAt(), contributor.getCurrentStreak(),
+                contributor.getLongestStreak(), contributor.getLastActivityDate(),
+                contributor.getQuestionsPerDay(), contributor.getCurrentProgress(),
+                contributor.getGoalDate(), contributor.getAttemptedQuestions(),
+                contributor.getSolutions(), contributor.getBookmarkedQuestions());
+        userList.updateUser(demoted);
+        return true;
+    }
+
+    public boolean suspendUser(User user) {
+        if (!isLoggedIn() || !currentUser.isAdmin() || user == null) {
+            return false;
+        }
+        user.setAccountStatus(AccountStatus.INACTIVE);
+        return true;
+    }
+
+    public boolean banUser(User user) {
+        if (!isLoggedIn() || !currentUser.isAdmin() || user == null) {
+            return false;
+        }
+        user.setAccountStatus(AccountStatus.BANNED);
+        return true;
+    }
+
+    public boolean grantAdmin(User user) {
+        if (!isLoggedIn() || !currentUser.isAdmin() || user == null) {
+            return false;
+        }
+        // Prevent granting admin to yourself (redundant) or to banned users
+        if (user.getUserId().equals(currentUser.getUserId())) {
+            return false;
+        }
+        if (user.getAccountStatus() == AccountStatus.BANNED) {
+            return false;
+        }
+        user.setAdmin(true);
+        return true;
+    }
+
+    public boolean revokeAdmin(User user) {
+        if (!isLoggedIn() || !currentUser.isAdmin() || user == null) {
+            return false;
+        }
+        // Prevent revoking your own admin privileges
+        if (user.getUserId().equals(currentUser.getUserId())) {
+            return false;
+        }
+        user.setAdmin(false);
+        return true;
+    }
+
+    // --- Registration ---
 
     public User register(String username, String passwordHash, String email,
             LocalDate dateOfBirth) {

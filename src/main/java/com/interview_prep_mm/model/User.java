@@ -58,48 +58,48 @@ public class User {
         LocalDate dateOfBirth, AccountStatus status, LocalDate createdAt,
         int currentStreak, int longestStreak, LocalDate lastActivityDate,
         int questionsPerDay, int currentProgress, LocalDate goalDate, boolean isAdmin) {
-    this.userId = userId;
-    this.username = username;
-    this.passwordHash = passwordHash;
-    this.email = email;
-    this.dateOfBirth = dateOfBirth;
-    this.accountStatus = status;
-    this.createdAt = createdAt;
-    this.currentStreak = currentStreak;
-    this.longestStreak = longestStreak;
-    this.lastActivityDate = lastActivityDate;
-    this.questionsPerDay = questionsPerDay;
-    this.currentProgress = currentProgress;
-    this.goalDate = goalDate;
-    this.isAdmin = isAdmin;
-    this.attemptedQuestions = new HashMap<>();
-    this.solutions = new ArrayList<>();
-    this.bookmarkedQuestions = new ArrayList<>();
-}
+        this.userId = userId;
+        this.username = username;
+        this.passwordHash = passwordHash;
+        this.email = email;
+        this.dateOfBirth = dateOfBirth;
+        this.accountStatus = status;
+        this.createdAt = createdAt;
+        this.currentStreak = currentStreak;
+        this.longestStreak = longestStreak;
+        this.lastActivityDate = lastActivityDate;
+        this.questionsPerDay = questionsPerDay;
+        this.currentProgress = currentProgress;
+        this.goalDate = goalDate;
+        this.isAdmin = isAdmin;
+        this.attemptedQuestions = new HashMap<>();
+        this.solutions = new ArrayList<>();
+        this.bookmarkedQuestions = new ArrayList<>();
+    }
 
-public User(UUID userId, String username, String passwordHash, String email,
-    LocalDate dateOfBirth, AccountStatus status, LocalDate createdAt,
-    int currentStreak, int longestStreak, LocalDate lastActivityDate,
-    int questionsPerDay, int currentProgress, LocalDate goalDate,
-    boolean isAdmin, ArrayList<Solution> solutions) {
-this.userId = userId;
-this.username = username;
-this.passwordHash = passwordHash;
-this.email = email;
-this.dateOfBirth = dateOfBirth;
-this.accountStatus = status;
-this.createdAt = createdAt;
-this.currentStreak = currentStreak;
-this.longestStreak = longestStreak;
-this.lastActivityDate = lastActivityDate;
-this.questionsPerDay = questionsPerDay;
-this.currentProgress = currentProgress;
-this.goalDate = goalDate;
-this.isAdmin = isAdmin;
-this.solutions = solutions;
-this.attemptedQuestions = new HashMap<>();
-this.bookmarkedQuestions = new ArrayList<>();
-}
+    public User(UUID userId, String username, String passwordHash, String email,
+        LocalDate dateOfBirth, AccountStatus status, LocalDate createdAt,
+        int currentStreak, int longestStreak, LocalDate lastActivityDate,
+        int questionsPerDay, int currentProgress, LocalDate goalDate,
+        boolean isAdmin, ArrayList<Solution> solutions) {
+        this.userId = userId;
+        this.username = username;
+        this.passwordHash = passwordHash;
+        this.email = email;
+        this.dateOfBirth = dateOfBirth;
+        this.accountStatus = status;
+        this.createdAt = createdAt;
+        this.currentStreak = currentStreak;
+        this.longestStreak = longestStreak;
+        this.lastActivityDate = lastActivityDate;
+        this.questionsPerDay = questionsPerDay;
+        this.currentProgress = currentProgress;
+        this.goalDate = goalDate;
+        this.isAdmin = isAdmin;
+        this.solutions = solutions;
+        this.attemptedQuestions = new HashMap<>();
+        this.bookmarkedQuestions = new ArrayList<>();
+    }
 
     public boolean verifyPassword(String password) {
         // TODO: Replace with BCrypt hashing
@@ -191,7 +191,8 @@ this.bookmarkedQuestions = new ArrayList<>();
 
     @Override
     public String toString() {
-        return "User{username='" + username + "', email='" + email + "', streak=" + currentStreak + ", status=" + accountStatus + "}";
+        return "User{username='" + username + "', email='" + email + "', streak=" + currentStreak
+                + ", status=" + accountStatus + ", isAdmin=" + isAdmin + "}";
     }
 
     // Getters and Setters
@@ -230,6 +231,9 @@ this.bookmarkedQuestions = new ArrayList<>();
 
     public LocalDate getGoalDate() { return goalDate; }
     public void setGoalDate(LocalDate goalDate) { this.goalDate = goalDate; }
+
+    public boolean isAdmin() { return isAdmin; }
+    public void setAdmin(boolean isAdmin) { this.isAdmin = isAdmin; }
 
     public HashMap<Question, Integer> getAttemptedQuestions() { return attemptedQuestions; }
     public void setAttemptedQuestions(HashMap<Question, Integer> attemptedQuestions) { this.attemptedQuestions = attemptedQuestions; }
