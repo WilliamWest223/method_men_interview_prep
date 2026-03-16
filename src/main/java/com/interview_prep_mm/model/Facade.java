@@ -154,7 +154,7 @@ public class Facade {
         question.addComment(comment);
         return comment;
     }
-
+ 
     public Comment addCommentToSolution(Solution solution, String content) {
         if (!isLoggedIn() || solution == null || content == null || content.isBlank()) {
             return null;
@@ -372,13 +372,13 @@ public class Facade {
             return null;
         }
 
-        User newUser = new User(UUID.randomUUID(), username, passwordHash, email,
+        User newUser = new User(UUID.randomUUID(), username, String.valueOf(passwordHash.hashCode()), email,
                 dateOfBirth, AccountStatus.ACTIVE, LocalDate.now(),
                 0, 0, LocalDate.now(), 1, 0, LocalDate.now().plusYears(1),
                 false, new ArrayList<Solution>());
 
         ul.addUser(newUser);
-        DataWriter.saveUsers(ul.getUsers());
+        DataWriter.saveUsersToFile(ul.getUsers());
         return newUser;
     }
 }

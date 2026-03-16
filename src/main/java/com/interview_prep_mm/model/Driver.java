@@ -87,7 +87,7 @@ public class Driver {
                 break;
             }
         }
-        if (found = true) {
+        if (found == true) {
             System.out.println("PASS - User found in JSON\n");
         } else {
             System.out.println("FAIL - User not in JSON\n");

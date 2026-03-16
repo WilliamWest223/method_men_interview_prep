@@ -1,29 +1,37 @@
 package com.interview_prep_mm.model;
-
+ 
 import java.io.FileWriter;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.Map;
-
+ 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
-
+ 
 /**
  * @author Hayden Gregoire
 */
 public class DataWriter extends DataConstants {
-
+ 
     public static boolean saveUsers(ArrayList<User> users) {
         ArrayList<Map<String, Object>> usersJSON = new ArrayList<>();
-
+ 
         for (User user : users) {
             usersJSON.add(getUserJSON(user));
         }
-
+ 
         return writeToFile(USER_TEMP_FILE_NAME, usersJSON);
     }
 
+    public static boolean saveUsersToFile(ArrayList<User> users) {
+        ArrayList<Map<String, Object>> usersJSON = new ArrayList<>();
+        for (User user : users) {
+            usersJSON.add(getUserJSON(user));
+        }
+        return writeToFile(USER_FILE_NAME, usersJSON);
+    }
+ 
     public static boolean saveQuestions(ArrayList<Question> questions) {
         ArrayList<Map<String, Object>> questionsJSON = new ArrayList<>();
     
@@ -33,10 +41,10 @@ public class DataWriter extends DataConstants {
     
         return writeToFile(QUESTION_TEMP_FILE_NAME, questionsJSON);
     }
-
+ 
     private static Map<String, Object> getUserJSON(User user) {
         Map<String, Object> userJSON = new LinkedHashMap<>();
-
+ 
         userJSON.put(USER_ID, user.getUserId().toString());
         userJSON.put(USER_USERNAME, user.getUsername());
         userJSON.put(USER_PASSWORD_HASH, user.getPasswordHash());
@@ -50,8 +58,8 @@ public class DataWriter extends DataConstants {
         userJSON.put(USER_QUESTIONS_PER_DAY, user.getQuestionsPerDay());
         userJSON.put(USER_CURRENT_PROGRESS, user.getCurrentProgress());
         userJSON.put(USER_GOAL_DATE, user.getGoalDate().toString());
-        //userJSON.put(USER_IS_ADMIN, user.isAdmin());
-
+        userJSON.put(USER_IS_ADMIN, user.isAdmin());
+ 
         // Solutions
         ArrayList<Map<String, Object>> solutionsJSON = new ArrayList<>();
         if (user.getSolutions() != null) {
@@ -60,14 +68,13 @@ public class DataWriter extends DataConstants {
             }
         }
         userJSON.put(USER_SOLUTIONS, solutionsJSON);
-
+ 
         return userJSON;
     }
-
+ 
     private static Map<String, Object> getSolutionJSON(Solution solution) {
         Map<String, Object> solutionJSON = new LinkedHashMap<>();
-
-        solutionJSON.put(SOLUTION_ID, solution.getSolutionId().toString());
+ 
         solutionJSON.put(SOLUTION_CONTENT, solution.getContent());
         solutionJSON.put(SOLUTION_CODE_FILE, solution.getCodeFile());
         solutionJSON.put(SOLUTION_IMAGE_PATH, solution.getImagePath());
@@ -75,7 +82,7 @@ public class DataWriter extends DataConstants {
         solutionJSON.put(SOLUTION_TIME_SPENT, solution.getTimeSpent());
         solutionJSON.put(SOLUTION_UPVOTES, solution.getUpvotes());
         solutionJSON.put(SOLUTION_DOWNVOTES, solution.getDownvotes());
-
+ 
         // Author
         Map<String, Object> authorJSON = new LinkedHashMap<>();
         if (solution.getAuthor() != null) {
@@ -87,10 +94,10 @@ public class DataWriter extends DataConstants {
         }
         solutionJSON.put(SOLUTION_AUTHOR, authorJSON);
         solutionJSON.put(SOLUTION_COMMENTS, new ArrayList<>());
-
+ 
         return solutionJSON;
     }
-
+ 
     private static Map<String, Object> getQuestionJSON(Question question) {
         Map<String, Object> questionJSON = new LinkedHashMap<>();
     
@@ -117,7 +124,7 @@ public class DataWriter extends DataConstants {
     
         return questionJSON;
     }
-
+ 
     private static Map<String, Object> getCommentJSON(Comment comment) {
         Map<String, Object> commentJSON = new LinkedHashMap<>();
     
@@ -146,7 +153,7 @@ public class DataWriter extends DataConstants {
     
         return commentJSON;
     }
-
+ 
     private static boolean writeToFile(String fileName, ArrayList<Map<String, Object>> data) {
         try (FileWriter file = new FileWriter(fileName)) {
             Gson gson = new GsonBuilder()
@@ -160,17 +167,17 @@ public class DataWriter extends DataConstants {
             return false;
         }
     }
-
+ 
     public static void main(String[] args) {
         ArrayList<User> users = DataLoader.getUsers();
         boolean userSuccess = saveUsers(users);
-
+ 
         if (userSuccess) {
             System.out.println("Users saved successfully.");
         } else {
             System.out.println("Failed to save users.");
         }
-
+ 
         ArrayList<Question> questions = DataLoader.getQuestions();
         boolean questionSuccess = saveQuestions(questions);
         if (questionSuccess) {
