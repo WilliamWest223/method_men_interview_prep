@@ -100,5 +100,6 @@ public class Driver {
         } else {
             System.out.println("FAIL - New user added\n");
         }
+        facade.shutdown();;
     }
 }

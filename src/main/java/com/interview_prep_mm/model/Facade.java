@@ -378,7 +378,7 @@ public class Facade {
                 false, new ArrayList<Solution>());
 
         ul.addUser(newUser);
-        DataWriter.saveUsersToFile(ul.getUsers());
+        DataWriter.saveUsers(ul.getUsers());
         return newUser;
     }
 }
