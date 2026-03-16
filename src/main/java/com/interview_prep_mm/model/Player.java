@@ -11,7 +11,7 @@ import java.util.UUID;
  */
 public class Player extends User {
 
-    public Player(UUID userId, String username, String passwordHash, String email,
+    public Player(String userId, String username, String passwordHash, String email,
                   LocalDate dateOfBirth, AccountStatus status, LocalDate createdAt,
                   int currentStreak, int longestStreak, LocalDate lastActivityDate,
                   int questionsPerDay, int currentProgress, LocalDate goalDate,
@@ -23,7 +23,7 @@ public class Player extends User {
     }
 
     public Player(String username, String password, String email, LocalDate dateOfBirth) {
-        super(UUID.randomUUID(), username,
+        super(UUID.randomUUID().toString(), username,
               String.valueOf(password.hashCode()), // TODO: Replace with BCrypt hashing
               email, dateOfBirth, AccountStatus.ACTIVE, LocalDate.now(),
               0, 0, null, 0, 0, null,

@@ -4,7 +4,6 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Objects;
-import java.util.UUID;
 
 /**
  * User
@@ -12,7 +11,7 @@ import java.util.UUID;
  */
 public class User {
 
-    private UUID userId;
+    private String userId;
     private String username;
     private String passwordHash;
     private String email;
@@ -30,7 +29,7 @@ public class User {
     private ArrayList<Solution> solutions;
     private AccountStatus accountStatus;
 
-    public User(UUID userId, String username, String passwordHash, String email,
+    public User(String userId, String username, String passwordHash, String email,
                 LocalDate dateOfBirth, AccountStatus status, LocalDate createdAt,
                 int currentStreak, int longestStreak, LocalDate lastActivityDate,
                 int questionsPerDay, int currentProgress, LocalDate goalDate,
@@ -54,7 +53,7 @@ public class User {
         this.bookmarkedQuestions = bookmarkedQuestions;
     }
 
-    public User(UUID userId, String username, String passwordHash, String email,
+    public User(String userId, String username, String passwordHash, String email,
         LocalDate dateOfBirth, AccountStatus status, LocalDate createdAt,
         int currentStreak, int longestStreak, LocalDate lastActivityDate,
         int questionsPerDay, int currentProgress, LocalDate goalDate, boolean isAdmin) {
@@ -77,7 +76,7 @@ public class User {
         this.bookmarkedQuestions = new ArrayList<>();
     }
 
-    public User(UUID userId, String username, String passwordHash, String email,
+    public User(String userId, String username, String passwordHash, String email,
         LocalDate dateOfBirth, AccountStatus status, LocalDate createdAt,
         int currentStreak, int longestStreak, LocalDate lastActivityDate,
         int questionsPerDay, int currentProgress, LocalDate goalDate,
@@ -196,8 +195,8 @@ public class User {
     }
 
     // Getters and Setters
-    public UUID getUserId() { return userId; }
-    public void setUserId(UUID userId) { this.userId = userId; }
+    public String getUserId() { return userId; }
+    public void setUserId(String userId) { this.userId = userId; }
 
     public String getUsername() { return username; }
     public void setUsername(String username) { this.username = username; }

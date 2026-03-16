@@ -4,7 +4,6 @@ import java.io.File;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.UUID;
 
 /**
  * Contributor
@@ -17,7 +16,7 @@ public class Contributor extends Player {
     private File resume;
     private String degree;
 
-    public Contributor(UUID userId, String username, String passwordHash, String email,
+    public Contributor(String userId, String username, String passwordHash, String email,
                        LocalDate dateOfBirth, AccountStatus status, LocalDate createdAt,
                        int currentStreak, int longestStreak, LocalDate lastActivityDate,
                        int questionsPerDay, int currentProgress, LocalDate goalDate,

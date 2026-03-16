@@ -372,7 +372,7 @@ public class Facade {
             return null;
         }
 
-        User newUser = new User(UUID.randomUUID(), username, String.valueOf(passwordHash.hashCode()), email,
+        User newUser = new User(UUID.randomUUID().toString(), username, String.valueOf(passwordHash.hashCode()), email,
                 dateOfBirth, AccountStatus.ACTIVE, LocalDate.now(),
                 0, 0, LocalDate.now(), 1, 0, LocalDate.now().plusYears(1),
                 false, new ArrayList<Solution>());
