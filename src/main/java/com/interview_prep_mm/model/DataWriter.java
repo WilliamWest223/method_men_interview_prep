@@ -45,7 +45,7 @@ public class DataWriter extends DataConstants {
     private static Map<String, Object> getUserJSON(User user) {
         Map<String, Object> userJSON = new LinkedHashMap<>();
  
-        userJSON.put(USER_ID, user.getUserId().toString());
+        userJSON.put(USER_ID, user.getUserId());
         userJSON.put(USER_USERNAME, user.getUsername());
         userJSON.put(USER_PASSWORD_HASH, user.getPasswordHash());
         userJSON.put(USER_EMAIL, user.getEmail());
@@ -86,7 +86,7 @@ public class DataWriter extends DataConstants {
         // Author
         Map<String, Object> authorJSON = new LinkedHashMap<>();
         if (solution.getAuthor() != null) {
-            authorJSON.put(USER_ID, solution.getAuthor().getUserId().toString());
+            authorJSON.put(USER_ID, solution.getAuthor().getUserId());
             authorJSON.put(USER_USERNAME, solution.getAuthor().getUsername());
         } else {
             authorJSON.put(USER_ID, "unknown");
@@ -101,7 +101,7 @@ public class DataWriter extends DataConstants {
     private static Map<String, Object> getQuestionJSON(Question question) {
         Map<String, Object> questionJSON = new LinkedHashMap<>();
     
-        questionJSON.put(QUESTION_ID, question.getQuestionId().toString());
+        questionJSON.put(QUESTION_ID, question.getQuestionId());
         questionJSON.put(QUESTION_NAME, question.getName());
         questionJSON.put(QUESTION_DESCRIPTION, question.getDescription());
         questionJSON.put(QUESTION_TYPE, question.getQuestionType().toString());

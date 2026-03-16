@@ -39,7 +39,12 @@ public class QuestionList {
     }
 
     public void updateQuestion(Question question) {
-        
+        for (int i = 0; i < questions.size(); i++) {
+            if (questions.get(i).getQuestionId().equals(question.getQuestionId())) {
+                questions.set(i, question);
+                return;
+            }
+        }
     }
 
     public Question findQuestionByName(String name) {
@@ -54,7 +59,7 @@ public class QuestionList {
 
     public ArrayList<Question> searchQuestions(String keyword, ArrayList<Topic> topics,
                                                Course course, Difficulty difficulty) {
-        return null;
+        return new ArrayList<>();
     }
 
     public ArrayList<Question> getQuestionsByAuthor(Contributor author) {
@@ -83,7 +88,7 @@ public class QuestionList {
         ArrayList<Question> results = new ArrayList<>();
         if (course == null) return results;
         for (Question q : questions) {
-            if (course.equals(q)) {
+            if (course.equals(q.getCourse())) {
                 results.add(q);
             }
         }
