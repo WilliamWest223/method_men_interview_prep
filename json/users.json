@@ -13,17 +13,9 @@
     "questionsPerDay": 3,
     "currentProgress": 1,
     "goalDate": "2026-12-31",
-    "attemptedQuestions": {
-      "question1": 1,
-      "question2": 2
-    },
+    "isAdmin": false,
     "solutions": [
       {
-        "solutionId": "solution1",
-        "author": {
-          "userId": "00000000-0000-0000-0000-000000000000",
-          "username": "codewarrior67"
-        },
         "content": "public class QuestionNode { private Question question;  private QuestionNode next;...",
         "codeFile": "LinkedListSolution.java",
         "imagePath": "assets/images/sol1_diagram.png",
@@ -31,17 +23,13 @@
         "timeSpent": 25,
         "upvotes": 10,
         "downvotes": 1,
+        "author": {
+          "userId": "unknown",
+          "username": "unknown"
+        },
         "comments": []
       }
-    ],
-    "bookmarkedQuestions": [
-      {
-        "questionId": "question1",
-        "title": "Create a Linked List",
-        "difficulty": "Medium"
-      }
-    ],
-    "isAdmin": false
+    ]
   },
   {
     "userId": "00000000-0000-0000-0000-000000000001",
@@ -57,16 +45,9 @@
     "questionsPerDay": 2,
     "currentProgress": 4,
     "goalDate": "2026-12-31",
-    "attemptedQuestions": {
-      "question2": 2
-    },
+    "isAdmin": false,
     "solutions": [
       {
-        "solutionId": "solution2",
-        "author": {
-          "userId": "00000000-0000-0000-0000-000000000001",
-          "username": "ILOVECOMPSCI"
-        },
         "content": "Built a recursive function for fibonacci number ",
         "codeFile": "Solution.java",
         "imagePath": "assets/images/solution2.JPG",
@@ -74,16 +55,29 @@
         "timeSpent": 45,
         "upvotes": 5,
         "downvotes": 0,
+        "author": {
+          "userId": "unknown",
+          "username": "unknown"
+        },
         "comments": []
       }
-    ],
-    "bookmarkedQuestions": [
-      {
-        "questionId": "question2",
-        "title": "Recursive Function",
-        "difficulty": "Easy"
-      }
-    ],
-    "isAdmin": false
+    ]
+  },
+  {
+    "userId": "aaafeb62-468c-492d-a024-037cb4fec434",
+    "username": "BillyBob22",
+    "passwordHash": "-1192248225",
+    "email": "Billy@gmail.com",
+    "dateOfBirth": "2004-05-15",
+    "status": "ACTIVE",
+    "createdAt": "2026-03-15",
+    "currentStreak": 0,
+    "longestStreak": 0,
+    "lastActivityDate": "2026-03-15",
+    "questionsPerDay": 1,
+    "currentProgress": 0,
+    "goalDate": "2027-03-15",
+    "isAdmin": false,
+    "solutions": []
   }
 ]

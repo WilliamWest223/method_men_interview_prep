@@ -1,5 +1,5 @@
 package com.interview_prep_mm.model;
-
+ 
 import java.io.FileReader;
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -7,22 +7,22 @@ import java.util.UUID;
 import org.json.simple.JSONArray;
 import org.json.simple.JSONObject;
 import org.json.simple.parser.JSONParser;
-
+ 
 /**
  * @author Hayden Gregoire
  */
 public class DataLoader extends DataConstants {
-
+ 
     public static ArrayList<User> getUsers() {
         ArrayList<User> users = new ArrayList<User>();
-
+ 
         try {
             FileReader reader = new FileReader(USER_FILE_NAME);
             JSONArray usersJSON = (JSONArray) new JSONParser().parse(reader);
-
+ 
             for (int i = 0; i < usersJSON.size(); i++) {
                 JSONObject userJSON = (JSONObject) usersJSON.get(i);
-
+ 
                 UUID userId = UUID.fromString((String) userJSON.get(USER_ID));
                 String username = (String) userJSON.get(USER_USERNAME);
                 String passwordHash = (String) userJSON.get(USER_PASSWORD_HASH);
@@ -36,8 +36,9 @@ public class DataLoader extends DataConstants {
                 int questionsPerDay = ((Long) userJSON.get(USER_QUESTIONS_PER_DAY)).intValue();
                 int currentProgress = ((Long) userJSON.get(USER_CURRENT_PROGRESS)).intValue();
                 LocalDate goalDate = LocalDate.parse((String) userJSON.get(USER_GOAL_DATE));
-                boolean isAdmin = (boolean) userJSON.get(USER_IS_ADMIN);
-
+                Object isAdminObj = userJSON.get(USER_IS_ADMIN);
+                boolean isAdmin = isAdminObj != null && (boolean) isAdminObj;
+ 
                 // Solutions
                 ArrayList<Solution> solutions = new ArrayList<>();
                 JSONArray solutionsJSON = (JSONArray) userJSON.get(USER_SOLUTIONS);
@@ -50,21 +51,21 @@ public class DataLoader extends DataConstants {
                         }
                     }
                 }
-
+ 
                 users.add(new User(userId, username, passwordHash, email, dateOfBirth,
                         status, createdAt, currentStreak, longestStreak, lastActivityDate,
                         questionsPerDay, currentProgress, goalDate, isAdmin, solutions));
             }
-
+ 
             return users;
-
+ 
         } catch (Exception e) {
             e.printStackTrace();
         }
-
+ 
         return users;
     }
-
+ 
     public static ArrayList<Question> getQuestions() {
         ArrayList<Question> questions = new ArrayList<Question>();
     
@@ -97,7 +98,7 @@ public class DataLoader extends DataConstants {
                     }
                 }
     
-                questions.add(new Question(questionId, name, description, questionType,
+                questions.add(new Question(questionId.toString(), name, description, questionType,
                         difficulty, goalTime, course, createdAt,
                         upvotes, downvotes, isDailyQuestion, comments));
             }
@@ -110,10 +111,9 @@ public class DataLoader extends DataConstants {
     
         return questions;
     }
-
+ 
     private static Solution parseSolution(JSONObject solutionJSON) {
         try {
-            String solutionId = (String) solutionJSON.get(SOLUTION_ID);
             String content = (String) solutionJSON.get(SOLUTION_CONTENT);
             String codeFile = (String) solutionJSON.get(SOLUTION_CODE_FILE);
             String imagePath = (String) solutionJSON.get(SOLUTION_IMAGE_PATH);
@@ -121,21 +121,20 @@ public class DataLoader extends DataConstants {
             int timeSpent = ((Long) solutionJSON.get(SOLUTION_TIME_SPENT)).intValue();
             int upvotes = ((Long) solutionJSON.get(SOLUTION_UPVOTES)).intValue();
             int downvotes = ((Long) solutionJSON.get(SOLUTION_DOWNVOTES)).intValue();
-
-            // Author
-            JSONObject authorJSON = (JSONObject) solutionJSON.get(SOLUTION_AUTHOR);
-            UUID authorId = UUID.fromString((String) authorJSON.get(USER_ID));
-            String authorUsername = (String) authorJSON.get(USER_USERNAME);
-
-            return new Solution(solutionId, authorId, authorUsername, content,
-                    codeFile, imagePath, submittedAt, timeSpent, upvotes, downvotes);
-
+ 
+            // author left null during user-load to avoid infinite recursion with UserList
+            User author = null;
+ 
+            // Question is not available at user-load time; null until questions are loaded
+            return new Solution(null, author, content, codeFile, imagePath,
+                    submittedAt, timeSpent, new ArrayList<>(), upvotes, downvotes);
+ 
         } catch (Exception e) {
             e.printStackTrace();
             return null;
         }
     }
-
+ 
     private static Comment parseComment(JSONObject commentJSON) {
         try {
             String content = (String) commentJSON.get(COMMENT_CONTENT);
@@ -143,13 +142,8 @@ public class DataLoader extends DataConstants {
             int downvotes = ((Long) commentJSON.get(COMMENT_DOWNVOTES)).intValue();
             LocalDate createdAt = LocalDate.parse((String) commentJSON.get(COMMENT_CREATED_AT));
     
-            // Look up author by username
+            // author left null during load to avoid infinite recursion with UserList
             User author = null;
-            JSONObject authorJSON = (JSONObject) commentJSON.get(COMMENT_AUTHOR);
-            if (authorJSON != null) {
-                String username = (String) authorJSON.get(USER_USERNAME);
-                author = UserList.getInstance().findUserByUsername(username);
-            }
     
             Comment comment = new Comment(author, content, createdAt, upvotes, downvotes);
     
@@ -169,7 +163,7 @@ public class DataLoader extends DataConstants {
             return null;
         }
     }
-
+ 
     //Main method for testing loading
     public static void main(String[] args) {
         ArrayList<User> users = DataLoader.getUsers();

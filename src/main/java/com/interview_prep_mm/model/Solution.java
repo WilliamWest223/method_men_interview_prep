@@ -2,7 +2,6 @@ package com.interview_prep_mm.model;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
-import java.util.Objects;
 
 /**
  * 
@@ -24,8 +23,8 @@ public class Solution {
     private int downvotes;
 
     public Solution(Question question, User author, String content, String codeFile, String imagePath, LocalDate submittedAt, int timeSpent, ArrayList<Comment> comments, int upvotes, int downvotes) {
-        this.question = Objects.requireNonNull(question, "question cannot be null");
-        this.author = Objects.requireNonNull(author, "author cannot be null");
+        this.question = question; // may be null during loading
+        this.author = author;
         this.content = (content == null) ? "" : content;
         this.codeFile = codeFile;
         this.imagePath = imagePath;
