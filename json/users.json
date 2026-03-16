@@ -62,22 +62,5 @@
         "comments": []
       }
     ]
-  },
-  {
-    "userId": "aaafeb62-468c-492d-a024-037cb4fec434",
-    "username": "BillyBob22",
-    "passwordHash": "-1192248225",
-    "email": "Billy@gmail.com",
-    "dateOfBirth": "2004-05-15",
-    "status": "ACTIVE",
-    "createdAt": "2026-03-15",
-    "currentStreak": 0,
-    "longestStreak": 0,
-    "lastActivityDate": "2026-03-15",
-    "questionsPerDay": 1,
-    "currentProgress": 0,
-    "goalDate": "2027-03-15",
-    "isAdmin": false,
-    "solutions": []
   }
 ]
