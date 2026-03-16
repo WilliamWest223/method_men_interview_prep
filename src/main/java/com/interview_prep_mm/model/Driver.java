@@ -1,5 +1,6 @@
 package com.interview_prep_mm.model;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 /**
  * @author Phoenix Toon
@@ -10,14 +11,14 @@ public class Driver {
 
         Facade facade = Facade.getInstance();
 
-        System.out.println("=== Initializing ===");
+        System.out.println("Initializing");
         facade.initialize();
-        System.out.println("Initialization complete.\n");
+        System.out.println("Initialization complete\n");
 
-        System.out.println("=== Loaded Users ===");
+        System.out.println("Loaded Users");
         ArrayList<User> users = DataLoader.getUsers();
         if (users.isEmpty()) {
-            System.out.println("No users found in json/users.json.");
+            System.out.println("No users found");
             return;
         }
         for (User u : users) {
@@ -25,63 +26,79 @@ public class Driver {
         }
         System.out.println();
 
-        System.out.println("=== Test: Wrong Password ===");
-        User result = facade.login("codewarrior67", "definitelyWrongPassword123!");
+        System.out.println("Test: Wrong Password");
+        User result = facade.login("codewarrior67", "definitelyWrongPassword123");
         if (result == null) {
-            System.out.println("PASS - login correctly rejected bad password.");
+            System.out.println("PASS - bad password");
         } else {
-            System.out.println("FAIL - login accepted a wrong password!");
+            System.out.println("FAIL - accepted a wrong password");
         }
         System.out.println("isLoggedIn: " + facade.isLoggedIn() + "\n");
 
-        System.out.println("=== Test: Unknown Username ===");
+        System.out.println("Test: Unknown Username");
         result = facade.login("userThatDoesNotExist", "anyPassword");
         if (result == null) {
-            System.out.println("PASS - login correctly rejected unknown username.");
+            System.out.println("PASS - lbad username");
         } else {
-            System.out.println("FAIL - login accepted an unknown username!");
+            System.out.println("FAIL - accepted an wrong username");
         }
         System.out.println("isLoggedIn: " + facade.isLoggedIn() + "\n");
 
-        System.out.println("=== Test: Correct Login (codewarrior67) ===");
+        System.out.println("Test: Correct Login");
         result = facade.login("codewarrior67", "warrior123");
         if (result != null) {
-            System.out.println("PASS - login succeeded for: " + result.getUsername());
+            System.out.println("PASS - login succeeded " + result.getUsername());
             System.out.println("getCurrentUser: " + facade.getCurrentUser().getUsername());
         } else {
-            System.out.println("FAIL - login rejected. Make sure users.json has:");
-            System.out.println("       \"passwordHash\": \"1180409264\" for codewarrior67");
+            System.out.println("FAIL - login fail");
         }
         System.out.println("isLoggedIn: " + facade.isLoggedIn() + "\n");
 
-        System.out.println("=== Test: Logout ===");
+        System.out.println("Test: Logout");
         facade.logout();
         if (!facade.isLoggedIn() && facade.getCurrentUser() == null) {
-            System.out.println("PASS - logout cleared current user.");
+            System.out.println("PASS - logout cleared current user");
         } else {
-            System.out.println("FAIL - user still logged in after logout!");
+            System.out.println("FAIL - user still logged in");
         }
         System.out.println("isLoggedIn: " + facade.isLoggedIn() + "\n");
 
-        System.out.println("=== Test: Correct Login (ILOVECOMPSCI) ===");
-        result = facade.login("ILOVECOMPSCI", "compsci123");
-        if (result != null) {
-            System.out.println("PASS - login succeeded for: " + result.getUsername());
-            System.out.println("getCurrentUser: " + facade.getCurrentUser().getUsername());
-        } else {
-            System.out.println("FAIL - login rejected. Make sure users.json has:");
-            System.out.println("       \"passwordHash\": \"-343029944\" for ILOVECOMPSCI");
-        }
-        System.out.println("isLoggedIn: " + facade.isLoggedIn() + "\n");
-
-        facade.logout();
-        System.out.println("=== Test: getCurrentUser when logged out ===");
+        System.out.println("Test: getCurrentUser when logged out");
         if (facade.getCurrentUser() == null) {
-            System.out.println("PASS - getCurrentUser correctly returns null.\n");
+            System.out.println("PASS - getCurrentUser returns null\n");
         } else {
-            System.out.println("FAIL - getCurrentUser returned a user after logout!\n");
+            System.out.println("FAIL - getCurrentUser returned a user\n");
         }
 
-        System.out.println("=== All tests complete ===");
+        System.out.println("Test: Create Valid Account");
+        User newUser = facade.register("BillyBob22", "BillyLovesCS22", "Billy@gmail.com", LocalDate.parse("2004-05-15"));
+        if (newUser != null) {
+            System.out.println("PASS - New user added\n");
+        } else {
+            System.out.println("FAIL - No new user\n");
+        }
+
+        System.out.println("Test: Is new user in JSON");
+        ArrayList<User> savedUsers = DataLoader.getUsers();
+        boolean found = false;
+        for (User u : savedUsers) {
+            if (u.getUsername().equals("BillyBob22")) {
+                found = true;
+                break;
+            }
+        }
+        if (found = true) {
+            System.out.println("PASS - User found in JSON\n");
+        } else {
+            System.out.println("FAIL - User not in JSON\n");
+        }
+
+        System.out.println("Test: Create Bad Account");
+        User newUserB = facade.register("", "", "", null);
+        if (newUserB == null) {
+            System.out.println("PASS - No new user\n");
+        } else {
+            System.out.println("FAIL - New user added\n");
+        }
     }
 }

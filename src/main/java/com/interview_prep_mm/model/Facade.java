@@ -356,6 +356,12 @@ public class Facade {
             return null;
         }
 
+        if (username == null || username.isBlank() ||
+        passwordHash == null || passwordHash.isBlank() ||
+        email == null || email.isBlank() ||
+        dateOfBirth == null) {
+            return null;
+        }
         // check if username already exists
         if (ul.findUserByUsername(username) != null) {
             return null;
