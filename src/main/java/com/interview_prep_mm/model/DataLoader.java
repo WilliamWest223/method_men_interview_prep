@@ -45,7 +45,9 @@ public class DataLoader extends DataConstants {
                     for (int j = 0; j < solutionsJSON.size(); j++) {
                         JSONObject solutionJSON = (JSONObject) solutionsJSON.get(j);
                         Solution solution = parseSolution(solutionJSON);
-                        if (solution != null) solutions.add(solution);
+                        if (solution != null) {
+                            solutions.add(solution);
+                        }
                     }
                 }
 
@@ -85,19 +87,49 @@ public class DataLoader extends DataConstants {
                 int downvotes = ((Long) questionJSON.get(QUESTION_DOWNVOTES)).intValue();
                 boolean isDailyQuestion = (boolean) questionJSON.get(QUESTION_IS_DAILY);
 
+                // Tags
+                ArrayList<String> tags = new ArrayList<>();
+                JSONArray tagsJSON = (JSONArray) questionJSON.get(QUESTION_TAGS);
+                if (tagsJSON != null) {
+                    for (Object tag : tagsJSON) {
+                        tags.add((String) tag);
+                    }
+                }
+
+                // Hints
+                ArrayList<String> hints = new ArrayList<>();
+                JSONArray hintsJSON = (JSONArray) questionJSON.get(QUESTION_HINTS);
+                if (hintsJSON != null) {
+                    for (Object hint : hintsJSON) {
+                        hints.add((String) hint);
+                    }
+                }
+
+                // Topics
+                ArrayList<Topic> topics = new ArrayList<>();
+                JSONArray topicsJSON = (JSONArray) questionJSON.get(QUESTION_TOPICS);
+                if (topicsJSON != null) {
+                    for (Object topic : topicsJSON) {
+                        topics.add(Topic.valueOf((String) topic));
+                    }
+                }
+
                 // Comments
                 ArrayList<Comment> comments = new ArrayList<>();
                 JSONArray commentsJSON = (JSONArray) questionJSON.get(QUESTION_COMMENTS);
                 if (commentsJSON != null) {
                     for (int j = 0; j < commentsJSON.size(); j++) {
                         Comment comment = parseComment((JSONObject) commentsJSON.get(j));
-                        if (comment != null) comments.add(comment);
+                        if (comment != null) {
+                            comments.add(comment);
+                        }
                     }
                 }
 
                 questions.add(new Question(questionId, name, description, questionType,
-                        difficulty, goalTime, course, createdAt,
-                        upvotes, downvotes, isDailyQuestion, comments));
+                    difficulty, goalTime, course, createdAt,
+                    upvotes, downvotes, isDailyQuestion, comments,
+                    tags, hints, topics));
             }
 
             return questions;
@@ -118,18 +150,11 @@ public class DataLoader extends DataConstants {
             int timeSpent = ((Long) solutionJSON.get(SOLUTION_TIME_SPENT)).intValue();
             int upvotes = ((Long) solutionJSON.get(SOLUTION_UPVOTES)).intValue();
             int downvotes = ((Long) solutionJSON.get(SOLUTION_DOWNVOTES)).intValue();
-
-            // Look up author by username from UserList
-            User author = null;
-            JSONObject authorJSON = (JSONObject) solutionJSON.get(SOLUTION_AUTHOR);
-            if (authorJSON != null) {
-                String authorUsername = (String) authorJSON.get(USER_USERNAME);
-                author = UserList.getInstance().findUserByUsername(authorUsername);
-            }
-
-            return new Solution(null, author, content, codeFile, imagePath,
+    
+            // author cannot be resolved during user loading — set null, resolved later
+            return new Solution(null, null, content, codeFile, imagePath,
                     submittedAt, timeSpent, new ArrayList<>(), upvotes, downvotes);
-
+    
         } catch (Exception e) {
             e.printStackTrace();
             return null;
@@ -158,7 +183,9 @@ public class DataLoader extends DataConstants {
             if (repliesJSON != null) {
                 for (int i = 0; i < repliesJSON.size(); i++) {
                     Comment reply = parseComment((JSONObject) repliesJSON.get(i));
-                    if (reply != null) comment.addReply(reply);
+                    if (reply != null) {
+                        comment.addReply(reply);
+                    }
                 }
             }
 
