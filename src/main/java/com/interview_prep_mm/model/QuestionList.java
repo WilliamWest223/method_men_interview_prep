@@ -70,7 +70,7 @@ public class QuestionList {
             boolean matchesTopics     = topics == null     || topics.isEmpty()
                                         || (q.getTopics() != null && q.getTopics().containsAll(topics));
 
-            if (matchesKeyword || matchesCourse || matchesDifficulty || matchesTopics) {
+            if (matchesKeyword && matchesCourse && matchesDifficulty && matchesTopics) {
                 results.add(q);
             }
         }
