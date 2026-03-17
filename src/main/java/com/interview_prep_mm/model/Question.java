@@ -3,6 +3,7 @@ package com.interview_prep_mm.model;
 import java.io.File;
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.Random;
 
 
@@ -12,7 +13,7 @@ import java.util.Random;
  * @author Dawson Prewett 
  * @author Will West
  */
-public class Question {
+public class Question implements Votable {
 
     private String questionId;
     private String name;
@@ -39,6 +40,7 @@ public class Question {
     private String imagePath;
     private File picture;
     private ArrayList<Section> sections;
+    private HashMap<User, Integer> userVotes = new HashMap<>();
 
     public Question(String questionId, String name, String description, QuestionType questionType,
             ArrayList<String> tags, ArrayList<String> hints, Difficulty difficulty,
@@ -191,17 +193,43 @@ public class Question {
         }
     }
 
-    public void upvote() {
+    public void upvote(User user) {
+        int status = getVoteStatus(user);
+        if (status == 1) {
+            return; // already upvoted
+
+        }
+        if (status == -1) {
+            downvotes--; // switching from downvote
+
+        }
         upvotes++;
+        userVotes.put(user, 1);
     }
 
-    public void downvote() {
-        downvotes++;
+    @Override
+    public void downvote(User user) {
+        int status = getVoteStatus(user);
+        if (status == -1) {
+            return; // already downvoted
+
+                }if (status == 1) {
+            upvotes--; // switching from upvote
+
+                }downvotes++;
+        userVotes.put(user, -1);
     }
 
+    @Override
     public int getVoteScore() {
         return upvotes - downvotes;
     }
+
+    @Override
+    public int getVoteStatus(User user) {
+        return userVotes.getOrDefault(user, 0);
+    }
+
 
     public void markAsDailyQuestion() {
         isDailyQuestion = true;
