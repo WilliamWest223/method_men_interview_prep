@@ -199,6 +199,26 @@ System.out.println();
         }
         System.out.println();
 
+        System.out.println("Test: Daily Question Consistency");
+        Question daily1 = facade.getDailyQuestion();
+        Question daily2 = facade.getDailyQuestion();
+        if (daily1 == null) {
+            System.out.println("FAIL - No daily question returned");
+        } else if (daily1 == daily2) {
+            System.out.println("PASS - Daily question is consistent: " + daily1.getName());
+        } else {
+            System.out.println("FAIL - Daily question changed between calls");
+        }
+        System.out.println();
+
+        System.out.println("Test: Daily Question Flag");
+        if (daily1 != null && daily1.isDailyQuestion()) {
+            System.out.println("PASS - isDailyQuestion flag is set");
+        } else {
+            System.out.println("FAIL - isDailyQuestion flag not set");
+        }
+        System.out.println();
+
         facade.logout();
 
     }
