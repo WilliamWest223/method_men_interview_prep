@@ -101,5 +101,62 @@ public class Driver {
             System.out.println("FAIL - New user added\n");
         }
         facade.shutdown();;
+
+
+       System.out.println("Test: Search Questions by Keyword");
+ArrayList<Question> keywordResults = facade.searchQuestions(new SearchCriteria("LinkedList", null, null, null));
+if (keywordResults != null && !keywordResults.isEmpty()) {
+    System.out.println("PASS - Found " + keywordResults.size() + " question(s) matching 'LinkedList'");
+    for (Question q : keywordResults) {
+        System.out.println("  " + q.getName());
     }
+} else {
+    System.out.println("FAIL - No questions found for keyword 'LinkedList'");
+}
+System.out.println();
+
+System.out.println("Test: Search Questions by Difficulty");
+ArrayList<Question> difficultyResults = facade.searchQuestions(new SearchCriteria(null, null, null, Difficulty.MEDIUM));
+if (difficultyResults != null && !difficultyResults.isEmpty()) {
+    System.out.println("PASS - Found " + difficultyResults.size() + " MEDIUM question(s)");
+    for (Question q : difficultyResults) {
+        System.out.println("  " + q.getName());
+    }
+} else {
+    System.out.println("FAIL - No MEDIUM questions found");
+}
+System.out.println();
+
+System.out.println("Test: Search Questions by Course");
+ArrayList<Question> courseResults = facade.searchQuestions(new SearchCriteria(null, null, Course.CSCE146, null));
+if (courseResults != null && !courseResults.isEmpty()) {
+    System.out.println("PASS - Found " + courseResults.size() + " question(s) for CSCE146");
+    for (Question q : courseResults) {
+        System.out.println("  " + q.getName());
+    }
+} else {
+    System.out.println("FAIL - No questions found for CSCE146");
+}
+System.out.println();
+
+System.out.println("Test: Search Questions by Topic");
+ArrayList<Topic> topics = new ArrayList<>();
+topics.add(Topic.SORTING);
+ArrayList<Question> topicResults = facade.searchQuestions(new SearchCriteria(null, topics, null, null));
+if (topicResults != null && !topicResults.isEmpty()) {
+    System.out.println("PASS - Found " + topicResults.size() + " question(s) for ALGORITHIMS");
+    for (Question q : topicResults) {
+        System.out.println("  " + q.getName());
+    }
+} else {
+    System.out.println("FAIL - No questions found for ALGORITHIMS");
+}
+System.out.println();
+
+
+
+    }
+
+
+    
 }
