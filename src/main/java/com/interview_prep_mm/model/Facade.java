@@ -209,11 +209,14 @@ public class Facade {
     }
 
     public ArrayList<Question> getBookmarkedQuestions() {
-        if (!isLoggedIn()) {
-            return new ArrayList<>();
+        if (!isLoggedIn()) return new ArrayList<>();
+        ArrayList<String> ids = currentUser.getBookmarkedQuestionIds();
+        if (ids == null || ids.isEmpty()) return new ArrayList<>();
+        ArrayList<Question> results = new ArrayList<>();
+        for (Question q : questionList.getQuestions()) {
+            if (ids.contains(q.getQuestionId())) results.add(q);
         }
-        ArrayList<Question> bookmarks = currentUser.getBookmarkedQuestions();
-        return bookmarks != null ? bookmarks : new ArrayList<>();
+        return results;
     }
 
     // Contributor-specific actions — still require instanceof Contributor
@@ -298,7 +301,7 @@ public class Facade {
                 contributor.getLongestStreak(), contributor.getLastActivityDate(),
                 contributor.getQuestionsPerDay(), contributor.getCurrentProgress(),
                 contributor.getGoalDate(), contributor.getAttemptedQuestions(),
-                contributor.getSolutions(), contributor.getBookmarkedQuestions());
+                contributor.getSolutions(), contributor.getBookmarkedQuestionIds());
         userList.updateUser(demoted);
         return true;
     }

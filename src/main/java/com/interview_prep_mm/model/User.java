@@ -25,7 +25,7 @@ public class User {
     private LocalDate goalDate;
     private boolean isAdmin;
     private HashMap<Question, Integer> attemptedQuestions;
-    private ArrayList<Question> bookmarkedQuestions;
+    private ArrayList<String> bookmarkedQuestionIds;
     private ArrayList<Solution> solutions;
     private AccountStatus accountStatus;
 
@@ -34,7 +34,7 @@ public class User {
                 int currentStreak, int longestStreak, LocalDate lastActivityDate,
                 int questionsPerDay, int currentProgress, LocalDate goalDate,
                 HashMap<Question, Integer> attemptedQuestions, ArrayList<Solution> solutions,
-                ArrayList<Question> bookmarkedQuestions) {
+                ArrayList<String> bookmarkedQuestionIds) {
         this.userId = userId;
         this.username = username;
         this.passwordHash = passwordHash;
@@ -50,7 +50,7 @@ public class User {
         this.goalDate = goalDate;
         this.attemptedQuestions = attemptedQuestions;
         this.solutions = solutions;
-        this.bookmarkedQuestions = bookmarkedQuestions;
+        this.bookmarkedQuestionIds = bookmarkedQuestionIds;
     }
 
     public User(String userId, String username, String passwordHash, String email,
@@ -73,7 +73,7 @@ public class User {
         this.isAdmin = isAdmin;
         this.attemptedQuestions = new HashMap<>();
         this.solutions = new ArrayList<>();
-        this.bookmarkedQuestions = new ArrayList<>();
+        this.bookmarkedQuestionIds = new ArrayList<>();
     }
 
     public User(String userId, String username, String passwordHash, String email,
@@ -97,7 +97,7 @@ public class User {
         this.isAdmin = isAdmin;
         this.solutions = solutions;
         this.attemptedQuestions = new HashMap<>();
-        this.bookmarkedQuestions = new ArrayList<>();
+        this.bookmarkedQuestionIds = new ArrayList<>();
     }
 
     public boolean verifyPassword(String password) {
@@ -107,7 +107,7 @@ public class User {
 
     public boolean deleteAccount() {
         this.accountStatus = AccountStatus.BANNED;
-        if (bookmarkedQuestions != null) bookmarkedQuestions.clear();
+        if (bookmarkedQuestionIds != null) bookmarkedQuestionIds.clear();
         if (solutions != null) solutions.clear();
         if (attemptedQuestions != null) attemptedQuestions.clear();
         return true;
@@ -172,15 +172,15 @@ public class User {
     }
 
     public void addBookmark(Question question) {
-        if (bookmarkedQuestions == null) bookmarkedQuestions = new ArrayList<>();
-        if (!bookmarkedQuestions.contains(question)) {
-            bookmarkedQuestions.add(question);
+        if (bookmarkedQuestionIds == null) bookmarkedQuestionIds = new ArrayList<>();
+        if (!bookmarkedQuestionIds.contains(question.getQuestionId())) {
+            bookmarkedQuestionIds.add(question.getQuestionId());
         }
     }
 
     public void removeBookmark(Question question) {
-        if (bookmarkedQuestions != null) {
-            bookmarkedQuestions.remove(question);
+        if (bookmarkedQuestionIds != null) {
+            bookmarkedQuestionIds.remove(question.getQuestionId());
         }
     }
 
@@ -237,8 +237,8 @@ public class User {
     public HashMap<Question, Integer> getAttemptedQuestions() { return attemptedQuestions; }
     public void setAttemptedQuestions(HashMap<Question, Integer> attemptedQuestions) { this.attemptedQuestions = attemptedQuestions; }
 
-    public ArrayList<Question> getBookmarkedQuestions() { return bookmarkedQuestions; }
-    public void setBookmarkedQuestions(ArrayList<Question> bookmarkedQuestions) { this.bookmarkedQuestions = bookmarkedQuestions; }
+    public ArrayList<String> getBookmarkedQuestionIds() { return bookmarkedQuestionIds; }
+    public void setBookmarkedQuestionIds(ArrayList<String> bookmarkedQuestionIds) { this.bookmarkedQuestionIds = bookmarkedQuestionIds; }
 
     public ArrayList<Solution> getSolutions() { return solutions; }
     public void setSolutions(ArrayList<Solution> solutions) { this.solutions = solutions; }

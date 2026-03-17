@@ -69,6 +69,10 @@ public class DataWriter extends DataConstants {
         }
         userJSON.put(USER_SOLUTIONS, solutionsJSON);
 
+        // Bookmarked question IDs
+        ArrayList<String> ids = user.getBookmarkedQuestionIds();
+        userJSON.put(USER_BOOKMARKED_QUESTIONS, ids != null ? ids : new ArrayList<>());
+
         return userJSON;
     }
 

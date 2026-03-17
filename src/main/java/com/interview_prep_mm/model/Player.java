@@ -16,10 +16,10 @@ public class Player extends User {
                   int currentStreak, int longestStreak, LocalDate lastActivityDate,
                   int questionsPerDay, int currentProgress, LocalDate goalDate,
                   HashMap<Question, Integer> attemptedQuestions, ArrayList<Solution> solutions,
-                  ArrayList<Question> bookmarkedQuestions) {
+                  ArrayList<String> bookmarkedQuestionIds) {
         super(userId, username, passwordHash, email, dateOfBirth, status, createdAt,
               currentStreak, longestStreak, lastActivityDate, questionsPerDay, currentProgress,
-              goalDate, attemptedQuestions, solutions, bookmarkedQuestions);
+              goalDate, attemptedQuestions, solutions, bookmarkedQuestionIds);
     }
 
     public Player(String username, String password, String email, LocalDate dateOfBirth) {
