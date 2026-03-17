@@ -34,11 +34,14 @@ public class QuestionList {
         }
     }
 
-    public void removeQuestion(Question question) {
+    public void removeQuestion(Question question) 
+    {
         questions.remove(question);
     }
 
-    public void updateQuestion(Question question) {
+    public void updateQuestion(Question question) 
+    {
+         if (question == null) return;
         for (int i = 0; i < questions.size(); i++) {
             if (questions.get(i).getQuestionId().equals(question.getQuestionId())) {
                 questions.set(i, question);
@@ -59,7 +62,19 @@ public class QuestionList {
 
     public ArrayList<Question> searchQuestions(String keyword, ArrayList<Topic> topics,
                                                Course course, Difficulty difficulty) {
-        return new ArrayList<>();
+        ArrayList<Question> results = new ArrayList<>();
+        for (Question q : questions) {
+            boolean matchesKeyword    = keyword == null    || q.contains(keyword);
+            boolean matchesCourse     = course == null     || course.equals(q.getCourse());
+            boolean matchesDifficulty = difficulty == null || difficulty.equals(q.getDifficulty());
+            boolean matchesTopics     = topics == null     || topics.isEmpty()
+                                        || (q.getTopics() != null && q.getTopics().containsAll(topics));
+
+            if (matchesKeyword || matchesCourse || matchesDifficulty || matchesTopics) {
+                results.add(q);
+            }
+        }
+        return results;
     }
 
     public ArrayList<Question> getQuestionsByAuthor(Contributor author) {
@@ -88,7 +103,7 @@ public class QuestionList {
         ArrayList<Question> results = new ArrayList<>();
         if (course == null) return results;
         for (Question q : questions) {
-            if (course.equals(q.getCourse())) {
+            if (course.equals(q)) {
                 results.add(q);
             }
         }
