@@ -154,7 +154,52 @@ if (topicResults != null && !topicResults.isEmpty()) {
 }
 System.out.println();
 
+        // Login as codewarrior67 who has a bookmark seeded in JSON
+        facade.login("codewarrior67", "warrior123");
 
+        System.out.println("Test: Get Bookmarked Questions");
+        ArrayList<Question> bookmarks = facade.getBookmarkedQuestions();
+        if (bookmarks != null && !bookmarks.isEmpty()) {
+            System.out.println("PASS - Found " + bookmarks.size() + " bookmarked question(s)");
+            for (Question q : bookmarks) {
+                System.out.println("  " + q.getName() + " (id: " + q.getQuestionId() + ")");
+            }
+        } else {
+            System.out.println("FAIL - No bookmarked questions found");
+        }
+        System.out.println();
+
+        System.out.println("Test: Add Bookmark");
+        ArrayList<Question> allQuestions = facade.searchQuestions(new SearchCriteria(null, null, null, null));
+        Question toBookmark = null;
+        for (Question q : allQuestions) {
+            if (!facade.getCurrentUser().getBookmarkedQuestionIds().contains(q.getQuestionId())) {
+                toBookmark = q;
+                break;
+            }
+        }
+        if (toBookmark != null) {
+            facade.bookmarkQuestion(toBookmark);
+            boolean added = facade.getBookmarkedQuestions().contains(toBookmark);
+            System.out.println(added ? "PASS - Bookmark added: " + toBookmark.getName() : "FAIL - Bookmark not added");
+        } else {
+            System.out.println("SKIP - All questions already bookmarked");
+        }
+        System.out.println();
+
+        System.out.println("Test: Remove Bookmark");
+        ArrayList<Question> beforeRemove = facade.getBookmarkedQuestions();
+        if (!beforeRemove.isEmpty()) {
+            Question toRemove = beforeRemove.get(0);
+            facade.removeBookmark(toRemove);
+            boolean removed = !facade.getBookmarkedQuestions().contains(toRemove);
+            System.out.println(removed ? "PASS - Bookmark removed: " + toRemove.getName() : "FAIL - Bookmark still present");
+        } else {
+            System.out.println("SKIP - No bookmarks to remove");
+        }
+        System.out.println();
+
+        facade.logout();
 
     }
 

@@ -14,6 +14,7 @@
     "currentProgress": 1,
     "goalDate": "2026-12-31",
     "isAdmin": false,
+    "bookmarkedQuestions": ["348d33a6-43ea-48c1-aa3f-af5ef0be36da"],
     "solutions": [
       {
         "content": "public class QuestionNode { private Question question;  private QuestionNode next;...",
@@ -46,6 +47,7 @@
     "currentProgress": 4,
     "goalDate": "2026-12-31",
     "isAdmin": false,
+    "bookmarkedQuestions": [],
     "solutions": [
       {
         "content": "Built a recursive function for fibonacci number ",
