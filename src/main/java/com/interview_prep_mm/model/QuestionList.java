@@ -1,4 +1,5 @@
 package com.interview_prep_mm.model;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Random;
 /**
@@ -122,9 +123,12 @@ public class QuestionList {
     }
 
     public Question getDailyQuestion() {
-         if (questions.isEmpty()) return null;
-        return questions.get(random.nextInt(questions.size()));
-        
+        if (questions.isEmpty()) return null;
+        Random seeded = new Random(LocalDate.now().toEpochDay());
+        Question daily = questions.get(seeded.nextInt(questions.size()));
+        for (Question q : questions) q.setDailyQuestion(false);
+        daily.setDailyQuestion(true);
+        return daily;
     }
 
     public void saveQuestions() {
