@@ -104,7 +104,7 @@ public class Driver {
 
 
        System.out.println("Test: Search Questions by Keyword");
-ArrayList<Question> keywordResults = facade.searchQuestions(new SearchCriteria("Algorithims", null, null, null));
+ArrayList<Question> keywordResults = facade.searchQuestions(new SearchCriteria("LinkedList", null, null, null));
 if (keywordResults != null && !keywordResults.isEmpty()) {
     System.out.println("PASS - Found " + keywordResults.size() + " question(s) matching 'LinkedList'");
     for (Question q : keywordResults) {
