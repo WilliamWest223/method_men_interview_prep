@@ -2,6 +2,7 @@ package com.interview_prep_mm.model;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.HashMap;
 
 /**
  * 
@@ -10,7 +11,7 @@ import java.util.ArrayList;
  * @author Jordan Chen
  */
 
-public class Solution {
+public class Solution implements Votable{
     private final Question question;
     private final User author;
     private String content;
@@ -21,6 +22,7 @@ public class Solution {
     private final ArrayList<Comment> comments;
     private int upvotes;
     private int downvotes;
+      private HashMap<User, Integer> userVotes = new HashMap<>();
 
     public Solution(Question question, User author, String content, String codeFile, String imagePath, LocalDate submittedAt, int timeSpent, ArrayList<Comment> comments, int upvotes, int downvotes) {
         this.question = question; // may be null during loading
@@ -74,16 +76,52 @@ public class Solution {
         comments.remove(comment);
     }
 
-    public void upvote() {
+    @Override
+    public void upvote(User user) {
+        int status = getVoteStatus(user);
+        if (status == 1) {
+            return; // already upvoted
+
+        }
+        if (status == -1) {
+            downvotes--; // switching from downvote
+
+        }
         upvotes++;
+        userVotes.put(user, 1);
     }
 
-    public void downvote() {
-        downvotes++;
+    @Override
+    public void downvote(User user) {
+        int status = getVoteStatus(user);
+        if (status == -1) {
+            return; // already downvoted
+
+                }if (status == 1) {
+            upvotes--; // switching from upvote
+
+                }downvotes++;
+        userVotes.put(user, -1);
     }
 
+    @Override
+    public int getUpvotes() {
+        return upvotes;
+    }
+
+    @Override
+    public int getDownvotes() {
+        return downvotes;
+    }
+
+    @Override
     public int getVoteScore() {
         return upvotes - downvotes;
+    }
+
+    @Override
+    public int getVoteStatus(User user) {
+        return userVotes.getOrDefault(user, 0);
     }
 
     public Question getQuestion() {
@@ -108,14 +146,6 @@ public class Solution {
 
     public int getTimeSpent() {
         return timeSpent;
-    }
-
-    public int getUpvotes() {
-        return upvotes;
-    }
-
-    public int getDownvotes() {
-        return downvotes;
     }
 
     public ArrayList<Comment> getComments() {
