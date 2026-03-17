@@ -307,7 +307,7 @@ public class Facade {
         if (!isLoggedIn() || !currentUser.isAdmin() || user == null) {
             return false;
         }
-        user.setAccountStatus(AccountStatus.INACTIVE);
+        user.setAccountStatus(AccountStatus.SUSPENDED);
         return true;
     }
 
