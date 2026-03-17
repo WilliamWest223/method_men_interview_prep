@@ -1,0 +1,83 @@
+[
+  {
+    "userId": "00000000-0000-0000-0000-000000000000",
+    "username": "codewarrior67",
+    "passwordHash": "1180409264",
+    "email": "johndoe@email.sc.edu",
+    "dateOfBirth": "2004-05-15",
+    "status": "ACTIVE",
+    "createdAt": "2026-01-10",
+    "currentStreak": 5,
+    "longestStreak": 12,
+    "lastActivityDate": "2026-02-22",
+    "questionsPerDay": 3,
+    "currentProgress": 1,
+    "goalDate": "2026-12-31",
+    "isAdmin": false,
+    "solutions": [
+      {
+        "content": "public class QuestionNode { private Question question;  private QuestionNode next;...",
+        "codeFile": "LinkedListSolution.java",
+        "imagePath": "assets/images/sol1_diagram.png",
+        "submittedAt": "2026-02-22",
+        "timeSpent": 25,
+        "upvotes": 10,
+        "downvotes": 1,
+        "author": {
+          "userId": "unknown",
+          "username": "unknown"
+        },
+        "comments": []
+      }
+    ]
+  },
+  {
+    "userId": "00000000-0000-0000-0000-000000000001",
+    "username": "ILOVECOMPSCI",
+    "passwordHash": "-343029944",
+    "email": "janedoe@email.sc.edu",
+    "dateOfBirth": "2005-05-15",
+    "status": "ACTIVE",
+    "createdAt": "2026-01-17",
+    "currentStreak": 3,
+    "longestStreak": 8,
+    "lastActivityDate": "2026-02-15",
+    "questionsPerDay": 2,
+    "currentProgress": 4,
+    "goalDate": "2026-12-31",
+    "isAdmin": false,
+    "solutions": [
+      {
+        "content": "Built a recursive function for fibonacci number ",
+        "codeFile": "Solution.java",
+        "imagePath": "assets/images/solution2.JPG",
+        "submittedAt": "2026-02-15",
+        "timeSpent": 45,
+        "upvotes": 5,
+        "downvotes": 0,
+        "author": {
+          "userId": "unknown",
+          "username": "unknown"
+        },
+        "comments": []
+      }
+    ]
+  },
+  {
+    "userId": "dd1031a6-28c9-435b-bef7-6911fcc596c1",
+    "username": "BillyBob22",
+    "passwordHash": "-1192248225",
+    "email": "Billy@gmail.com",
+    "dateOfBirth": "2004-05-15",
+    "status": "ACTIVE",
+    "createdAt": "2026-03-17",
+    "currentStreak": 0,
+    "longestStreak": 0,
+    "lastActivityDate": "2026-03-17",
+    "questionsPerDay": 1,
+    "currentProgress": 0,
+    "goalDate": "2027-03-17",
+    "isAdmin": false,
+    "solutions": []
+  }
+]
