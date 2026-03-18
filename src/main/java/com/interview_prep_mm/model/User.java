@@ -24,8 +24,8 @@ public class User {
     private int currentProgress;
     private LocalDate goalDate;
     private boolean isAdmin;
-    private HashMap<Question, Integer> attemptedQuestions;
-    private ArrayList<Question> bookmarkedQuestions;
+    private HashMap<String, Integer> attemptedQuestions;
+    private ArrayList<String> bookmarkedQuestions;
     private ArrayList<Solution> solutions;
     private AccountStatus accountStatus;
 
@@ -33,8 +33,8 @@ public class User {
                 LocalDate dateOfBirth, AccountStatus status, LocalDate createdAt,
                 int currentStreak, int longestStreak, LocalDate lastActivityDate,
                 int questionsPerDay, int currentProgress, LocalDate goalDate,
-                HashMap<Question, Integer> attemptedQuestions, ArrayList<Solution> solutions,
-                ArrayList<Question> bookmarkedQuestions) {
+                HashMap<String, Integer> attemptedQuestions, ArrayList<Solution> solutions,
+                ArrayList<String> bookmarkedQuestions) {
         this.userId = userId;
         this.username = username;
         this.passwordHash = passwordHash;
@@ -155,10 +155,11 @@ public class User {
 
     public void attemptQuestion(Question question) {
         if (attemptedQuestions == null) attemptedQuestions = new HashMap<>();
-        if (attemptedQuestions.containsKey(question)) {
-            attemptedQuestions.put(question, attemptedQuestions.get(question) + 1);
+        String id = question.getQuestionId();
+        if (attemptedQuestions.containsKey(id)) {
+            attemptedQuestions.put(id, attemptedQuestions.get(id) + 1);
         } else {
-            attemptedQuestions.put(question, 1);
+            attemptedQuestions.put(id, 1);
         }
         incrementGoalProgress();
         updateStreak();
@@ -174,13 +175,13 @@ public class User {
     public void addBookmark(Question question) {
         if (bookmarkedQuestions == null) bookmarkedQuestions = new ArrayList<>();
         if (!bookmarkedQuestions.contains(question)) {
-            bookmarkedQuestions.add(question);
+            bookmarkedQuestions.add(question.getQuestionId());
         }
     }
 
     public void removeBookmark(Question question) {
         if (bookmarkedQuestions != null) {
-            bookmarkedQuestions.remove(question);
+            bookmarkedQuestions.remove(question.getQuestionId());
         }
     }
 
@@ -234,11 +235,11 @@ public class User {
     public boolean isAdmin() { return isAdmin; }
     public void setAdmin(boolean isAdmin) { this.isAdmin = isAdmin; }
 
-    public HashMap<Question, Integer> getAttemptedQuestions() { return attemptedQuestions; }
-    public void setAttemptedQuestions(HashMap<Question, Integer> attemptedQuestions) { this.attemptedQuestions = attemptedQuestions; }
+    public HashMap<String, Integer> getAttemptedQuestions() { return attemptedQuestions; }
+    public void setAttemptedQuestions(HashMap<String, Integer> attemptedQuestions) { this.attemptedQuestions = attemptedQuestions; }
 
-    public ArrayList<Question> getBookmarkedQuestions() { return bookmarkedQuestions; }
-    public void setBookmarkedQuestions(ArrayList<Question> bookmarkedQuestions) { this.bookmarkedQuestions = bookmarkedQuestions; }
+    public ArrayList<String> getBookmarkedQuestions() { return bookmarkedQuestions; }
+    public void setBookmarkedQuestions(ArrayList<String> bookmarkedQuestions) { this.bookmarkedQuestions = bookmarkedQuestions; }
 
     public ArrayList<Solution> getSolutions() { return solutions; }
     public void setSolutions(ArrayList<Solution> solutions) { this.solutions = solutions; }

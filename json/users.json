@@ -12,6 +12,7 @@
     "lastActivityDate": "2026-02-22",
     "questionsPerDay": 3,
     "currentProgress": 1,
+    "bookmarkedQuestions": ["348d33a6-43ea-48c1-aa3f-af5ef0be36da"],
     "goalDate": "2026-12-31",
     "isAdmin": false,
     "solutions": [
@@ -44,6 +45,7 @@
     "lastActivityDate": "2026-02-15",
     "questionsPerDay": 2,
     "currentProgress": 4,
+    "bookmarkedQuestions": ["1dd49303-5104-4822-bc66-229debb750b0"],
     "goalDate": "2026-12-31",
     "isAdmin": false,
     "solutions": [

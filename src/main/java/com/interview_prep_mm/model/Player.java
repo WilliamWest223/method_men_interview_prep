@@ -15,8 +15,8 @@ public class Player extends User {
                   LocalDate dateOfBirth, AccountStatus status, LocalDate createdAt,
                   int currentStreak, int longestStreak, LocalDate lastActivityDate,
                   int questionsPerDay, int currentProgress, LocalDate goalDate,
-                  HashMap<Question, Integer> attemptedQuestions, ArrayList<Solution> solutions,
-                  ArrayList<Question> bookmarkedQuestions) {
+                  HashMap<String, Integer> attemptedQuestions, ArrayList<Solution> solutions,
+                  ArrayList<String> bookmarkedQuestions) {
         super(userId, username, passwordHash, email, dateOfBirth, status, createdAt,
               currentStreak, longestStreak, lastActivityDate, questionsPerDay, currentProgress,
               goalDate, attemptedQuestions, solutions, bookmarkedQuestions);
