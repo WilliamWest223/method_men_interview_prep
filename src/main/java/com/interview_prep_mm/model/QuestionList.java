@@ -60,6 +60,16 @@ public class QuestionList {
         return null;
     }
 
+    public Question findQuestionById(String id) {
+        if (id == null) return null;
+        for (Question q : questions) {
+            if (id.equals(q.getQuestionId())) {
+                return q;
+            }
+        }
+        return null;
+    }
+
     public ArrayList<Question> searchQuestions(String keyword, ArrayList<Topic> topics,
                                                Course course, Difficulty difficulty) {
         ArrayList<Question> results = new ArrayList<>();

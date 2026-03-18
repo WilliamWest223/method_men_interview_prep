@@ -142,7 +142,7 @@ System.out.println();
 
 System.out.println("Test: Search Questions by Topic");
 ArrayList<Topic> topics = new ArrayList<>();
-topics.add(Topic.SORTING);
+topics.add(Topic.ALGORITHMS);
 ArrayList<Question> topicResults = facade.searchQuestions(new SearchCriteria(null, topics, null, null));
 if (topicResults != null && !topicResults.isEmpty()) {
     System.out.println("PASS - Found " + topicResults.size() + " question(s) for ALGORITHIMS");

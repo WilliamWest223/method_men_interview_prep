@@ -9,9 +9,9 @@ import java.util.HashMap;
  * Contributor
  * @author Will West
  */
-public class Contributor extends Player {
+public class Contributor extends User {
 
-    private ArrayList<Question> createdQuestions;
+    private ArrayList<String> createdQuestions;
     private String contributorStatus;
     private File resume;
     private String degree;
@@ -20,8 +20,8 @@ public class Contributor extends Player {
                        LocalDate dateOfBirth, AccountStatus status, LocalDate createdAt,
                        int currentStreak, int longestStreak, LocalDate lastActivityDate,
                        int questionsPerDay, int currentProgress, LocalDate goalDate,
-                       HashMap<Question, Integer> attemptedQuestions, ArrayList<Solution> solutions,
-                       ArrayList<Question> bookmarkedQuestions, ArrayList<Question> createdQuestions,
+                       HashMap<String, Integer> attemptedQuestions, ArrayList<Solution> solutions,
+                       ArrayList<String> bookmarkedQuestions, ArrayList<String> createdQuestions,
                        String contributorStatus, File resume, String degree, boolean isAdmin) {
         super(userId, username, passwordHash, email, dateOfBirth, status, createdAt,
               currentStreak, longestStreak, lastActivityDate, questionsPerDay, currentProgress,
@@ -55,7 +55,7 @@ public class Contributor extends Player {
         Question question = new Question(name, description, QuestionType.FREE_RESPONSE, tags,
                                          hints, difficulty, goalTime, course, topics, this);
         if (createdQuestions == null) createdQuestions = new ArrayList<>();
-        createdQuestions.add(question);
+        createdQuestions.add(question.getQuestionId());
         return question;
     }
 
@@ -63,7 +63,7 @@ public class Contributor extends Player {
                                 ArrayList<String> tags, ArrayList<String> hints,
                                 ArrayList<Topic> topics, Difficulty difficulty,
                                 int goalTime, Course course) {
-        if (!isAdmin() && (createdQuestions == null || !createdQuestions.contains(question))) {
+        if (!isAdmin() && (createdQuestions == null || !createdQuestions.contains(question.getQuestionId()))) {
             return false;
         }
         question.setName(name);
@@ -78,10 +78,10 @@ public class Contributor extends Player {
     }
 
     public boolean deleteQuestion(Question question) {
-        if (!isAdmin() && (createdQuestions == null || !createdQuestions.contains(question))) {
+        if (!isAdmin() && (createdQuestions == null || !createdQuestions.contains(question.getQuestionId()))) {
             return false;
         }
-        if (createdQuestions != null) createdQuestions.remove(question);
+        if (createdQuestions != null) createdQuestions.remove(question.getQuestionId());
         return true;
     }
 
@@ -97,8 +97,8 @@ public class Contributor extends Player {
     }
 
     // Getters and Setters
-    public ArrayList<Question> getCreatedQuestions() { return createdQuestions; }
-    public void setCreatedQuestions(ArrayList<Question> createdQuestions) { this.createdQuestions = createdQuestions; }
+    public ArrayList<String> getCreatedQuestions() { return createdQuestions; }
+    public void setCreatedQuestions(ArrayList<String> createdQuestions) { this.createdQuestions = createdQuestions; }
 
     public String getContributorStatus() { return contributorStatus; }
     public void setContributorStatus(String contributorStatus) { this.contributorStatus = contributorStatus; }

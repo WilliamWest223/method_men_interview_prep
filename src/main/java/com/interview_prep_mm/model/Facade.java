@@ -6,6 +6,7 @@ import java.util.UUID;
 
 /**
  * @author Phoenix Toon
+ * @author Hayden Gregoire
  */
 public class Facade {
 
@@ -212,8 +213,13 @@ public class Facade {
         if (!isLoggedIn()) {
             return new ArrayList<>();
         }
-        ArrayList<Question> bookmarks = currentUser.getBookmarkedQuestions();
-        return bookmarks != null ? bookmarks : new ArrayList<>();
+        ArrayList<Question> bookmarks = new ArrayList<>();
+        if (currentUser.getBookmarkedQuestions() == null) return bookmarks;
+        for (String id : currentUser.getBookmarkedQuestions()) {
+            Question q = questionList.findQuestionById(id);
+            if (q != null) bookmarks.add(q);
+        }
+        return bookmarks;
     }
 
     // Contributor-specific actions — still require instanceof Contributor
