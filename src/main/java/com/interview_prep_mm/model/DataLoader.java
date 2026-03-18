@@ -51,9 +51,18 @@ public class DataLoader extends DataConstants {
                     }
                 }
 
-                users.add(new User(userId, username, passwordHash, email, dateOfBirth,
+                // Bookmarked question IDs
+                ArrayList<String> bookmarkedQuestionIds = new ArrayList<>();
+                JSONArray bookmarksJSON = (JSONArray) userJSON.get(USER_BOOKMARKED_QUESTIONS);
+                if (bookmarksJSON != null) {
+                    for (Object id : bookmarksJSON) bookmarkedQuestionIds.add((String) id);
+                }
+
+                User user = new User(userId, username, passwordHash, email, dateOfBirth,
                         status, createdAt, currentStreak, longestStreak, lastActivityDate,
-                        questionsPerDay, currentProgress, goalDate, isAdmin, solutions));
+                        questionsPerDay, currentProgress, goalDate, isAdmin, solutions);
+                user.setBookmarkedQuestionIds(bookmarkedQuestionIds);
+                users.add(user);
             }
 
             return users;
