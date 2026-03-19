@@ -4,6 +4,7 @@
     "username": "codewarrior67",
     "passwordHash": "1180409264",
     "email": "johndoe@email.sc.edu",
+    "userType": "CONTRIBUTOR",
     "dateOfBirth": "2004-05-15",
     "status": "ACTIVE",
     "createdAt": "2026-01-10",
@@ -15,7 +16,6 @@
     "bookmarkedQuestions": ["348d33a6-43ea-48c1-aa3f-af5ef0be36da"],
     "goalDate": "2026-12-31",
     "isAdmin": false,
-    "bookmarkedQuestions": ["348d33a6-43ea-48c1-aa3f-af5ef0be36da"],
     "solutions": [
       {
         "content": "public class QuestionNode { private Question question;  private QuestionNode next;...",
@@ -38,6 +38,7 @@
     "username": "ILOVECOMPSCI",
     "passwordHash": "-343029944",
     "email": "janedoe@email.sc.edu",
+    "userType": "PLAYER",
     "dateOfBirth": "2005-05-15",
     "status": "ACTIVE",
     "createdAt": "2026-01-17",
@@ -49,7 +50,6 @@
     "bookmarkedQuestions": ["1dd49303-5104-4822-bc66-229debb750b0"],
     "goalDate": "2026-12-31",
     "isAdmin": false,
-    "bookmarkedQuestions": [],
     "solutions": [
       {
         "content": "Built a recursive function for fibonacci number ",

@@ -18,6 +18,7 @@ public abstract class DataConstants {
     protected static final String USER_USERNAME = "username";
     protected static final String USER_PASSWORD_HASH = "passwordHash";
     protected static final String USER_EMAIL = "email";
+    protected static final String USER_TYPE = "userType";
     protected static final String USER_DATE_OF_BIRTH = "dateOfBirth";
     protected static final String USER_STATUS = "status";
     protected static final String USER_CREATED_AT = "createdAt";

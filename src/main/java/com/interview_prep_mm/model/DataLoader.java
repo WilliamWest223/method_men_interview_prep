@@ -3,6 +3,7 @@ package com.interview_prep_mm.model;
 import java.io.FileReader;
 import java.time.LocalDate;
 import java.util.ArrayList;
+
 import org.json.simple.JSONArray;
 import org.json.simple.JSONObject;
 import org.json.simple.parser.JSONParser;
@@ -37,6 +38,7 @@ public class DataLoader extends DataConstants {
                 LocalDate goalDate = LocalDate.parse((String) userJSON.get(USER_GOAL_DATE));
                 Object isAdminObj = userJSON.get(USER_IS_ADMIN);
                 boolean isAdmin = isAdminObj != null && (boolean) isAdminObj;
+                String userType = (String) userJSON.get(USER_TYPE);
 
                 // Solutions
                 ArrayList<Solution> solutions = new ArrayList<>();
@@ -55,12 +57,22 @@ public class DataLoader extends DataConstants {
                 ArrayList<String> bookmarkedQuestionIds = new ArrayList<>();
                 JSONArray bookmarksJSON = (JSONArray) userJSON.get(USER_BOOKMARKED_QUESTIONS);
                 if (bookmarksJSON != null) {
-                    for (Object id : bookmarksJSON) bookmarkedQuestionIds.add((String) id);
+                    for (Object id : bookmarksJSON) {
+                        bookmarkedQuestionIds.add((String) id);
+                    }
                 }
 
-                User user = new User(userId, username, passwordHash, email, dateOfBirth,
-                        status, createdAt, currentStreak, longestStreak, lastActivityDate,
-                        questionsPerDay, currentProgress, goalDate, isAdmin, solutions);
+                User user;
+                if ("CONTRIBUTOR".equals(userType)) {
+                    user = new Contributor(userId, username, passwordHash, email, dateOfBirth,
+                            status, createdAt, currentStreak, longestStreak, lastActivityDate,
+                            questionsPerDay, currentProgress, goalDate, isAdmin, solutions);
+                } else {
+                    user = new Player(userId, username, passwordHash, email, dateOfBirth,
+                            status, createdAt, currentStreak, longestStreak, lastActivityDate,
+                            questionsPerDay, currentProgress, goalDate, isAdmin, solutions);
+                }
+
                 user.setBookmarkedQuestions(bookmarkedQuestionIds);
                 users.add(user);
             }
@@ -136,9 +148,9 @@ public class DataLoader extends DataConstants {
                 }
 
                 questions.add(new Question(questionId, name, description, questionType,
-                    difficulty, goalTime, course, createdAt,
-                    upvotes, downvotes, isDailyQuestion, comments,
-                    tags, hints, topics));
+                        difficulty, goalTime, course, createdAt,
+                        upvotes, downvotes, isDailyQuestion, comments,
+                        tags, hints, topics));
             }
 
             return questions;
@@ -159,11 +171,11 @@ public class DataLoader extends DataConstants {
             int timeSpent = ((Long) solutionJSON.get(SOLUTION_TIME_SPENT)).intValue();
             int upvotes = ((Long) solutionJSON.get(SOLUTION_UPVOTES)).intValue();
             int downvotes = ((Long) solutionJSON.get(SOLUTION_DOWNVOTES)).intValue();
-    
+
             // author cannot be resolved during user loading — set null, resolved later
             return new Solution(null, null, content, codeFile, imagePath,
                     submittedAt, timeSpent, new ArrayList<>(), upvotes, downvotes);
-    
+
         } catch (Exception e) {
             e.printStackTrace();
             return null;
