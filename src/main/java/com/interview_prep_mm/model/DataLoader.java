@@ -61,7 +61,7 @@ public class DataLoader extends DataConstants {
                 User user = new User(userId, username, passwordHash, email, dateOfBirth,
                         status, createdAt, currentStreak, longestStreak, lastActivityDate,
                         questionsPerDay, currentProgress, goalDate, isAdmin, solutions);
-                user.setBookmarkedQuestionIds(bookmarkedQuestionIds);
+                user.setBookmarkedQuestions(bookmarkedQuestionIds);
                 users.add(user);
             }
 
