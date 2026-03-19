@@ -9,7 +9,7 @@ import java.util.Objects;
  * User
  * @author Will West
  */
-public class User {
+public abstract class User {
 
     private String userId;
     private String username;

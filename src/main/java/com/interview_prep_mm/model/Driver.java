@@ -173,7 +173,7 @@ System.out.println();
         ArrayList<Question> allQuestions = facade.searchQuestions(new SearchCriteria(null, null, null, null));
         Question toBookmark = null;
         for (Question q : allQuestions) {
-            if (!facade.getCurrentUser().getBookmarkedQuestionIds().contains(q.getQuestionId())) {
+            if (!facade.getCurrentUser().getBookmarkedQuestions().contains(q.getQuestionId())) {
                 toBookmark = q;
                 break;
             }

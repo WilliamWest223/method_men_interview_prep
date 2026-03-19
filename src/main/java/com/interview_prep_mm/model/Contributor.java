@@ -20,12 +20,12 @@ public class Contributor extends User {
                        LocalDate dateOfBirth, AccountStatus status, LocalDate createdAt,
                        int currentStreak, int longestStreak, LocalDate lastActivityDate,
                        int questionsPerDay, int currentProgress, LocalDate goalDate,
-                       HashMap<Question, Integer> attemptedQuestions, ArrayList<Solution> solutions,
-                       ArrayList<Question> bookmarkedQuestions, ArrayList<Question> createdQuestions,
+                       HashMap<String, Integer> attemptedQuestions, ArrayList<Solution> solutions,
+                       ArrayList<String> bookmarkedQuestions, ArrayList<String> createdQuestions,
                        String contributorStatus, File resume, String degree, boolean isAdmin) {
         super(userId, username, passwordHash, email, dateOfBirth, status, createdAt,
               currentStreak, longestStreak, lastActivityDate, questionsPerDay, currentProgress,
-              goalDate, attemptedQuestions, solutions, bookmarkedQuestionIds);
+              goalDate, attemptedQuestions, solutions, bookmarkedQuestions);
         this.createdQuestions = createdQuestions;
         this.contributorStatus = contributorStatus;
         this.resume = resume;
@@ -39,7 +39,7 @@ public class Contributor extends User {
               player.getDateOfBirth(), player.getAccountStatus(), player.getCreatedAt(),
               player.getCurrentStreak(), player.getLongestStreak(), player.getLastActivityDate(),
               player.getQuestionsPerDay(), player.getCurrentProgress(), player.getGoalDate(),
-              player.getAttemptedQuestions(), player.getSolutions(), player.getBookmarkedQuestionIds());
+              player.getAttemptedQuestions(), player.getSolutions(), player.getBookmarkedQuestions());
         this.createdQuestions = new ArrayList<>();
         this.contributorStatus = contributorStatus;
         this.resume = resume;
