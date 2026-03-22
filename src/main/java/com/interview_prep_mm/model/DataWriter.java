@@ -79,6 +79,12 @@ public class DataWriter extends DataConstants {
         ArrayList<String> ids = user.getBookmarkedQuestions();
         userJSON.put(USER_BOOKMARKED_QUESTIONS, ids != null ? ids : new ArrayList<>());
 
+        Map<String, Object> attemptedJSON = new LinkedHashMap<>();
+        if (user.getAttemptedQuestions() != null) {
+            attemptedJSON.putAll(user.getAttemptedQuestions());
+        }
+        userJSON.put(USER_ATTEMPTED_QUESTIONS, attemptedJSON);
+
         return userJSON;
     }
 
@@ -110,38 +116,80 @@ public class DataWriter extends DataConstants {
 
     private static Map<String, Object> getQuestionJSON(Question question) {
         Map<String, Object> questionJSON = new LinkedHashMap<>();
-    
+
         questionJSON.put(QUESTION_ID, question.getQuestionId());
         questionJSON.put(QUESTION_NAME, question.getName());
         questionJSON.put(QUESTION_DESCRIPTION, question.getDescription());
         questionJSON.put(QUESTION_TYPE, question.getQuestionType().toString());
-    
+
         // Tags
         ArrayList<String> tagsJSON = new ArrayList<>();
-        if (question.getTags() != null) tagsJSON.addAll(question.getTags());
+        if (question.getTags() != null) {
+            tagsJSON.addAll(question.getTags());
+        }
         questionJSON.put(QUESTION_TAGS, tagsJSON);
-    
+
         // Hints
         ArrayList<String> hintsJSON = new ArrayList<>();
-        if (question.getHints() != null) hintsJSON.addAll(question.getHints());
+        if (question.getHints() != null) {
+            hintsJSON.addAll(question.getHints());
+        }
         questionJSON.put(QUESTION_HINTS, hintsJSON);
-    
+
         questionJSON.put(QUESTION_DIFFICULTY, question.getDifficulty().toString());
         questionJSON.put(QUESTION_GOAL_TIME, question.getGoalTime());
         questionJSON.put(QUESTION_COURSE, question.getCourse().toString());
-    
+
         // Topics
         ArrayList<String> topicsJSON = new ArrayList<>();
         if (question.getTopics() != null) {
-            for (Topic topic : question.getTopics()) topicsJSON.add(topic.toString());
+            for (Topic topic : question.getTopics()) {
+                topicsJSON.add(topic.toString());
+            }
         }
         questionJSON.put(QUESTION_TOPICS, topicsJSON);
-    
+
         questionJSON.put(QUESTION_CREATED_AT, question.getCreatedAt().toString());
         questionJSON.put(QUESTION_UPVOTES, question.getUpvotes());
         questionJSON.put(QUESTION_DOWNVOTES, question.getDownvotes());
         questionJSON.put(QUESTION_IS_DAILY, question.isDailyQuestion());
-    
+
+        questionJSON.put(QUESTION_IMAGE_PATH, question.getImagePath());
+        questionJSON.put(QUESTION_TEMPLATE, question.getTemplate());
+        questionJSON.put(QUESTION_CORRECT_ANSWER_INDEX, question.getCorrectAnswerIndex());
+
+        // Choices
+        ArrayList<String> choicesJSON = new ArrayList<>();
+        if (question.getChoices() != null) {
+            choicesJSON.addAll(question.getChoices());
+        }
+        questionJSON.put(QUESTION_CHOICES, choicesJSON);
+
+        // Blanks
+        ArrayList<String> blanksJSON = new ArrayList<>();
+        if (question.getBlanks() != null) {
+            blanksJSON.addAll(question.getBlanks());
+        }
+        questionJSON.put(QUESTION_BLANKS, blanksJSON);
+
+        // Author
+        Map<String, Object> authorJSON = new LinkedHashMap<>();
+        if (question.getAuthor() != null) {
+            authorJSON.put(USER_ID, question.getAuthor().getUserId());
+            authorJSON.put(USER_USERNAME, question.getAuthor().getUsername());
+        } else {
+            authorJSON.put(USER_ID, "unknown");
+            authorJSON.put(USER_USERNAME, "unknown");
+        }
+        questionJSON.put(QUESTION_AUTHOR, authorJSON);
+
+        // Official solution
+        Map<String, Object> officialSolutionJSON = new LinkedHashMap<>();
+        if (question.getOfficialSolution() != null) {
+            officialSolutionJSON.put(OFFICIAL_SOLUTION_CONTENT, question.getOfficialSolution().getContent());
+        }
+        questionJSON.put(QUESTION_OFFICIAL_SOLUTION, officialSolutionJSON);
+
         // Comments
         ArrayList<Map<String, Object>> commentsJSON = new ArrayList<>();
         if (question.getComments() != null) {
@@ -150,7 +198,7 @@ public class DataWriter extends DataConstants {
             }
         }
         questionJSON.put(QUESTION_COMMENTS, commentsJSON);
-    
+
         return questionJSON;
     }
 

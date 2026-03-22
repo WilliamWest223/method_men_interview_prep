@@ -114,7 +114,7 @@ public class QuestionList {
         ArrayList<Question> results = new ArrayList<>();
         if (course == null) return results;
         for (Question q : questions) {
-            if (course.equals(q)) {
+            if (course.equals(q.getCourse())) {
                 results.add(q);
             }
         }
