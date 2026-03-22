@@ -147,10 +147,26 @@ public class DataLoader extends DataConstants {
                     }
                 }
 
-                questions.add(new Question(questionId, name, description, questionType,
+                // Solutions
+                ArrayList<Solution> solutions = new ArrayList<>();
+                JSONArray solutionsJSON = (JSONArray) questionJSON.get(QUESTION_SOLUTIONS);
+                if (solutionsJSON != null) {
+                    for (int j = 0; j < solutionsJSON.size(); j++) {
+                        Solution solution = parseQuestionSolution((JSONObject) solutionsJSON.get(j));
+                        if (solution != null) {
+                            solutions.add(solution);
+                        }
+                    }
+                }
+
+                Question question = new Question(questionId, name, description, questionType,
                         difficulty, goalTime, course, createdAt,
                         upvotes, downvotes, isDailyQuestion, comments,
-                        tags, hints, topics));
+                        tags, hints, topics);
+                for (Solution s : solutions) {
+                    question.addSolution(s);
+                }
+                questions.add(question);
             }
 
             return questions;
@@ -160,6 +176,47 @@ public class DataLoader extends DataConstants {
         }
 
         return questions;
+    }
+
+    private static Solution parseQuestionSolution(JSONObject solutionJSON) {
+        try {
+            String content = (String) solutionJSON.get(SOLUTION_CONTENT);
+            String codeFile = (String) solutionJSON.get(SOLUTION_CODE_FILE);
+            String imagePath = (String) solutionJSON.get(SOLUTION_IMAGE_PATH);
+            LocalDate submittedAt = LocalDate.parse((String) solutionJSON.get(SOLUTION_SUBMITTED_AT));
+            int timeSpent = ((Long) solutionJSON.get(SOLUTION_TIME_SPENT)).intValue();
+            int upvotes = ((Long) solutionJSON.get(SOLUTION_UPVOTES)).intValue();
+            int downvotes = ((Long) solutionJSON.get(SOLUTION_DOWNVOTES)).intValue();
+
+            // Look up author by username
+            User author = null;
+            JSONObject authorJSON = (JSONObject) solutionJSON.get(SOLUTION_AUTHOR);
+            if (authorJSON != null) {
+                String authorUsername = (String) authorJSON.get(USER_USERNAME);
+                if (authorUsername != null && !authorUsername.equals("unknown")) {
+                    author = UserList.getInstance().findUserByUsername(authorUsername);
+                }
+            }
+
+            // Parse solution comments
+            ArrayList<Comment> comments = new ArrayList<>();
+            JSONArray commentsJSON = (JSONArray) solutionJSON.get(SOLUTION_COMMENTS);
+            if (commentsJSON != null) {
+                for (int i = 0; i < commentsJSON.size(); i++) {
+                    Comment comment = parseComment((JSONObject) commentsJSON.get(i));
+                    if (comment != null) {
+                        comments.add(comment);
+                    }
+                }
+            }
+
+            return new Solution(null, author, content, codeFile, imagePath,
+                    submittedAt, timeSpent, comments, upvotes, downvotes);
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            return null;
+        }
     }
 
     private static Solution parseSolution(JSONObject solutionJSON) {

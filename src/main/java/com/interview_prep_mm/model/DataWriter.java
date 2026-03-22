@@ -32,6 +32,14 @@ public class DataWriter extends DataConstants {
         return writeToFile(USER_FILE_NAME, usersJSON);
     }
 
+    public static boolean saveQuestionsToFile(ArrayList<Question> questions) {
+        ArrayList<Map<String, Object>> questionsJSON = new ArrayList<>();
+        for (Question question : questions) {
+            questionsJSON.add(getQuestionJSON(question));
+        }
+        return writeToFile(QUESTION_FILE_NAME, questionsJSON);
+    }
+
     public static boolean saveQuestions(ArrayList<Question> questions) {
         ArrayList<Map<String, Object>> questionsJSON = new ArrayList<>();
 
@@ -103,7 +111,13 @@ public class DataWriter extends DataConstants {
             authorJSON.put(USER_USERNAME, "unknown");
         }
         solutionJSON.put(SOLUTION_AUTHOR, authorJSON);
-        solutionJSON.put(SOLUTION_COMMENTS, new ArrayList<>());
+        ArrayList<Map<String, Object>> solutionCommentsJSON = new ArrayList<>();
+        if (solution.getComments() != null) {
+            for (Comment comment : solution.getComments()) {
+                solutionCommentsJSON.add(getCommentJSON(comment));
+            }
+        }
+        solutionJSON.put(SOLUTION_COMMENTS, solutionCommentsJSON);
 
         return solutionJSON;
     }
@@ -150,7 +164,24 @@ public class DataWriter extends DataConstants {
             }
         }
         questionJSON.put(QUESTION_COMMENTS, commentsJSON);
-    
+
+        // Author
+        if (question.getAuthor() != null) {
+            Map<String, Object> authorJSON = new LinkedHashMap<>();
+            authorJSON.put(USER_ID, question.getAuthor().getUserId());
+            authorJSON.put(USER_USERNAME, question.getAuthor().getUsername());
+            questionJSON.put(QUESTION_AUTHOR, authorJSON);
+        }
+
+        // Solutions
+        ArrayList<Map<String, Object>> solutionsJSON = new ArrayList<>();
+        if (question.getSolutions() != null) {
+            for (Solution solution : question.getSolutions()) {
+                solutionsJSON.add(getSolutionJSON(solution));
+            }
+        }
+        questionJSON.put(QUESTION_SOLUTIONS, solutionsJSON);
+
         return questionJSON;
     }
 

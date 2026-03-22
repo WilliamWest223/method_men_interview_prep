@@ -4,7 +4,6 @@
     "username": "codewarrior67",
     "passwordHash": "1180409264",
     "email": "johndoe@email.sc.edu",
-    "userType": "CONTRIBUTOR",
     "dateOfBirth": "2004-05-15",
     "status": "ACTIVE",
     "createdAt": "2026-01-10",
@@ -13,9 +12,9 @@
     "lastActivityDate": "2026-02-22",
     "questionsPerDay": 3,
     "currentProgress": 1,
-    "bookmarkedQuestions": ["348d33a6-43ea-48c1-aa3f-af5ef0be36da"],
     "goalDate": "2026-12-31",
     "isAdmin": false,
+    "userType": "CONTRIBUTOR",
     "solutions": [
       {
         "content": "public class QuestionNode { private Question question;  private QuestionNode next;...",
@@ -31,6 +30,9 @@
         },
         "comments": []
       }
+    ],
+    "bookmarkedQuestions": [
+      "348d33a6-43ea-48c1-aa3f-af5ef0be36da"
     ]
   },
   {
@@ -38,7 +40,6 @@
     "username": "ILOVECOMPSCI",
     "passwordHash": "-343029944",
     "email": "janedoe@email.sc.edu",
-    "userType": "PLAYER",
     "dateOfBirth": "2005-05-15",
     "status": "ACTIVE",
     "createdAt": "2026-01-17",
@@ -47,9 +48,9 @@
     "lastActivityDate": "2026-02-15",
     "questionsPerDay": 2,
     "currentProgress": 4,
-    "bookmarkedQuestions": ["1dd49303-5104-4822-bc66-229debb750b0"],
     "goalDate": "2026-12-31",
     "isAdmin": false,
+    "userType": "PLAYER",
     "solutions": [
       {
         "content": "Built a recursive function for fibonacci number ",
@@ -65,6 +66,93 @@
         },
         "comments": []
       }
+    ],
+    "bookmarkedQuestions": [
+      "1dd49303-5104-4822-bc66-229debb750b0"
     ]
+  },
+  {
+    "userId": "00000000-0000-0000-0000-000000000003",
+    "username": "SullivanSparrow",
+    "passwordHash": "-720388180",
+    "email": "sullivan@email.sc.edu",
+    "dateOfBirth": "2003-06-15",
+    "status": "ACTIVE",
+    "createdAt": "2026-01-20",
+    "currentStreak": 2,
+    "longestStreak": 5,
+    "lastActivityDate": "2026-03-10",
+    "questionsPerDay": 2,
+    "currentProgress": 0,
+    "goalDate": "2026-12-31",
+    "isAdmin": false,
+    "userType": "CONTRIBUTOR",
+    "solutions": [],
+    "bookmarkedQuestions": []
+  },
+  {
+    "userId": "00000000-0000-0000-0000-000000000004",
+    "username": "JimmyBauer",
+    "passwordHash": "6752919",
+    "email": "jimmy@email.sc.edu",
+    "dateOfBirth": "2004-03-22",
+    "status": "ACTIVE",
+    "createdAt": "2026-01-05",
+    "currentStreak": 9,
+    "longestStreak": 9,
+    "lastActivityDate": "2026-03-22",
+    "questionsPerDay": 3,
+    "currentProgress": 1,
+    "goalDate": "2026-12-31",
+    "isAdmin": false,
+    "userType": "PLAYER",
+    "solutions": [],
+    "bookmarkedQuestions": []
+  },
+  {
+    "userId": "544b32db-08a4-4af0-b402-8281d52b96f3",
+    "username": "SallySparrow",
+    "passwordHash": "-994432116",
+    "email": "sally@email.sc.edu",
+    "dateOfBirth": "2003-08-20",
+    "status": "ACTIVE",
+    "createdAt": "2026-03-22",
+    "currentStreak": 0,
+    "longestStreak": 0,
+    "lastActivityDate": "2026-03-22",
+    "questionsPerDay": 1,
+    "currentProgress": 0,
+    "goalDate": "2027-03-22",
+    "isAdmin": false,
+    "userType": "CONTRIBUTOR",
+    "solutions": [
+      {
+        "content": "Brute Force Approach: Try every possible subarray and compute its sum.\nTime Complexity: O(n^2)\nUse two nested loops — outer loop picks the start index, inner loop extends the subarray and tracks the running sum. Update maxLength when sum equals k.",
+        "codeFile": "LongestSubarrayBruteForce.java",
+        "submittedAt": "2026-03-22",
+        "timeSpent": 0,
+        "upvotes": 0,
+        "downvotes": 0,
+        "author": {
+          "userId": "544b32db-08a4-4af0-b402-8281d52b96f3",
+          "username": "SallySparrow"
+        },
+        "comments": []
+      },
+      {
+        "content": "HashMap (Prefix Sum) Approach: Keep track of each prefix sum in a HashMap.\nIf currentPrefixSum - previousPrefixSum \u003d k, then previousPrefixSum \u003d currentPrefixSum - k.\nWhile iterating:\n  - Keep track of prefix sum\n  - Store the first occurrence of each prefix sum in a HashMap\n  - If (prefixSum - k) exists in the map, we found a valid subarray\nWhy store the first occurrence? Because we want the longest subarray.\nTime Complexity: O(n)",
+        "codeFile": "LongestSubarrayHashMap.java",
+        "submittedAt": "2026-03-22",
+        "timeSpent": 0,
+        "upvotes": 0,
+        "downvotes": 0,
+        "author": {
+          "userId": "544b32db-08a4-4af0-b402-8281d52b96f3",
+          "username": "SallySparrow"
+        },
+        "comments": []
+      }
+    ],
+    "bookmarkedQuestions": []
   }
 ]
