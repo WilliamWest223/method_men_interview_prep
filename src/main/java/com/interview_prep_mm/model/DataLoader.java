@@ -3,6 +3,7 @@ package com.interview_prep_mm.model;
 import java.io.FileReader;
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.HashMap;
 
 import org.json.simple.JSONArray;
 import org.json.simple.JSONObject;
@@ -85,6 +86,14 @@ public class DataLoader extends DataConstants {
                     }
                 }
 
+                HashMap<String, Integer> attemptedQuestions = new HashMap<>();
+                JSONObject attemptedJSON = (JSONObject) userJSON.get(USER_ATTEMPTED_QUESTIONS);
+                if (attemptedJSON != null) {
+                    for (Object key : attemptedJSON.keySet()) {
+                        attemptedQuestions.put((String) key, ((Long) attemptedJSON.get(key)).intValue());
+                    }
+                }
+
                 User user;
                 if ("CONTRIBUTOR".equals(userType)) {
                     user = new Contributor(userId, username, passwordHash, email, dateOfBirth,
@@ -97,6 +106,7 @@ public class DataLoader extends DataConstants {
                 }
 
                 user.setBookmarkedQuestions(bookmarkedQuestionIds);
+                user.setAttemptedQuestions(attemptedQuestions);
                 users.add(user);
             }
 
@@ -182,10 +192,67 @@ public class DataLoader extends DataConstants {
                     }
                 }
 
-                questions.add(new Question(questionId, name, description, questionType,
-                        difficulty, goalTime, course, createdAt,
-                        upvotes, downvotes, isDailyQuestion, comments,
-                        tags, hints, topics));
+                String imagePath = (String) questionJSON.get(QUESTION_IMAGE_PATH);
+                String template = (String) questionJSON.get(QUESTION_TEMPLATE);
+                int correctAnswerIndex = ((Long) questionJSON.get(QUESTION_CORRECT_ANSWER_INDEX)).intValue();
+
+                // Choices
+                ArrayList<String> choices = new ArrayList<>();
+                JSONArray choicesJSON = (JSONArray) questionJSON.get(QUESTION_CHOICES);
+                if (choicesJSON != null) {
+                    for (Object choice : choicesJSON) {
+                        choices.add((String) choice);
+                    }
+                }
+
+                // Blanks
+                ArrayList<String> blanks = new ArrayList<>();
+                JSONArray blanksJSON = (JSONArray) questionJSON.get(QUESTION_BLANKS);
+                if (blanksJSON != null) {
+                    for (Object blank : blanksJSON) {
+                        blanks.add((String) blank);
+                    }
+                }
+
+                // Author
+                String authorUsername = null;
+                JSONObject authorJSON = (JSONObject) questionJSON.get(QUESTION_AUTHOR);
+                if (authorJSON != null) {
+                    authorUsername = (String) authorJSON.get(USER_USERNAME);
+                }
+
+                // Official solution
+                String officialSolutionContent = null;
+                JSONObject officialSolutionJSON = (JSONObject) questionJSON.get(QUESTION_OFFICIAL_SOLUTION);
+                if (officialSolutionJSON != null) {
+                    officialSolutionContent = (String) officialSolutionJSON.get(OFFICIAL_SOLUTION_CONTENT);
+                }
+
+                Question q = new Question(questionId, name, description, questionType,
+                    difficulty, goalTime, course, createdAt,
+                    upvotes, downvotes, isDailyQuestion, comments,
+                    tags, hints, topics);
+            
+            q.setImagePath(imagePath);
+            q.setTemplate(template);
+            q.setCorrectAnswerIndex(correctAnswerIndex);
+            q.setChoices(choices);
+            q.setBlanks(blanks);
+            
+            // Author lookup
+            if (authorUsername != null) {
+                User authorUser = UserList.getInstance().findUserByUsername(authorUsername);
+                if (authorUser instanceof Contributor) {
+                    q.setAuthor((Contributor) authorUser);
+                }
+            }
+            
+            // Official solution
+            if (officialSolutionContent != null) {
+                q.setOfficialSolution(new Solution(null, null, officialSolutionContent, null, null, null, 0, new ArrayList<>(), 0, 0));
+            }
+            
+            questions.add(q);
             }
 
             return questions;
