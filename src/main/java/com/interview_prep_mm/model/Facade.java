@@ -1,7 +1,10 @@
 package com.interview_prep_mm.model;
 
+import java.io.FileWriter;
+import java.io.PrintWriter;
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.UUID;
 
 /**
@@ -353,6 +356,103 @@ public class Facade {
     }
 
     // --- Registration ---
+
+    public User registerContributor(String username, String password, String email,
+            LocalDate dateOfBirth, String degree) {
+        UserList ul = UserList.getInstance();
+        if (ul == null) return null;
+        if (username == null || username.isBlank() ||
+                password == null || password.isBlank() ||
+                email == null || email.isBlank() ||
+                dateOfBirth == null) {
+            return null;
+        }
+        if (ul.findUserByUsername(username) != null) return null;
+        if (ul.findUserByEmail(email) != null) return null;
+
+        Contributor newUser = new Contributor(
+                UUID.randomUUID().toString(), username, String.valueOf(password.hashCode()), email,
+                dateOfBirth, AccountStatus.ACTIVE, LocalDate.now(),
+                0, 0, LocalDate.now(), 1, 0, LocalDate.now().plusYears(1),
+                new HashMap<>(), new ArrayList<>(), new ArrayList<>(), new ArrayList<>(),
+                "ACTIVE", null, degree, false);
+
+        ul.addUser(newUser);
+        DataWriter.saveUsers(ul.getUsers());
+        return newUser;
+    }
+
+    public boolean exportQuestionToFile(Question question, String filePath) {
+        if (question == null || filePath == null) return false;
+        try (PrintWriter pw = new PrintWriter(new FileWriter(filePath))) {
+            pw.println("========================================");
+            pw.println("  " + question.getName());
+            pw.println("========================================");
+            pw.println();
+            pw.println("Description:");
+            pw.println(question.getDescription());
+            pw.println();
+            pw.println("Difficulty: " + question.getDifficulty());
+            pw.println("Course: " + question.getCourse());
+            pw.println("Goal Time: " + question.getGoalTime() + " minutes");
+
+            if (question.getHints() != null && !question.getHints().isEmpty()) {
+                pw.println();
+                pw.println("Hints:");
+                int i = 1;
+                for (String hint : question.getHints()) {
+                    pw.println("  " + i + ". " + hint);
+                    i++;
+                }
+            }
+
+            pw.println();
+            pw.println("Solutions:");
+            pw.println("----------------------------------------");
+            ArrayList<Solution> solutions = question.getSolutions();
+            if (solutions != null) {
+                for (int j = 0; j < solutions.size(); j++) {
+                    Solution sol = solutions.get(j);
+                    pw.println("Solution " + (j + 1) + ":");
+                    String authorName = sol.getAuthor() != null ? sol.getAuthor().getUsername() : "unknown";
+                    pw.println("  Author: " + authorName);
+                    pw.println("  Content: " + sol.getContent());
+                    if (sol.getCodeFile() != null && !sol.getCodeFile().isEmpty()) {
+                        pw.println("  Code File: " + sol.getCodeFile());
+                    }
+                    pw.println("  Submitted: " + sol.getSubmittedAt());
+                    pw.println("  Votes: +" + sol.getUpvotes() + " / -" + sol.getDownvotes());
+                    if (sol.getComments() != null && !sol.getComments().isEmpty()) {
+                        pw.println("  Comments:");
+                        for (Comment c : sol.getComments()) {
+                            String cAuthor = c.getAuthor() != null ? c.getAuthor().getUsername() : "unknown";
+                            pw.println("    - " + cAuthor + " (" + c.getCreatedAt() + "): " + c.getContent());
+                        }
+                    }
+                    pw.println();
+                }
+            }
+
+            ArrayList<Comment> comments = question.getComments();
+            if (comments != null && !comments.isEmpty()) {
+                pw.println("Question Comments:");
+                pw.println("----------------------------------------");
+                for (Comment c : comments) {
+                    String cAuthor = c.getAuthor() != null ? c.getAuthor().getUsername() : "unknown";
+                    pw.println("  " + cAuthor + " (" + c.getCreatedAt() + "): " + c.getContent());
+                }
+                pw.println();
+            }
+
+            pw.println("========================================");
+            pw.println("  Exported on " + LocalDate.now());
+            pw.println("========================================");
+            return true;
+        } catch (Exception e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
 
     public User register(String username, String passwordHash, String email,
             LocalDate dateOfBirth) {
