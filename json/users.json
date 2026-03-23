@@ -105,7 +105,7 @@
     "longestStreak": 9,
     "lastActivityDate": "2026-03-22",
     "questionsPerDay": 3,
-    "currentProgress": 5,
+    "currentProgress": 6,
     "goalDate": "2026-12-31",
     "isAdmin": false,
     "userType": "PLAYER",
@@ -113,11 +113,11 @@
     "bookmarkedQuestions": [],
     "attemptedQuestions": {
       "348d33a6-43ea-48c1-aa3f-af5ef0be36da": 4,
-      "bst-traverse-001": 1
+      "bst-traverse-001": 2
     }
   },
   {
-    "userId": "d30ffe47-42d8-4b13-8ac0-1fc4aab0ad2d",
+    "userId": "5be07b27-e87e-440a-a77e-51deedc92f48",
     "username": "SallySparrow",
     "passwordHash": "-994432116",
     "email": "sally@email.sc.edu",
@@ -141,7 +141,7 @@
         "upvotes": 0,
         "downvotes": 0,
         "author": {
-          "userId": "d30ffe47-42d8-4b13-8ac0-1fc4aab0ad2d",
+          "userId": "5be07b27-e87e-440a-a77e-51deedc92f48",
           "username": "SallySparrow"
         },
         "comments": []
@@ -154,7 +154,7 @@
         "upvotes": 0,
         "downvotes": 0,
         "author": {
-          "userId": "d30ffe47-42d8-4b13-8ac0-1fc4aab0ad2d",
+          "userId": "5be07b27-e87e-440a-a77e-51deedc92f48",
           "username": "SallySparrow"
         },
         "comments": []

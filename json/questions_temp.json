@@ -137,7 +137,7 @@
     "comments": []
   },
   {
-    "questionId": "785399484",
+    "questionId": "474286072",
     "name": "Longest Subarray with given Sum K",
     "description": "Given an integer array nums and an integer sum, return the length of the longest contiguous subarray whose total equals k.\nNote: the array can contain negative numbers.\n\nExample 1:\n  Input: nums \u003d [1, -1, 5, -2, 3], k \u003d 3\n  Output: 4\n  Explanation: The subarray [1, -1, 5, -2] sums to 3 and has length 4.\n\nExample 2:\n  Input: nums \u003d [-2, -1, 2, 1], k \u003d 3\n  Output: 2",
     "questionType": "FREE_RESPONSE",
@@ -167,7 +167,7 @@
     "choices": [],
     "blanks": [],
     "author": {
-      "userId": "d30ffe47-42d8-4b13-8ac0-1fc4aab0ad2d",
+      "userId": "5be07b27-e87e-440a-a77e-51deedc92f48",
       "username": "SallySparrow"
     },
     "officialSolution": {},
@@ -180,7 +180,7 @@
         "upvotes": 0,
         "downvotes": 0,
         "author": {
-          "userId": "d30ffe47-42d8-4b13-8ac0-1fc4aab0ad2d",
+          "userId": "5be07b27-e87e-440a-a77e-51deedc92f48",
           "username": "SallySparrow"
         },
         "comments": []
@@ -193,7 +193,7 @@
         "upvotes": 0,
         "downvotes": 0,
         "author": {
-          "userId": "d30ffe47-42d8-4b13-8ac0-1fc4aab0ad2d",
+          "userId": "5be07b27-e87e-440a-a77e-51deedc92f48",
           "username": "SallySparrow"
         },
         "comments": []
