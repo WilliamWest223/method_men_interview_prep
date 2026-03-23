@@ -67,6 +67,52 @@
         },
         "comments": []
       }
-    ]
+    ],
+    "bookmarkedQuestions": [
+      "1dd49303-5104-4822-bc66-229debb750b0"
+    ],
+    "attemptedQuestions": {}
+  },
+  {
+    "userId": "00000000-0000-0000-0000-000000000003",
+    "username": "SullivanSparrow",
+    "passwordHash": "-720388180",
+    "email": "sullivan@email.sc.edu",
+    "dateOfBirth": "2003-06-15",
+    "status": "ACTIVE",
+    "createdAt": "2026-01-20",
+    "currentStreak": 2,
+    "longestStreak": 5,
+    "lastActivityDate": "2026-03-10",
+    "questionsPerDay": 2,
+    "currentProgress": 0,
+    "goalDate": "2026-12-31",
+    "isAdmin": false,
+    "userType": "CONTRIBUTOR",
+    "solutions": [],
+    "bookmarkedQuestions": [],
+    "attemptedQuestions": {}
+  },
+  {
+    "userId": "00000000-0000-0000-0000-000000000004",
+    "username": "JimmyBauer",
+    "passwordHash": "6752919",
+    "email": "jimmy@email.sc.edu",
+    "dateOfBirth": "2004-03-22",
+    "status": "ACTIVE",
+    "createdAt": "2026-01-05",
+    "currentStreak": 9,
+    "longestStreak": 9,
+    "lastActivityDate": "2026-03-22",
+    "questionsPerDay": 3,
+    "currentProgress": 4,
+    "goalDate": "2026-12-31",
+    "isAdmin": false,
+    "userType": "PLAYER",
+    "solutions": [],
+    "bookmarkedQuestions": [],
+    "attemptedQuestions": {
+      "348d33a6-43ea-48c1-aa3f-af5ef0be36da": 4
+    }
   }
 ]
