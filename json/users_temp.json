@@ -72,5 +72,25 @@
       "1dd49303-5104-4822-bc66-229debb750b0"
     ],
     "attemptedQuestions": {}
+  },
+  {
+    "userId": "de0164f0-4b0c-4234-888a-1be5e48db716",
+    "username": "SullivanSparrow",
+    "passwordHash": "-994432116",
+    "email": "sally@email.sc.edu",
+    "dateOfBirth": "2003-08-20",
+    "status": "ACTIVE",
+    "createdAt": "2026-03-22",
+    "currentStreak": 0,
+    "longestStreak": 0,
+    "lastActivityDate": "2026-03-22",
+    "questionsPerDay": 1,
+    "currentProgress": 0,
+    "goalDate": "2027-03-22",
+    "isAdmin": false,
+    "userType": "PLAYER",
+    "solutions": [],
+    "bookmarkedQuestions": [],
+    "attemptedQuestions": {}
   }
 ]

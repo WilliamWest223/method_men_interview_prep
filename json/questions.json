@@ -20,18 +20,24 @@
       "DATA_STRUCTURES",
       "SEARCHING"
     ],
-    "author": {
-      "userId": "2",
-      "username": "Professor_Aiden"
-    },
     "createdAt": "2026-02-22",
+    "upvotes": 42,
+    "downvotes": 2,
+    "isDailyQuestion": false,
+    "imagePath": "assets/images/LinkedList.JPG",
+    "template": "",
+    "correctAnswerIndex": -1,
+    "choices": [],
+    "blanks": [],
+    "author": {
+      "userId": "unknown",
+      "username": "unknown"
+    },
+    "officialSolution": {
+      "content": "Standard LinkedList creation."
+    },
     "solutions": [
       {
-        "solutionId": "solution1",
-        "author": {
-          "userId": "0",
-          "username": "codewarrior67"
-        },
         "content": "public class QuestionNode { private Question question;  private QuestionNode next;...",
         "codeFile": "LinkedListSolution.java",
         "imagePath": "assets/images/sol1_diagram.png",
@@ -39,38 +45,24 @@
         "timeSpent": 25,
         "upvotes": 10,
         "downvotes": 1,
+        "author": {
+          "userId": "00000000-0000-0000-0000-000000000000",
+          "username": "codewarrior67"
+        },
         "comments": []
       }
     ],
+    "sections": [],
     "comments": [
       {
         "content": "This was a great challenge!",
-        "author": {
-          "username": "codewarrior67"
-        },
         "upvotes": 5,
         "downvotes": 0,
         "createdAt": "2026-02-22",
+        "author": {
+          "username": "codewarrior67"
+        },
         "comments": []
-      }
-    ],
-    "upvotes": 42,
-    "downvotes": 2,
-    "isDailyQuestion": false,
-    "officialSolution": {
-      "solutionId": "solution5",
-      "content": "Standard LinkedList creation."
-    },
-    "choices": [],
-    "correctAnswerIndex": -1,
-    "template": "",
-    "blanks": [],
-    "imagePath": "assets/images/LinkedList.JPG",
-    "picture": "LinkedListPic",
-    "sections": [
-      {
-        "title": "Introduction",
-        "content": "Data Structure creation"
       }
     ]
   },
@@ -95,18 +87,24 @@
       "ALGORITHMS",
       "RECURSION"
     ],
-    "author": {
-      "userId": "2",
-      "username": "Professor_Aiden"
-    },
     "createdAt": "2026-02-07",
+    "upvotes": 42,
+    "downvotes": 2,
+    "isDailyQuestion": false,
+    "imagePath": "assets/images/Fibonacci.JPG",
+    "template": "",
+    "correctAnswerIndex": -1,
+    "choices": [],
+    "blanks": [],
+    "author": {
+      "userId": "unknown",
+      "username": "unknown"
+    },
+    "officialSolution": {
+      "content": "Fibonacci sequence function"
+    },
     "solutions": [
       {
-        "solutionId": "solution2",
-        "author": {
-          "userId": "1",
-          "username": "ILOVECOMPSCI"
-        },
         "content": "Built a recursive function for fibonacci number ",
         "codeFile": "Solution.java",
         "imagePath": "assets/images/solution2.JPG",
@@ -114,38 +112,24 @@
         "timeSpent": 45,
         "upvotes": 5,
         "downvotes": 0,
+        "author": {
+          "userId": "00000000-0000-0000-0000-000000000001",
+          "username": "ILOVECOMPSCI"
+        },
         "comments": []
       }
     ],
+    "sections": [],
     "comments": [
       {
         "content": "I had a tough time on this one!",
-        "author": {
-          "username": "ILOVECOMPSCI"
-        },
         "upvotes": 5,
         "downvotes": 0,
         "createdAt": "2026-02-22",
+        "author": {
+          "username": "ILOVECOMPSCI"
+        },
         "comments": []
-      }
-    ],
-    "upvotes": 42,
-    "downvotes": 2,
-    "isDailyQuestion": false,
-    "officialSolution": {
-      "solutionId": "solution6",
-      "content": "Fibonacci sequence function"
-    },
-    "choices": [],
-    "correctAnswerIndex": -1,
-    "template": "",
-    "blanks": [],
-    "imagePath": "assets/images/Fibonacci.JPG",
-    "picture": "RecursionPicture",
-    "sections": [
-      {
-        "title": "Introduction",
-        "content": "Functions"
       }
     ]
   }
