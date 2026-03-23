@@ -12,10 +12,10 @@ public class ScenarioDriver {
         Facade facade = Facade.getInstance();
         facade.initialize();
 
-        // Reset any leftover state from a previous run so the demo is idempotent
         UserList ul = UserList.getInstance();
         QuestionList ql = QuestionList.getInstance();
 
+        // Remove any leftover state from a previous run
         User stale = ul.findUserByUsername("SallySparrow");
         if (stale != null) ul.removeUser(stale);
 
@@ -26,6 +26,91 @@ public class ScenarioDriver {
             }
         }
         for (Question q : staleQuestions) ql.removeQuestion(q);
+
+        // Bootstrap seed users if missing (robust to git resets of JSON files)
+        if (ul.findUserByUsername("SullivanSparrow") == null) {
+            Contributor sullivan = new Contributor(
+                    "00000000-0000-0000-0000-000000000003", "SullivanSparrow", "-720388180",
+                    "sullivan@email.sc.edu", LocalDate.parse("2003-06-15"),
+                    AccountStatus.ACTIVE, LocalDate.parse("2026-01-20"),
+                    2, 5, LocalDate.parse("2026-03-10"), 2, 0, LocalDate.parse("2026-12-31"),
+                    new java.util.HashMap<>(), new ArrayList<>(), new ArrayList<>(),
+                    new ArrayList<>(), "ACTIVE", null, "B.S. Computer Science", false);
+            ul.addUser(sullivan);
+        }
+        if (ul.findUserByUsername("JimmyBauer") == null) {
+            Player jimmy = new Player(
+                    "00000000-0000-0000-0000-000000000004", "JimmyBauer", "6752919",
+                    "jimmy@email.sc.edu", LocalDate.parse("2004-03-22"),
+                    AccountStatus.ACTIVE, LocalDate.parse("2026-01-05"),
+                    8, 8, LocalDate.parse("2026-03-18"), 3, 0, LocalDate.parse("2026-12-31"),
+                    new java.util.HashMap<>(), new ArrayList<>(), new ArrayList<>());
+            ul.addUser(jimmy);
+        }
+
+        // Bootstrap seed questions if missing
+        if (ql.findQuestionById("bst-insert-001") == null) {
+            ArrayList<String> bstTags = new ArrayList<>();
+            bstTags.add("trees"); bstTags.add("binary-search-tree");
+            bstTags.add("recursion"); bstTags.add("java");
+            ArrayList<String> bstHints = new ArrayList<>();
+            bstHints.add("Think about the BST property — where do smaller values go?");
+            bstHints.add("Consider both iterative and recursive approaches.");
+            bstHints.add("What happens if the tree is empty?");
+            ArrayList<Topic> bstTopics = new ArrayList<>();
+            bstTopics.add(Topic.TREES); bstTopics.add(Topic.DATA_STRUCTURES); bstTopics.add(Topic.RECURSION);
+            ArrayList<Comment> noComments = new ArrayList<>();
+            Question bstInsert = new Question("bst-insert-001",
+                    "Binary Search Tree Insertion",
+                    "Implement an insert method for a Binary Search Tree (BST). Given a root node and a value, "
+                    + "insert the value into the correct position in the BST while maintaining the BST property: "
+                    + "for every node, all values in the left subtree are less than the node, and all values in "
+                    + "the right subtree are greater.",
+                    QuestionType.FREE_RESPONSE, Difficulty.MEDIUM, 15, Course.CSCE146,
+                    LocalDate.parse("2026-02-10"), 15, 1, false, noComments, bstTags, bstHints, bstTopics);
+            User cw = ul.findUserByUsername("codewarrior67");
+            User ilcs = ul.findUserByUsername("ILOVECOMPSCI");
+            Solution s1 = new Solution(bstInsert, cw,
+                    "Recursive Approach: Compare value with current node. If less, recurse left. "
+                    + "If greater, recurse right. When you reach null, create a new node. Time Complexity: O(h).",
+                    "BSTInsertRecursive.java", "", LocalDate.parse("2026-02-12"), 12,
+                    new ArrayList<>(), 8, 0);
+            Solution s2 = new Solution(bstInsert, ilcs,
+                    "Iterative Approach: Use a while loop to traverse the tree. Keep a parent pointer. "
+                    + "When current becomes null, attach the new node to the parent. Time Complexity: O(h).",
+                    "BSTInsertIterative.java", "", LocalDate.parse("2026-02-14"), 18,
+                    new ArrayList<>(), 5, 1);
+            bstInsert.addSolution(s1);
+            bstInsert.addSolution(s2);
+            ql.addQuestion(bstInsert);
+        }
+        if (ql.findQuestionById("bst-traverse-001") == null) {
+            ArrayList<String> travTags = new ArrayList<>();
+            travTags.add("trees"); travTags.add("binary-search-tree");
+            travTags.add("traversal"); travTags.add("recursion");
+            ArrayList<String> travHints = new ArrayList<>();
+            travHints.add("In-order traversal of a BST gives sorted output.");
+            travHints.add("Think about when you visit the current node relative to its children.");
+            travHints.add("Pre-order is useful for copying a tree structure.");
+            ArrayList<Topic> travTopics = new ArrayList<>();
+            travTopics.add(Topic.TREES); travTopics.add(Topic.DATA_STRUCTURES); travTopics.add(Topic.RECURSION);
+            ArrayList<Comment> noComments = new ArrayList<>();
+            Question bstTraverse = new Question("bst-traverse-001",
+                    "Binary Search Tree Traversal",
+                    "Write methods for in-order, pre-order, and post-order traversal of a Binary Search Tree. "
+                    + "Each method should print the node values in the correct order.",
+                    QuestionType.FREE_RESPONSE, Difficulty.EASY, 10, Course.CSCE146,
+                    LocalDate.parse("2026-02-08"), 10, 0, false, noComments, travTags, travHints, travTopics);
+            User cw = ul.findUserByUsername("codewarrior67");
+            Solution s = new Solution(bstTraverse, cw,
+                    "In-order (Left, Root, Right): visit left child, print current, then right. "
+                    + "Pre-order (Root, Left, Right): print current, then recurse. "
+                    + "Post-order (Left, Right, Root): recurse both children before printing.",
+                    "BSTTraversal.java", "", LocalDate.parse("2026-02-09"), 8,
+                    new ArrayList<>(), 12, 0);
+            bstTraverse.addSolution(s);
+            ql.addQuestion(bstTraverse);
+        }
 
         DataWriter.saveUsersToFile(ul.getUsers());
         DataWriter.saveQuestionsToFile(ql.getQuestions());
