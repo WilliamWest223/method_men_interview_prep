@@ -1,160 +1,5 @@
 [
   {
-    "questionId": "348d33a6-43ea-48c1-aa3f-af5ef0be36da",
-    "name": "Create a LinkedList",
-    "description": "Build a LinkedList data structure",
-    "questionType": "FREE_RESPONSE",
-    "tags": [
-      "structures",
-      "searching",
-      "java"
-    ],
-    "hints": [
-      "Think of how the structure travels through the list.",
-      "Track the head"
-    ],
-    "difficulty": "MEDIUM",
-    "goalTime": 15,
-    "course": "CSCE146",
-    "topics": [
-      "DATA_STRUCTURES",
-      "SEARCHING"
-    ],
-    "createdAt": "2026-02-22",
-    "upvotes": 42,
-    "downvotes": 2,
-<<<<<<< HEAD
-    "isDailyQuestion": false,
-=======
-    "isDailyQuestion": true,
->>>>>>> c844fd410b22c627bf83a441b3ff3c4b5ecac588
-    "imagePath": "assets/images/LinkedList.JPG",
-    "template": "",
-    "correctAnswerIndex": -1,
-    "choices": [],
-    "blanks": [],
-    "author": {
-      "userId": "unknown",
-      "username": "unknown"
-    },
-    "officialSolution": {
-      "content": "Standard LinkedList creation."
-    },
-    "solutions": [
-      {
-        "content": "public class QuestionNode { private Question question;  private QuestionNode next;...",
-        "codeFile": "LinkedListSolution.java",
-        "imagePath": "assets/images/sol1_diagram.png",
-        "submittedAt": "2026-02-22",
-        "timeSpent": 25,
-        "upvotes": 10,
-        "downvotes": 1,
-        "author": {
-          "userId": "00000000-0000-0000-0000-000000000000",
-          "username": "codewarrior67"
-        },
-<<<<<<< HEAD
-        "comments": []
-=======
-        "comments": [
-          {
-            "content": "Can someone explain the main approach in more detail?",
-            "upvotes": 0,
-            "downvotes": 0,
-            "createdAt": "2026-03-22",
-            "author": {
-              "username": "JimmyBauer"
-            },
-            "comments": []
-          }
-        ]
->>>>>>> c844fd410b22c627bf83a441b3ff3c4b5ecac588
-      }
-    ],
-    "sections": [],
-    "comments": [
-      {
-        "content": "This was a great challenge!",
-        "upvotes": 5,
-        "downvotes": 0,
-        "createdAt": "2026-02-22",
-        "author": {
-          "username": "codewarrior67"
-        },
-        "comments": []
-      }
-    ]
-  },
-  {
-    "questionId": "1dd49303-5104-4822-bc66-229debb750b0",
-    "name": "Recursive Function",
-    "description": "Write a recursive function for the fibonacci sequence.",
-    "questionType": "FREE_RESPONSE",
-    "tags": [
-      "algorithms",
-      "recursion",
-      "java"
-    ],
-    "hints": [
-      "Think about how does the fibonacci sequence work?",
-      "Make sure to call the function within the function"
-    ],
-    "difficulty": "EASY",
-    "goalTime": 10,
-    "course": "CSCE145",
-    "topics": [
-      "ALGORITHMS",
-      "RECURSION"
-    ],
-    "createdAt": "2026-02-07",
-    "upvotes": 42,
-    "downvotes": 2,
-    "isDailyQuestion": false,
-    "imagePath": "assets/images/Fibonacci.JPG",
-    "template": "",
-    "correctAnswerIndex": -1,
-    "choices": [],
-    "blanks": [],
-    "author": {
-      "userId": "unknown",
-      "username": "unknown"
-    },
-    "officialSolution": {
-      "content": "Fibonacci sequence function"
-    },
-    "solutions": [
-      {
-        "content": "Built a recursive function for fibonacci number ",
-        "codeFile": "Solution.java",
-        "imagePath": "assets/images/solution2.JPG",
-        "submittedAt": "2026-02-15",
-        "timeSpent": 45,
-        "upvotes": 5,
-        "downvotes": 0,
-        "author": {
-          "userId": "00000000-0000-0000-0000-000000000001",
-          "username": "ILOVECOMPSCI"
-        },
-        "comments": []
-      }
-    ],
-    "sections": [],
-    "comments": [
-      {
-        "content": "I had a tough time on this one!",
-        "upvotes": 5,
-        "downvotes": 0,
-        "createdAt": "2026-02-22",
-        "author": {
-          "username": "ILOVECOMPSCI"
-        },
-        "comments": []
-      }
-    ]
-<<<<<<< HEAD
-=======
-  },
-  {
     "questionId": "bst-insert-001",
     "name": "Binary Search Tree Insertion",
     "description": "Implement an insert method for a Binary Search Tree (BST). Given a root node and a value, insert the value into the correct position in the BST while maintaining the BST property: for every node, all values in the left subtree are less than the node, and all values in the right subtree are greater.",
@@ -251,7 +96,7 @@
     "createdAt": "2026-02-08",
     "upvotes": 10,
     "downvotes": 0,
-    "isDailyQuestion": false,
+    "isDailyQuestion": true,
     "template": "",
     "correctAnswerIndex": -1,
     "choices": [],
@@ -274,15 +119,25 @@
           "userId": "00000000-0000-0000-0000-000000000000",
           "username": "codewarrior67"
         },
-        "comments": []
+        "comments": [
+          {
+            "content": "Can someone explain the main approach in more detail?",
+            "upvotes": 0,
+            "downvotes": 0,
+            "createdAt": "2026-03-22",
+            "author": {
+              "username": "JimmyBauer"
+            },
+            "comments": []
+          }
+        ]
       }
     ],
     "sections": [],
     "comments": []
-<<<<<<< HEAD
   },
   {
-    "questionId": "651184848",
+    "questionId": "785399484",
     "name": "Longest Subarray with given Sum K",
     "description": "Given an integer array nums and an integer sum, return the length of the longest contiguous subarray whose total equals k.\nNote: the array can contain negative numbers.\n\nExample 1:\n  Input: nums \u003d [1, -1, 5, -2, 3], k \u003d 3\n  Output: 4\n  Explanation: The subarray [1, -1, 5, -2] sums to 3 and has length 4.\n\nExample 2:\n  Input: nums \u003d [-2, -1, 2, 1], k \u003d 3\n  Output: 2",
     "questionType": "FREE_RESPONSE",
@@ -312,7 +167,7 @@
     "choices": [],
     "blanks": [],
     "author": {
-      "userId": "59deb1af-0f41-4233-bb72-8d95f70319ea",
+      "userId": "d30ffe47-42d8-4b13-8ac0-1fc4aab0ad2d",
       "username": "SallySparrow"
     },
     "officialSolution": {},
@@ -325,7 +180,7 @@
         "upvotes": 0,
         "downvotes": 0,
         "author": {
-          "userId": "59deb1af-0f41-4233-bb72-8d95f70319ea",
+          "userId": "d30ffe47-42d8-4b13-8ac0-1fc4aab0ad2d",
           "username": "SallySparrow"
         },
         "comments": []
@@ -338,7 +193,7 @@
         "upvotes": 0,
         "downvotes": 0,
         "author": {
-          "userId": "59deb1af-0f41-4233-bb72-8d95f70319ea",
+          "userId": "d30ffe47-42d8-4b13-8ac0-1fc4aab0ad2d",
           "username": "SallySparrow"
         },
         "comments": []
@@ -346,8 +201,5 @@
     ],
     "sections": [],
     "comments": []
->>>>>>> c844fd410b22c627bf83a441b3ff3c4b5ecac588
-=======
->>>>>>> 5ca6aed8fefe5f227ac85b2317118dbab34d7277
   }
 ]

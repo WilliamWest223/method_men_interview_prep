@@ -1,0 +1,30 @@
+========================================
+  Binary Search Tree Traversal
+========================================
+
+Description:
+Write methods for in-order, pre-order, and post-order traversal of a Binary Search Tree. Each method should print the node values in the correct order.
+
+Difficulty: EASY
+Course: CSCE146
+Goal Time: 10 minutes
+
+Hints:
+  1. In-order traversal of a BST gives sorted output.
+  2. Think about when you visit the current node relative to its children.
+  3. Pre-order is useful for copying a tree structure.
+
+Solutions:
+----------------------------------------
+Solution 1:
+  Author: codewarrior67
+  Content: In-order (Left, Root, Right): visit left child, print current, then right. Pre-order (Root, Left, Right): print current, then recurse. Post-order (Left, Right, Root): recurse both children before printing.
+  Code File: BSTTraversal.java
+  Submitted: 2026-02-09
+  Votes: +12 / -0
+  Comments:
+    - JimmyBauer (2026-03-22): Can someone explain the main approach in more detail?
+
+========================================
+  Exported on 2026-03-22
+========================================
