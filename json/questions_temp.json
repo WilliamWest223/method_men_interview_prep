@@ -1,0 +1,102 @@
+[
+  {
+    "questionId": "348d33a6-43ea-48c1-aa3f-af5ef0be36da",
+    "name": "Create a LinkedList",
+    "description": "Build a LinkedList data structure",
+    "questionType": "FREE_RESPONSE",
+    "tags": [
+      "structures",
+      "searching",
+      "java"
+    ],
+    "hints": [
+      "Think of how the structure travels through the list.",
+      "Track the head"
+    ],
+    "difficulty": "MEDIUM",
+    "goalTime": 15,
+    "course": "CSCE146",
+    "topics": [
+      "DATA_STRUCTURES",
+      "SEARCHING"
+    ],
+    "createdAt": "2026-02-22",
+    "upvotes": 42,
+    "downvotes": 2,
+    "isDailyQuestion": false,
+    "imagePath": "assets/images/LinkedList.JPG",
+    "template": "",
+    "correctAnswerIndex": -1,
+    "choices": [],
+    "blanks": [],
+    "author": {
+      "userId": "unknown",
+      "username": "unknown"
+    },
+    "officialSolution": {
+      "content": "Standard LinkedList creation."
+    },
+    "comments": [
+      {
+        "content": "This was a great challenge!",
+        "upvotes": 5,
+        "downvotes": 0,
+        "createdAt": "2026-02-22",
+        "author": {
+          "username": "codewarrior67"
+        },
+        "comments": []
+      }
+    ]
+  },
+  {
+    "questionId": "1dd49303-5104-4822-bc66-229debb750b0",
+    "name": "Recursive Function",
+    "description": "Write a recursive function for the fibonacci sequence.",
+    "questionType": "FREE_RESPONSE",
+    "tags": [
+      "algorithms",
+      "recursion",
+      "java"
+    ],
+    "hints": [
+      "Think about how does the fibonacci sequence work?",
+      "Make sure to call the function within the function"
+    ],
+    "difficulty": "EASY",
+    "goalTime": 10,
+    "course": "CSCE145",
+    "topics": [
+      "ALGORITHMS",
+      "RECURSION"
+    ],
+    "createdAt": "2026-02-07",
+    "upvotes": 42,
+    "downvotes": 2,
+    "isDailyQuestion": false,
+    "imagePath": "assets/images/Fibonacci.JPG",
+    "template": "",
+    "correctAnswerIndex": -1,
+    "choices": [],
+    "blanks": [],
+    "author": {
+      "userId": "unknown",
+      "username": "unknown"
+    },
+    "officialSolution": {
+      "content": "Fibonacci sequence function"
+    },
+    "comments": [
+      {
+        "content": "I had a tough time on this one!",
+        "upvotes": 5,
+        "downvotes": 0,
+        "createdAt": "2026-02-22",
+        "author": {
+          "username": "ILOVECOMPSCI"
+        },
+        "comments": []
+      }
+    ]
+  }
+]
