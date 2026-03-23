@@ -105,61 +105,14 @@
     "longestStreak": 9,
     "lastActivityDate": "2026-03-22",
     "questionsPerDay": 3,
-    "currentProgress": 2,
+    "currentProgress": 4,
     "goalDate": "2026-12-31",
     "isAdmin": false,
     "userType": "PLAYER",
     "solutions": [],
     "bookmarkedQuestions": [],
     "attemptedQuestions": {
-      "348d33a6-43ea-48c1-aa3f-af5ef0be36da": 2
+      "348d33a6-43ea-48c1-aa3f-af5ef0be36da": 4
     }
-  },
-  {
-    "userId": "59deb1af-0f41-4233-bb72-8d95f70319ea",
-    "username": "SallySparrow",
-    "passwordHash": "-994432116",
-    "email": "sally@email.sc.edu",
-    "dateOfBirth": "2003-08-20",
-    "status": "ACTIVE",
-    "createdAt": "2026-03-22",
-    "currentStreak": 0,
-    "longestStreak": 0,
-    "lastActivityDate": "2026-03-22",
-    "questionsPerDay": 1,
-    "currentProgress": 0,
-    "goalDate": "2027-03-22",
-    "isAdmin": false,
-    "userType": "CONTRIBUTOR",
-    "solutions": [
-      {
-        "content": "Brute Force Approach: Try every possible subarray and compute its sum.\nTime Complexity: O(n^2)\nUse two nested loops — outer loop picks the start index, inner loop extends the subarray and tracks the running sum. Update maxLength when sum equals k.",
-        "codeFile": "LongestSubarrayBruteForce.java",
-        "submittedAt": "2026-03-22",
-        "timeSpent": 0,
-        "upvotes": 0,
-        "downvotes": 0,
-        "author": {
-          "userId": "59deb1af-0f41-4233-bb72-8d95f70319ea",
-          "username": "SallySparrow"
-        },
-        "comments": []
-      },
-      {
-        "content": "HashMap (Prefix Sum) Approach: Keep track of each prefix sum in a HashMap.\nIf currentPrefixSum - previousPrefixSum \u003d k, then previousPrefixSum \u003d currentPrefixSum - k.\nWhile iterating:\n  - Keep track of prefix sum\n  - Store the first occurrence of each prefix sum in a HashMap\n  - If (prefixSum - k) exists in the map, we found a valid subarray\nWhy store the first occurrence? Because we want the longest subarray.\nTime Complexity: O(n)",
-        "codeFile": "LongestSubarrayHashMap.java",
-        "submittedAt": "2026-03-22",
-        "timeSpent": 0,
-        "upvotes": 0,
-        "downvotes": 0,
-        "author": {
-          "userId": "59deb1af-0f41-4233-bb72-8d95f70319ea",
-          "username": "SallySparrow"
-        },
-        "comments": []
-      }
-    ],
-    "bookmarkedQuestions": [],
-    "attemptedQuestions": {}
   }
 ]
