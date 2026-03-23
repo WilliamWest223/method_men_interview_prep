@@ -172,6 +172,8 @@ public class ScenarioDriver {
         System.out.println(solutionCount == 2 ? "PASS" : "FAIL: Expected 2 solutions, got " + solutionCount);
 
         facade.saveAll();
+        DataWriter.saveQuestionsToFile(QuestionList.getInstance().getQuestions());
+        System.out.println("Question saved to: " + System.getProperty("user.dir") + "/json/questions.json");
         facade.logout();
 
         // ============================================================

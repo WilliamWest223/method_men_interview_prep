@@ -56,6 +56,21 @@ public class DataWriter extends DataConstants {
     }
 
     /**
+     * Saves all questions directly to the main question data file.
+     *
+     * @param questions the list of questions to save
+     * @return {@code true} if the questions were written successfully;
+     * {@code false} otherwise
+     */
+    public static boolean saveQuestionsToFile(ArrayList<Question> questions) {
+        ArrayList<Map<String, Object>> questionsJSON = new ArrayList<>();
+        for (Question question : questions) {
+            questionsJSON.add(getQuestionJSON(question));
+        }
+        return writeToFile(QUESTION_FILE_NAME, questionsJSON);
+    }
+
+    /**
      * Saves all questions to the temporary question data file.
      *
      * @param questions the list of questions to save
@@ -158,7 +173,13 @@ public class DataWriter extends DataConstants {
             authorJSON.put(USER_USERNAME, "unknown");
         }
         solutionJSON.put(SOLUTION_AUTHOR, authorJSON);
-        solutionJSON.put(SOLUTION_COMMENTS, new ArrayList<>());
+        ArrayList<Map<String, Object>> solutionCommentsJSON = new ArrayList<>();
+        if (solution.getComments() != null) {
+            for (Comment comment : solution.getComments()) {
+                solutionCommentsJSON.add(getCommentJSON(comment));
+            }
+        }
+        solutionJSON.put(SOLUTION_COMMENTS, solutionCommentsJSON);
 
         return solutionJSON;
     }
