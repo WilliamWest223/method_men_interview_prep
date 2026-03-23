@@ -20,18 +20,24 @@
       "DATA_STRUCTURES",
       "SEARCHING"
     ],
-    "author": {
-      "userId": "2",
-      "username": "Professor_Aiden"
-    },
     "createdAt": "2026-02-22",
+    "upvotes": 42,
+    "downvotes": 2,
+    "isDailyQuestion": true,
+    "imagePath": "assets/images/LinkedList.JPG",
+    "template": "",
+    "correctAnswerIndex": -1,
+    "choices": [],
+    "blanks": [],
+    "author": {
+      "userId": "unknown",
+      "username": "unknown"
+    },
+    "officialSolution": {
+      "content": "Standard LinkedList creation."
+    },
     "solutions": [
       {
-        "solutionId": "solution1",
-        "author": {
-          "userId": "0",
-          "username": "codewarrior67"
-        },
         "content": "public class QuestionNode { private Question question;  private QuestionNode next;...",
         "codeFile": "LinkedListSolution.java",
         "imagePath": "assets/images/sol1_diagram.png",
@@ -39,38 +45,35 @@
         "timeSpent": 25,
         "upvotes": 10,
         "downvotes": 1,
-        "comments": []
+        "author": {
+          "userId": "00000000-0000-0000-0000-000000000000",
+          "username": "codewarrior67"
+        },
+        "comments": [
+          {
+            "content": "Can someone explain the main approach in more detail?",
+            "upvotes": 0,
+            "downvotes": 0,
+            "createdAt": "2026-03-22",
+            "author": {
+              "username": "JimmyBauer"
+            },
+            "comments": []
+          }
+        ]
       }
     ],
+    "sections": [],
     "comments": [
       {
         "content": "This was a great challenge!",
-        "author": {
-          "username": "codewarrior67"
-        },
         "upvotes": 5,
         "downvotes": 0,
         "createdAt": "2026-02-22",
+        "author": {
+          "username": "codewarrior67"
+        },
         "comments": []
-      }
-    ],
-    "upvotes": 42,
-    "downvotes": 2,
-    "isDailyQuestion": false,
-    "officialSolution": {
-      "solutionId": "solution5",
-      "content": "Standard LinkedList creation."
-    },
-    "choices": [],
-    "correctAnswerIndex": -1,
-    "template": "",
-    "blanks": [],
-    "imagePath": "assets/images/LinkedList.JPG",
-    "picture": "LinkedListPic",
-    "sections": [
-      {
-        "title": "Introduction",
-        "content": "Data Structure creation"
       }
     ]
   },
@@ -95,18 +98,24 @@
       "ALGORITHMS",
       "RECURSION"
     ],
-    "author": {
-      "userId": "2",
-      "username": "Professor_Aiden"
-    },
     "createdAt": "2026-02-07",
+    "upvotes": 42,
+    "downvotes": 2,
+    "isDailyQuestion": false,
+    "imagePath": "assets/images/Fibonacci.JPG",
+    "template": "",
+    "correctAnswerIndex": -1,
+    "choices": [],
+    "blanks": [],
+    "author": {
+      "userId": "unknown",
+      "username": "unknown"
+    },
+    "officialSolution": {
+      "content": "Fibonacci sequence function"
+    },
     "solutions": [
       {
-        "solutionId": "solution2",
-        "author": {
-          "userId": "1",
-          "username": "ILOVECOMPSCI"
-        },
         "content": "Built a recursive function for fibonacci number ",
         "codeFile": "Solution.java",
         "imagePath": "assets/images/solution2.JPG",
@@ -114,39 +123,217 @@
         "timeSpent": 45,
         "upvotes": 5,
         "downvotes": 0,
+        "author": {
+          "userId": "00000000-0000-0000-0000-000000000001",
+          "username": "ILOVECOMPSCI"
+        },
         "comments": []
       }
     ],
+    "sections": [],
     "comments": [
       {
         "content": "I had a tough time on this one!",
-        "author": {
-          "username": "ILOVECOMPSCI"
-        },
         "upvotes": 5,
         "downvotes": 0,
         "createdAt": "2026-02-22",
+        "author": {
+          "username": "ILOVECOMPSCI"
+        },
+        "comments": []
+      }
+    ]
+  },
+  {
+    "questionId": "bst-insert-001",
+    "name": "Binary Search Tree Insertion",
+    "description": "Implement an insert method for a Binary Search Tree (BST). Given a root node and a value, insert the value into the correct position in the BST while maintaining the BST property: for every node, all values in the left subtree are less than the node, and all values in the right subtree are greater.",
+    "questionType": "FREE_RESPONSE",
+    "tags": [
+      "trees",
+      "binary-search-tree",
+      "recursion",
+      "java"
+    ],
+    "hints": [
+      "Think about the BST property — where do smaller values go?",
+      "Consider both iterative and recursive approaches.",
+      "What happens if the tree is empty?"
+    ],
+    "difficulty": "MEDIUM",
+    "goalTime": 15,
+    "course": "CSCE146",
+    "topics": [
+      "TREES",
+      "DATA_STRUCTURES",
+      "RECURSION"
+    ],
+    "createdAt": "2026-02-10",
+    "upvotes": 15,
+    "downvotes": 1,
+    "isDailyQuestion": false,
+    "template": "",
+    "correctAnswerIndex": -1,
+    "choices": [],
+    "blanks": [],
+    "author": {
+      "userId": "unknown",
+      "username": "unknown"
+    },
+    "officialSolution": {},
+    "solutions": [
+      {
+        "content": "Recursive Approach: Compare value with current node. If less, recurse left. If greater, recurse right. When you reach null, create a new node. Time Complexity: O(h).",
+        "codeFile": "BSTInsertRecursive.java",
+        "imagePath": "",
+        "submittedAt": "2026-02-12",
+        "timeSpent": 12,
+        "upvotes": 8,
+        "downvotes": 0,
+        "author": {
+          "userId": "00000000-0000-0000-0000-000000000000",
+          "username": "codewarrior67"
+        },
+        "comments": []
+      },
+      {
+        "content": "Iterative Approach: Use a while loop to traverse the tree. Keep a parent pointer. When current becomes null, attach the new node to the parent. Time Complexity: O(h).",
+        "codeFile": "BSTInsertIterative.java",
+        "imagePath": "",
+        "submittedAt": "2026-02-14",
+        "timeSpent": 18,
+        "upvotes": 5,
+        "downvotes": 1,
+        "author": {
+          "userId": "00000000-0000-0000-0000-000000000001",
+          "username": "ILOVECOMPSCI"
+        },
         "comments": []
       }
     ],
-    "upvotes": 42,
-    "downvotes": 2,
+    "sections": [],
+    "comments": []
+  },
+  {
+    "questionId": "bst-traverse-001",
+    "name": "Binary Search Tree Traversal",
+    "description": "Write methods for in-order, pre-order, and post-order traversal of a Binary Search Tree. Each method should print the node values in the correct order.",
+    "questionType": "FREE_RESPONSE",
+    "tags": [
+      "trees",
+      "binary-search-tree",
+      "traversal",
+      "recursion"
+    ],
+    "hints": [
+      "In-order traversal of a BST gives sorted output.",
+      "Think about when you visit the current node relative to its children.",
+      "Pre-order is useful for copying a tree structure."
+    ],
+    "difficulty": "EASY",
+    "goalTime": 10,
+    "course": "CSCE146",
+    "topics": [
+      "TREES",
+      "DATA_STRUCTURES",
+      "RECURSION"
+    ],
+    "createdAt": "2026-02-08",
+    "upvotes": 10,
+    "downvotes": 0,
     "isDailyQuestion": false,
-    "officialSolution": {
-      "solutionId": "solution6",
-      "content": "Fibonacci sequence function"
-    },
-    "choices": [],
-    "correctAnswerIndex": -1,
     "template": "",
+    "correctAnswerIndex": -1,
+    "choices": [],
     "blanks": [],
-    "imagePath": "assets/images/Fibonacci.JPG",
-    "picture": "RecursionPicture",
-    "sections": [
+    "author": {
+      "userId": "unknown",
+      "username": "unknown"
+    },
+    "officialSolution": {},
+    "solutions": [
       {
-        "title": "Introduction",
-        "content": "Functions"
+        "content": "In-order (Left, Root, Right): visit left child, print current, then right. Pre-order (Root, Left, Right): print current, then recurse. Post-order (Left, Right, Root): recurse both children before printing.",
+        "codeFile": "BSTTraversal.java",
+        "imagePath": "",
+        "submittedAt": "2026-02-09",
+        "timeSpent": 8,
+        "upvotes": 12,
+        "downvotes": 0,
+        "author": {
+          "userId": "00000000-0000-0000-0000-000000000000",
+          "username": "codewarrior67"
+        },
+        "comments": []
       }
-    ]
+    ],
+    "sections": [],
+    "comments": []
+  },
+  {
+    "questionId": "651184848",
+    "name": "Longest Subarray with given Sum K",
+    "description": "Given an integer array nums and an integer sum, return the length of the longest contiguous subarray whose total equals k.\nNote: the array can contain negative numbers.\n\nExample 1:\n  Input: nums \u003d [1, -1, 5, -2, 3], k \u003d 3\n  Output: 4\n  Explanation: The subarray [1, -1, 5, -2] sums to 3 and has length 4.\n\nExample 2:\n  Input: nums \u003d [-2, -1, 2, 1], k \u003d 3\n  Output: 2",
+    "questionType": "FREE_RESPONSE",
+    "tags": [
+      "arrays",
+      "hashmap",
+      "prefix-sum",
+      "subarray"
+    ],
+    "hints": [
+      "What is the time complexity of your algorithm?",
+      "Can you find a way to make your algorithm faster?"
+    ],
+    "difficulty": "MEDIUM",
+    "goalTime": 20,
+    "course": "CSCE240",
+    "topics": [
+      "DATA_STRUCTURES",
+      "ALGORITHMS"
+    ],
+    "createdAt": "2026-03-22",
+    "upvotes": 0,
+    "downvotes": 0,
+    "isDailyQuestion": false,
+    "template": "",
+    "correctAnswerIndex": -1,
+    "choices": [],
+    "blanks": [],
+    "author": {
+      "userId": "59deb1af-0f41-4233-bb72-8d95f70319ea",
+      "username": "SallySparrow"
+    },
+    "officialSolution": {},
+    "solutions": [
+      {
+        "content": "Brute Force Approach: Try every possible subarray and compute its sum.\nTime Complexity: O(n^2)\nUse two nested loops — outer loop picks the start index, inner loop extends the subarray and tracks the running sum. Update maxLength when sum equals k.",
+        "codeFile": "LongestSubarrayBruteForce.java",
+        "submittedAt": "2026-03-22",
+        "timeSpent": 0,
+        "upvotes": 0,
+        "downvotes": 0,
+        "author": {
+          "userId": "59deb1af-0f41-4233-bb72-8d95f70319ea",
+          "username": "SallySparrow"
+        },
+        "comments": []
+      },
+      {
+        "content": "HashMap (Prefix Sum) Approach: Keep track of each prefix sum in a HashMap.\nIf currentPrefixSum - previousPrefixSum \u003d k, then previousPrefixSum \u003d currentPrefixSum - k.\nWhile iterating:\n  - Keep track of prefix sum\n  - Store the first occurrence of each prefix sum in a HashMap\n  - If (prefixSum - k) exists in the map, we found a valid subarray\nWhy store the first occurrence? Because we want the longest subarray.\nTime Complexity: O(n)",
+        "codeFile": "LongestSubarrayHashMap.java",
+        "submittedAt": "2026-03-22",
+        "timeSpent": 0,
+        "upvotes": 0,
+        "downvotes": 0,
+        "author": {
+          "userId": "59deb1af-0f41-4233-bb72-8d95f70319ea",
+          "username": "SallySparrow"
+        },
+        "comments": []
+      }
+    ],
+    "sections": [],
+    "comments": []
   }
 ]
