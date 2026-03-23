@@ -36,6 +36,28 @@
     "officialSolution": {
       "content": "Standard LinkedList creation."
     },
+    "solutions": [
+      {
+        "content": "public class QuestionNode { private Question question;  private QuestionNode next;...",
+        "codeFile": "LinkedListSolution.java",
+        "imagePath": "assets/images/sol1_diagram.png",
+        "submittedAt": "2026-02-22",
+        "timeSpent": 25,
+        "upvotes": 10,
+        "downvotes": 1,
+        "author": {
+          "userId": "00000000-0000-0000-0000-000000000000",
+          "username": "codewarrior67"
+        },
+        "comments": []
+      }
+    ],
+    "sections": [
+      {
+        "title": "Introduction",
+        "content": "Data Structure creation"
+      }
+    ],
     "comments": [
       {
         "content": "This was a great challenge!",
@@ -86,6 +108,28 @@
     "officialSolution": {
       "content": "Fibonacci sequence function"
     },
+    "solutions": [
+      {
+        "content": "Built a recursive function for fibonacci number ",
+        "codeFile": "Solution.java",
+        "imagePath": "assets/images/solution2.JPG",
+        "submittedAt": "2026-02-15",
+        "timeSpent": 45,
+        "upvotes": 5,
+        "downvotes": 0,
+        "author": {
+          "userId": "00000000-0000-0000-0000-000000000001",
+          "username": "ILOVECOMPSCI"
+        },
+        "comments": []
+      }
+    ],
+    "sections": [
+      {
+        "title": "Introduction",
+        "content": "Functions"
+      }
+    ],
     "comments": [
       {
         "content": "I had a tough time on this one!",
