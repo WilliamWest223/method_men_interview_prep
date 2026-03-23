@@ -12,6 +12,24 @@ public class ScenarioDriver {
         Facade facade = Facade.getInstance();
         facade.initialize();
 
+        // Reset any leftover state from a previous run so the demo is idempotent
+        UserList ul = UserList.getInstance();
+        QuestionList ql = QuestionList.getInstance();
+
+        User stale = ul.findUserByUsername("SallySparrow");
+        if (stale != null) ul.removeUser(stale);
+
+        ArrayList<Question> staleQuestions = new ArrayList<>();
+        for (Question q : ql.getQuestions()) {
+            if (q.getName() != null && q.getName().contains("Longest Subarray")) {
+                staleQuestions.add(q);
+            }
+        }
+        for (Question q : staleQuestions) ql.removeQuestion(q);
+
+        DataWriter.saveUsersToFile(ul.getUsers());
+        DataWriter.saveQuestionsToFile(ql.getQuestions());
+
         // ============================================================
         System.out.println("========================================");
         System.out.println("  PRE-DEMO: INITIAL SYSTEM STATE");
