@@ -10,10 +10,29 @@ import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 
 /**
+ * Writes application data to JSON files.
+ *
+ * This class converts in-memory model objects such as {@link User},
+ * {@link Question}, {@link Solution}, and {@link Comment} into JSON-ready
+ * map structures and saves them to the file names defined in
+ * {@link DataConstants}.
+ *
+ * Temporary save methods write to temporary files, while full save methods
+ * write directly to the main data files.
+ *
+ * @author Jordan Chen
  * @author Hayden Gregoire
  */
+
 public class DataWriter extends DataConstants {
 
+    /**
+     * Saves all users to the temporary user data file.
+     *
+     * @param users the list of users to save
+     * @return {@code true} if the users were written successfully;
+     *         {@code false} otherwise
+     */
     public static boolean saveUsers(ArrayList<User> users) {
         ArrayList<Map<String, Object>> usersJSON = new ArrayList<>();
 
@@ -24,6 +43,13 @@ public class DataWriter extends DataConstants {
         return writeToFile(USER_TEMP_FILE_NAME, usersJSON);
     }
 
+    /**
+     * Saves all users directly to the main user data file.
+     *
+     * @param users the list of users to save
+     * @return {@code true} if the users were written successfully;
+     *         {@code false} otherwise
+     */
     public static boolean saveUsersToFile(ArrayList<User> users) {
         ArrayList<Map<String, Object>> usersJSON = new ArrayList<>();
         for (User user : users) {
@@ -32,6 +58,13 @@ public class DataWriter extends DataConstants {
         return writeToFile(USER_FILE_NAME, usersJSON);
     }
 
+    /**
+     * Saves all questions to the temporary question data file.
+     *
+     * @param questions the list of questions to save
+     * @return {@code true} if the questions were written successfully;
+     *         {@code false} otherwise
+     */
     public static boolean saveQuestions(ArrayList<Question> questions) {
         ArrayList<Map<String, Object>> questionsJSON = new ArrayList<>();
 
@@ -42,6 +75,15 @@ public class DataWriter extends DataConstants {
         return writeToFile(QUESTION_TEMP_FILE_NAME, questionsJSON);
     }
 
+    /**
+     * Converts a {@link User} object into a JSON-ready map.
+     *
+     * This includes the user's basic account information, solutions,
+     * bookmarked question IDs, and attempted question data.
+     *
+     * @param user the user to convert
+     * @return a map representation of the user
+     */
     private static Map<String, Object> getUserJSON(User user) {
         Map<String, Object> userJSON = new LinkedHashMap<>();
 
@@ -88,6 +130,15 @@ public class DataWriter extends DataConstants {
         return userJSON;
     }
 
+    /**
+     * Converts a {@link Solution} object into a JSON-ready map.
+     *
+     * <p>The solution's author information is included when available.
+     * Comments are currently written as an empty list.</p>
+     *
+     * @param solution the solution to convert
+     * @return a map representation of the solution
+     */
     private static Map<String, Object> getSolutionJSON(Solution solution) {
         Map<String, Object> solutionJSON = new LinkedHashMap<>();
 
@@ -114,6 +165,15 @@ public class DataWriter extends DataConstants {
         return solutionJSON;
     }
 
+    /**
+     * Converts a {@link Question} object into a JSON-ready map.
+     *
+     * <p>This includes question metadata, tags, hints, topics, author
+     * information, official solution data, and comments.</p>
+     *
+     * @param question the question to convert
+     * @return a map representation of the question
+     */
     private static Map<String, Object> getQuestionJSON(Question question) {
         Map<String, Object> questionJSON = new LinkedHashMap<>();
 
@@ -202,6 +262,14 @@ public class DataWriter extends DataConstants {
         return questionJSON;
     }
 
+    /**
+     * Converts a {@link Comment} object into a JSON-ready map.
+     *
+     * This method also recursively converts any nested replies.
+     *
+     * @param comment the comment to convert
+     * @return a map representation of the comment
+     */
     private static Map<String, Object> getCommentJSON(Comment comment) {
         Map<String, Object> commentJSON = new LinkedHashMap<>();
 
@@ -230,7 +298,16 @@ public class DataWriter extends DataConstants {
 
         return commentJSON;
     }
-
+    /**
+     * Writes JSON-ready data to a file.
+     *
+     * The data is formatted using Gson with pretty printing enabled.
+     *
+     * @param fileName the name of the file to write to
+     * @param data the JSON-ready data to write
+     * @return {@code true} if the file was written successfully;
+     *         {@code false} otherwise
+     */
     private static boolean writeToFile(String fileName, ArrayList<Map<String, Object>> data) {
         try (FileWriter file = new FileWriter(fileName)) {
             Gson gson = new GsonBuilder()
@@ -245,6 +322,12 @@ public class DataWriter extends DataConstants {
         }
     }
 
+    /**
+     * Tests the data writing methods by loading users and questions and then
+     * saving them to their respective temporary files.
+     *
+     * @param args command-line arguments; not used
+     */
     public static void main(String[] args) {
         ArrayList<User> users = DataLoader.getUsers();
         boolean userSuccess = saveUsers(users);

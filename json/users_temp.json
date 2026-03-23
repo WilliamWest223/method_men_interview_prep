@@ -33,7 +33,8 @@
     ],
     "bookmarkedQuestions": [
       "348d33a6-43ea-48c1-aa3f-af5ef0be36da"
-    ]
+    ],
+    "attemptedQuestions": {}
   },
   {
     "userId": "00000000-0000-0000-0000-000000000001",
@@ -69,25 +70,7 @@
     ],
     "bookmarkedQuestions": [
       "1dd49303-5104-4822-bc66-229debb750b0"
-    ]
-  },
-  {
-    "userId": "d9343bd9-684c-4137-b7fa-e69cfee6fe1b",
-    "username": "BillyBob22",
-    "passwordHash": "-1192248225",
-    "email": "Billy@gmail.com",
-    "dateOfBirth": "2004-05-15",
-    "status": "ACTIVE",
-    "createdAt": "2026-03-19",
-    "currentStreak": 0,
-    "longestStreak": 0,
-    "lastActivityDate": "2026-03-19",
-    "questionsPerDay": 1,
-    "currentProgress": 0,
-    "goalDate": "2027-03-19",
-    "isAdmin": false,
-    "userType": "PLAYER",
-    "solutions": [],
-    "bookmarkedQuestions": []
+    ],
+    "attemptedQuestions": {}
   }
 ]

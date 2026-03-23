@@ -24,6 +24,18 @@
     "upvotes": 42,
     "downvotes": 2,
     "isDailyQuestion": false,
+    "imagePath": "assets/images/LinkedList.JPG",
+    "template": "",
+    "correctAnswerIndex": -1,
+    "choices": [],
+    "blanks": [],
+    "author": {
+      "userId": "unknown",
+      "username": "unknown"
+    },
+    "officialSolution": {
+      "content": "Standard LinkedList creation."
+    },
     "comments": [
       {
         "content": "This was a great challenge!",
@@ -62,6 +74,18 @@
     "upvotes": 42,
     "downvotes": 2,
     "isDailyQuestion": false,
+    "imagePath": "assets/images/Fibonacci.JPG",
+    "template": "",
+    "correctAnswerIndex": -1,
+    "choices": [],
+    "blanks": [],
+    "author": {
+      "userId": "unknown",
+      "username": "unknown"
+    },
+    "officialSolution": {
+      "content": "Fibonacci sequence function"
+    },
     "comments": [
       {
         "content": "I had a tough time on this one!",
