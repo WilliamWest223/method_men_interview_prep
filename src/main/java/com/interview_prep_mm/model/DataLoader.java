@@ -17,9 +17,9 @@ import org.json.simple.parser.JSONParser;
  * such as {@link User}, {@link Question}, {@link Solution}, and
  * {@link Comment}.
  *
- * The loader is used to initialize the application's in-memory data when the
- * program starts.
- *
+ * The loader is used to initialize the application's in-memory data when
+ * the program starts.
+ * 
  * @author Jordan Chen
  * @author Hayden Gregoire
  */
@@ -34,8 +34,9 @@ public class DataLoader extends DataConstants {
      * user.
      *
      * @return an {@code ArrayList} containing all users loaded from the file;
-     * returns an empty list if no users are found or if an error occurs
+     *         returns an empty list if no users are found or if an error occurs
      */
+
     public static ArrayList<User> getUsers() {
         ArrayList<User> users = new ArrayList<User>();
 
@@ -121,13 +122,15 @@ public class DataLoader extends DataConstants {
     /**
      * Reads all questions from the question data file.
      *
-     * Each question is parsed from JSON and converted into a {@link Question}
-     * object. Associated tags, hints, topics, and comments are also loaded.
+     * Each question is parsed from JSON and converted into a
+     * {@link Question} object. Associated tags, hints, topics, and comments
+     * are also loaded.
      *
      * @return an {@code ArrayList} containing all questions loaded from the
-     * file; returns an empty list if no questions are found or if an error
-     * occurs
+     *         file; returns an empty list if no questions are found or if an
+     *         error occurs
      */
+
     public static ArrayList<Question> getQuestions() {
         ArrayList<Question> questions = new ArrayList<Question>();
 
@@ -218,7 +221,7 @@ public class DataLoader extends DataConstants {
                     authorUsername = (String) authorJSON.get(USER_USERNAME);
                 }
 
-                // Parse official solution content from JSON
+                // Official solution
                 String officialSolutionContent = null;
                 JSONObject officialSolutionJSON = (JSONObject) questionJSON.get(QUESTION_OFFICIAL_SOLUTION);
                 if (officialSolutionJSON != null) {
@@ -244,7 +247,7 @@ public class DataLoader extends DataConstants {
                     }
                 }
 
-                // Construct and set official solution on question
+                // Official solution
                 if (officialSolutionContent != null) {
                     q.setOfficialSolution(new Solution(null, null, officialSolutionContent, null, null, null, 0, new ArrayList<>(), 0, 0));
                 }
@@ -284,19 +287,6 @@ public class DataLoader extends DataConstants {
                     q.addSolution(solution);
                 }
 
-                // Sections
-                ArrayList<Section> sections = new ArrayList<>();
-                JSONArray sectionsJSON = (JSONArray) questionJSON.get(QUESTION_SECTIONS);
-                if (sectionsJSON != null) {
-                    for (int j = 0; j < sectionsJSON.size(); j++) {
-                        JSONObject sectionJSON = (JSONObject) sectionsJSON.get(j);
-                        String sectionTitle = (String) sectionJSON.get(SECTION_TITLE);
-                        String sectionContent = (String) sectionJSON.get(SECTION_CONTENT);
-                        sections.add(new Section(sectionTitle, sectionContent));
-                    }
-                }
-                q.setSections(sections);
-
                 questions.add(q);
             }
 
@@ -312,13 +302,14 @@ public class DataLoader extends DataConstants {
     /**
      * Parses a solution from a JSON object.
      *
-     * This helper method creates a {@link Solution} object from the provided
-     * JSON data. The author and question references are set to {@code null}
-     * during loading and may need to be resolved later.
+     * This helper method creates a {@link Solution} object from the
+     * provided JSON data. The author and question references are set to
+     * {@code null} during loading and may need to be resolved later.
      *
      * @param solutionJSON the JSON object containing solution data
      * @return the parsed {@link Solution}, or {@code null} if parsing fails
      */
+
     private static Solution parseSolution(JSONObject solutionJSON) {
         try {
             String content = (String) solutionJSON.get(SOLUTION_CONTENT);
@@ -342,13 +333,14 @@ public class DataLoader extends DataConstants {
     /**
      * Parses a comment from a JSON object.
      *
-     * This helper method creates a {@link Comment} object from the provided
-     * JSON data. If the comment contains replies, each reply is parsed
-     * recursively and added to the parent comment.
+     * This helper method creates a {@link Comment} object from the
+     * provided JSON data. If the comment contains replies, each reply is
+     * parsed recursively and added to the parent comment.
      *
      * @param commentJSON the JSON object containing comment data
      * @return the parsed {@link Comment}, or {@code null} if parsing fails
      */
+
     private static Comment parseComment(JSONObject commentJSON) {
         try {
             String content = (String) commentJSON.get(COMMENT_CONTENT);
@@ -384,12 +376,13 @@ public class DataLoader extends DataConstants {
             return null;
         }
     }
-
+    
     /**
      * Tests the data loading methods by printing loaded users and questions.
      *
      * @param args command-line arguments; not used
      */
+
     public static void main(String[] args) {
         ArrayList<User> users = DataLoader.getUsers();
         for (User user : users) {
