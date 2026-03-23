@@ -13,17 +13,14 @@ import com.google.gson.GsonBuilder;
  * Writes application data to JSON files.
  *
  * This class converts in-memory model objects such as {@link User},
- * {@link Question}, {@link Solution}, and {@link Comment} into JSON-ready
- * map structures and saves them to the file names defined in
- * {@link DataConstants}.
+ * {@link Question}, {@link Solution}, and {@link Comment} into JSON-ready map
+ * structures and saves them to the file names defined in {@link DataConstants}.
  *
  * Temporary save methods write to temporary files, while full save methods
  * write directly to the main data files.
  *
- * @author Jordan Chen
  * @author Hayden Gregoire
  */
-
 public class DataWriter extends DataConstants {
 
     /**
@@ -31,7 +28,7 @@ public class DataWriter extends DataConstants {
      *
      * @param users the list of users to save
      * @return {@code true} if the users were written successfully;
-     *         {@code false} otherwise
+     * {@code false} otherwise
      */
     public static boolean saveUsers(ArrayList<User> users) {
         ArrayList<Map<String, Object>> usersJSON = new ArrayList<>();
@@ -48,7 +45,7 @@ public class DataWriter extends DataConstants {
      *
      * @param users the list of users to save
      * @return {@code true} if the users were written successfully;
-     *         {@code false} otherwise
+     * {@code false} otherwise
      */
     public static boolean saveUsersToFile(ArrayList<User> users) {
         ArrayList<Map<String, Object>> usersJSON = new ArrayList<>();
@@ -63,7 +60,7 @@ public class DataWriter extends DataConstants {
      *
      * @param questions the list of questions to save
      * @return {@code true} if the questions were written successfully;
-     *         {@code false} otherwise
+     * {@code false} otherwise
      */
     public static boolean saveQuestions(ArrayList<Question> questions) {
         ArrayList<Map<String, Object>> questionsJSON = new ArrayList<>();
@@ -78,8 +75,8 @@ public class DataWriter extends DataConstants {
     /**
      * Converts a {@link User} object into a JSON-ready map.
      *
-     * This includes the user's basic account information, solutions,
-     * bookmarked question IDs, and attempted question data.
+     * This includes the user's basic account information, solutions, bookmarked
+     * question IDs, and attempted question data.
      *
      * @param user the user to convert
      * @return a map representation of the user
@@ -133,8 +130,9 @@ public class DataWriter extends DataConstants {
     /**
      * Converts a {@link Solution} object into a JSON-ready map.
      *
-     * <p>The solution's author information is included when available.
-     * Comments are currently written as an empty list.</p>
+     * <p>
+     * The solution's author information is included when available. Comments
+     * are currently written as an empty list.</p>
      *
      * @param solution the solution to convert
      * @return a map representation of the solution
@@ -168,8 +166,9 @@ public class DataWriter extends DataConstants {
     /**
      * Converts a {@link Question} object into a JSON-ready map.
      *
-     * <p>This includes question metadata, tags, hints, topics, author
-     * information, official solution data, and comments.</p>
+     * <p>
+     * This includes question metadata, tags, hints, topics, author information,
+     * official solution data, and comments.</p>
      *
      * @param question the question to convert
      * @return a map representation of the question
@@ -259,6 +258,18 @@ public class DataWriter extends DataConstants {
         }
         questionJSON.put(QUESTION_SOLUTIONS, solutionsJSON);
 
+        // Sections
+        ArrayList<Map<String, Object>> sectionsJSON = new ArrayList<>();
+        if (question.getSections() != null) {
+            for (Section section : question.getSections()) {
+                Map<String, Object> sectionJSON = new LinkedHashMap<>();
+                sectionJSON.put(SECTION_TITLE, section.getTitle());
+                sectionJSON.put(SECTION_CONTENT, section.getContent());
+                sectionsJSON.add(sectionJSON);
+            }
+        }
+        questionJSON.put(QUESTION_SECTIONS, sectionsJSON);
+
         // Comments
         ArrayList<Map<String, Object>> commentsJSON = new ArrayList<>();
         if (question.getComments() != null) {
@@ -307,6 +318,7 @@ public class DataWriter extends DataConstants {
 
         return commentJSON;
     }
+
     /**
      * Writes JSON-ready data to a file.
      *
@@ -314,8 +326,8 @@ public class DataWriter extends DataConstants {
      *
      * @param fileName the name of the file to write to
      * @param data the JSON-ready data to write
-     * @return {@code true} if the file was written successfully;
-     *         {@code false} otherwise
+     * @return {@code true} if the file was written successfully; {@code false}
+     * otherwise
      */
     private static boolean writeToFile(String fileName, ArrayList<Map<String, Object>> data) {
         try (FileWriter file = new FileWriter(fileName)) {
