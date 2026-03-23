@@ -10,9 +10,32 @@ import org.json.simple.JSONObject;
 import org.json.simple.parser.JSONParser;
 
 /**
+ * Loads application data from the JSON data files.
+ *
+ * This class reads user and question data stored in the files defined in
+ * {@link DataConstants}. It converts the JSON content into Java model objects
+ * such as {@link User}, {@link Question}, {@link Solution}, and
+ * {@link Comment}.
+ *
+ * The loader is used to initialize the application's in-memory data when
+ * the program starts.
+ * 
+ * @author Jordan Chen
  * @author Hayden Gregoire
  */
 public class DataLoader extends DataConstants {
+
+    /**
+     * Reads all users from the user data file.
+     *
+     * Each user is parsed from JSON and converted into either a
+     * {@link Contributor} or {@link Player} object based on the stored user
+     * type. Solutions and bookmarked question IDs are also loaded for each
+     * user.
+     *
+     * @return an {@code ArrayList} containing all users loaded from the file;
+     *         returns an empty list if no users are found or if an error occurs
+     */
 
     public static ArrayList<User> getUsers() {
         ArrayList<User> users = new ArrayList<User>();
@@ -95,6 +118,18 @@ public class DataLoader extends DataConstants {
 
         return users;
     }
+
+    /**
+     * Reads all questions from the question data file.
+     *
+     * Each question is parsed from JSON and converted into a
+     * {@link Question} object. Associated tags, hints, topics, and comments
+     * are also loaded.
+     *
+     * @return an {@code ArrayList} containing all questions loaded from the
+     *         file; returns an empty list if no questions are found or if an
+     *         error occurs
+     */
 
     public static ArrayList<Question> getQuestions() {
         ArrayList<Question> questions = new ArrayList<Question>();
@@ -264,6 +299,17 @@ public class DataLoader extends DataConstants {
         return questions;
     }
 
+    /**
+     * Parses a solution from a JSON object.
+     *
+     * This helper method creates a {@link Solution} object from the
+     * provided JSON data. The author and question references are set to
+     * {@code null} during loading and may need to be resolved later.
+     *
+     * @param solutionJSON the JSON object containing solution data
+     * @return the parsed {@link Solution}, or {@code null} if parsing fails
+     */
+
     private static Solution parseSolution(JSONObject solutionJSON) {
         try {
             String content = (String) solutionJSON.get(SOLUTION_CONTENT);
@@ -283,6 +329,17 @@ public class DataLoader extends DataConstants {
             return null;
         }
     }
+
+    /**
+     * Parses a comment from a JSON object.
+     *
+     * This helper method creates a {@link Comment} object from the
+     * provided JSON data. If the comment contains replies, each reply is
+     * parsed recursively and added to the parent comment.
+     *
+     * @param commentJSON the JSON object containing comment data
+     * @return the parsed {@link Comment}, or {@code null} if parsing fails
+     */
 
     private static Comment parseComment(JSONObject commentJSON) {
         try {
@@ -319,6 +376,12 @@ public class DataLoader extends DataConstants {
             return null;
         }
     }
+    
+    /**
+     * Tests the data loading methods by printing loaded users and questions.
+     *
+     * @param args command-line arguments; not used
+     */
 
     public static void main(String[] args) {
         ArrayList<User> users = DataLoader.getUsers();
