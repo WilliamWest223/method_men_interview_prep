@@ -5,15 +5,15 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 /**
- * 
+ *
  * @author Dawson Prewett
  * @author Hayden Gregoire
  * @author Jordan Chen
  */
+public class Solution implements Votable {
 
-public class Solution implements Votable{
-    private final Question question;
-    private final User author;
+    private Question question;
+    private User author;
     private String content;
     private String codeFile;
     private String imagePath;
@@ -22,7 +22,7 @@ public class Solution implements Votable{
     private final ArrayList<Comment> comments;
     private int upvotes;
     private int downvotes;
-      private HashMap<User, Integer> userVotes = new HashMap<>();
+    private HashMap<User, Integer> userVotes = new HashMap<>();
 
     public Solution(Question question, User author, String content, String codeFile, String imagePath, LocalDate submittedAt, int timeSpent, ArrayList<Comment> comments, int upvotes, int downvotes) {
         this.question = question; // may be null during loading
@@ -65,10 +65,10 @@ public class Solution implements Votable{
                 0);
     }
 
-
     public void addComment(Comment comment) {
-        if (comment == null)
+        if (comment == null) {
             return;
+        }
         comments.add(comment);
     }
 
@@ -97,10 +97,12 @@ public class Solution implements Votable{
         if (status == -1) {
             return; // already downvoted
 
-                }if (status == 1) {
+        }
+        if (status == 1) {
             upvotes--; // switching from upvote
 
-                }downvotes++;
+        }
+        downvotes++;
         userVotes.put(user, -1);
     }
 
@@ -156,15 +158,23 @@ public class Solution implements Votable{
         return author;
     }
 
+    public void setQuestion(Question question) {
+        this.question = question;
+    }
+
+    public void setAuthor(User author) {
+        this.author = author;
+    }
+
     @Override
     public String toString() {
-        return "Solution{" +
-                "question=" + question +
-                ", author=" + author +
-                ", submittedAt=" + submittedAt +
-                ", timeSpent=" + timeSpent +
-                ", voteScore=" + getVoteScore() +
-                ", comments=" + comments.size() +
-                '}';
+        return "Solution{"
+                + "question=" + question
+                + ", author=" + author
+                + ", submittedAt=" + submittedAt
+                + ", timeSpent=" + timeSpent
+                + ", voteScore=" + getVoteScore()
+                + ", comments=" + comments.size()
+                + '}';
     }
 }

@@ -190,6 +190,15 @@ public class DataWriter extends DataConstants {
         }
         questionJSON.put(QUESTION_OFFICIAL_SOLUTION, officialSolutionJSON);
 
+        // Solutions
+        ArrayList<Map<String, Object>> solutionsJSON = new ArrayList<>();
+        if (question.getSolutions() != null) {
+            for (Solution solution : question.getSolutions()) {
+                solutionsJSON.add(getSolutionJSON(solution));
+            }
+        }
+        questionJSON.put(QUESTION_SOLUTIONS, solutionsJSON);
+
         // Comments
         ArrayList<Map<String, Object>> commentsJSON = new ArrayList<>();
         if (question.getComments() != null) {

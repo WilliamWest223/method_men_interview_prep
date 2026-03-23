@@ -194,30 +194,65 @@ public class DataLoader extends DataConstants {
                 }
 
                 Question q = new Question(questionId, name, description, questionType,
-                    difficulty, goalTime, course, createdAt,
-                    upvotes, downvotes, isDailyQuestion, comments,
-                    tags, hints, topics);
-            
-            q.setImagePath(imagePath);
-            q.setTemplate(template);
-            q.setCorrectAnswerIndex(correctAnswerIndex);
-            q.setChoices(choices);
-            q.setBlanks(blanks);
-            
-            // Author lookup
-            if (authorUsername != null) {
-                User authorUser = UserList.getInstance().findUserByUsername(authorUsername);
-                if (authorUser instanceof Contributor) {
-                    q.setAuthor((Contributor) authorUser);
+                        difficulty, goalTime, course, createdAt,
+                        upvotes, downvotes, isDailyQuestion, comments,
+                        tags, hints, topics);
+
+                q.setImagePath(imagePath);
+                q.setTemplate(template);
+                q.setCorrectAnswerIndex(correctAnswerIndex);
+                q.setChoices(choices);
+                q.setBlanks(blanks);
+
+                // Author lookup
+                if (authorUsername != null) {
+                    User authorUser = UserList.getInstance().findUserByUsername(authorUsername);
+                    if (authorUser instanceof Contributor) {
+                        q.setAuthor((Contributor) authorUser);
+                    }
                 }
-            }
-            
-            // Official solution
-            if (officialSolutionContent != null) {
-                q.setOfficialSolution(new Solution(null, null, officialSolutionContent, null, null, null, 0, new ArrayList<>(), 0, 0));
-            }
-            
-            questions.add(q);
+
+                // Official solution
+                if (officialSolutionContent != null) {
+                    q.setOfficialSolution(new Solution(null, null, officialSolutionContent, null, null, null, 0, new ArrayList<>(), 0, 0));
+                }
+
+                // Solutions
+                ArrayList<Solution> solutions = new ArrayList<>();
+                JSONArray solutionsJSON = (JSONArray) questionJSON.get(QUESTION_SOLUTIONS);
+                if (solutionsJSON != null) {
+                    for (int j = 0; j < solutionsJSON.size(); j++) {
+                        JSONObject solutionJSON = (JSONObject) solutionsJSON.get(j);
+
+                        String content = (String) solutionJSON.get(SOLUTION_CONTENT);
+                        String codeFile = (String) solutionJSON.get(SOLUTION_CODE_FILE);
+                        String solutionImagePath = (String) solutionJSON.get(SOLUTION_IMAGE_PATH);
+                        LocalDate submittedAt = LocalDate.parse((String) solutionJSON.get(SOLUTION_SUBMITTED_AT));
+                        int solutionTimeSpent = ((Long) solutionJSON.get(SOLUTION_TIME_SPENT)).intValue();
+                        int solutionUpvotes = ((Long) solutionJSON.get(SOLUTION_UPVOTES)).intValue();
+                        int solutionDownvotes = ((Long) solutionJSON.get(SOLUTION_DOWNVOTES)).intValue();
+
+                        // Author lookup
+                        User solutionAuthor = null;
+                        JSONObject solutionAuthorJSON = (JSONObject) solutionJSON.get(SOLUTION_AUTHOR);
+                        if (solutionAuthorJSON != null) {
+                            String solutionAuthorUsername = (String) solutionAuthorJSON.get(USER_USERNAME);
+                            solutionAuthor = UserList.getInstance().findUserByUsername(solutionAuthorUsername);
+                        }
+
+                        Solution solution = new Solution(null, solutionAuthor, content, codeFile,
+                                solutionImagePath, submittedAt, solutionTimeSpent, new ArrayList<>(),
+                                solutionUpvotes, solutionDownvotes);
+                        solutions.add(solution);
+                    }
+                }
+
+                for (Solution solution : solutions) {
+                    solution.setQuestion(q);
+                    q.addSolution(solution);
+                }
+
+                questions.add(q);
             }
 
             return questions;
