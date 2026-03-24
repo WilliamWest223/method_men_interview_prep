@@ -96,7 +96,7 @@
     "createdAt": "2026-02-08",
     "upvotes": 10,
     "downvotes": 0,
-    "isDailyQuestion": true,
+    "isDailyQuestion": false,
     "template": "",
     "correctAnswerIndex": -1,
     "choices": [],
@@ -119,25 +119,14 @@
           "userId": "00000000-0000-0000-0000-000000000000",
           "username": "codewarrior67"
         },
-        "comments": [
-          {
-            "content": "Can someone explain the main approach in more detail?",
-            "upvotes": 0,
-            "downvotes": 0,
-            "createdAt": "2026-03-22",
-            "author": {
-              "username": "JimmyBauer"
-            },
-            "comments": []
-          }
-        ]
+        "comments": []
       }
     ],
     "sections": [],
     "comments": []
   },
   {
-    "questionId": "474286072",
+    "questionId": "1583679633",
     "name": "Longest Subarray with given Sum K",
     "description": "Given an integer array nums and an integer sum, return the length of the longest contiguous subarray whose total equals k.\nNote: the array can contain negative numbers.\n\nExample 1:\n  Input: nums \u003d [1, -1, 5, -2, 3], k \u003d 3\n  Output: 4\n  Explanation: The subarray [1, -1, 5, -2] sums to 3 and has length 4.\n\nExample 2:\n  Input: nums \u003d [-2, -1, 2, 1], k \u003d 3\n  Output: 2",
     "questionType": "FREE_RESPONSE",
@@ -158,16 +147,16 @@
       "DATA_STRUCTURES",
       "ALGORITHMS"
     ],
-    "createdAt": "2026-03-22",
+    "createdAt": "2026-03-24",
     "upvotes": 0,
     "downvotes": 0,
-    "isDailyQuestion": false,
+    "isDailyQuestion": true,
     "template": "",
     "correctAnswerIndex": -1,
     "choices": [],
     "blanks": [],
     "author": {
-      "userId": "5be07b27-e87e-440a-a77e-51deedc92f48",
+      "userId": "09721270-b19f-462a-9975-24bca5710843",
       "username": "SallySparrow"
     },
     "officialSolution": {},
@@ -175,12 +164,12 @@
       {
         "content": "Brute Force Approach: Try every possible subarray and compute its sum.\nTime Complexity: O(n^2)\nUse two nested loops — outer loop picks the start index, inner loop extends the subarray and tracks the running sum. Update maxLength when sum equals k.",
         "codeFile": "LongestSubarrayBruteForce.java",
-        "submittedAt": "2026-03-22",
+        "submittedAt": "2026-03-24",
         "timeSpent": 0,
         "upvotes": 0,
         "downvotes": 0,
         "author": {
-          "userId": "5be07b27-e87e-440a-a77e-51deedc92f48",
+          "userId": "09721270-b19f-462a-9975-24bca5710843",
           "username": "SallySparrow"
         },
         "comments": []
@@ -188,15 +177,26 @@
       {
         "content": "HashMap (Prefix Sum) Approach: Keep track of each prefix sum in a HashMap.\nIf currentPrefixSum - previousPrefixSum \u003d k, then previousPrefixSum \u003d currentPrefixSum - k.\nWhile iterating:\n  - Keep track of prefix sum\n  - Store the first occurrence of each prefix sum in a HashMap\n  - If (prefixSum - k) exists in the map, we found a valid subarray\nWhy store the first occurrence? Because we want the longest subarray.\nTime Complexity: O(n)",
         "codeFile": "LongestSubarrayHashMap.java",
-        "submittedAt": "2026-03-22",
+        "submittedAt": "2026-03-24",
         "timeSpent": 0,
         "upvotes": 0,
         "downvotes": 0,
         "author": {
-          "userId": "5be07b27-e87e-440a-a77e-51deedc92f48",
+          "userId": "09721270-b19f-462a-9975-24bca5710843",
           "username": "SallySparrow"
         },
-        "comments": []
+        "comments": [
+          {
+            "content": "I\u0027m confused about how the prefix sum map works here. Can someone explain why we only store the first occurrence?",
+            "upvotes": 0,
+            "downvotes": 0,
+            "createdAt": "2026-03-24",
+            "author": {
+              "username": "JimmyBauer"
+            },
+            "comments": []
+          }
+        ]
       }
     ],
     "sections": [],
