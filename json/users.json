@@ -103,9 +103,9 @@
     "createdAt": "2026-01-05",
     "currentStreak": 9,
     "longestStreak": 9,
-    "lastActivityDate": "2026-03-22",
+    "lastActivityDate": "2026-03-24",
     "questionsPerDay": 3,
-    "currentProgress": 6,
+    "currentProgress": 7,
     "goalDate": "2026-12-31",
     "isAdmin": false,
     "userType": "PLAYER",
@@ -113,35 +113,36 @@
     "bookmarkedQuestions": [],
     "attemptedQuestions": {
       "348d33a6-43ea-48c1-aa3f-af5ef0be36da": 4,
-      "bst-traverse-001": 2
+      "bst-traverse-001": 2,
+      "1583679633": 1
     }
   },
   {
-    "userId": "5be07b27-e87e-440a-a77e-51deedc92f48",
+    "userId": "09721270-b19f-462a-9975-24bca5710843",
     "username": "SallySparrow",
     "passwordHash": "-994432116",
     "email": "sally@email.sc.edu",
     "dateOfBirth": "2003-08-20",
     "status": "ACTIVE",
-    "createdAt": "2026-03-22",
+    "createdAt": "2026-03-24",
     "currentStreak": 0,
     "longestStreak": 0,
-    "lastActivityDate": "2026-03-22",
+    "lastActivityDate": "2026-03-24",
     "questionsPerDay": 1,
     "currentProgress": 0,
-    "goalDate": "2027-03-22",
+    "goalDate": "2027-03-24",
     "isAdmin": false,
     "userType": "CONTRIBUTOR",
     "solutions": [
       {
         "content": "Brute Force Approach: Try every possible subarray and compute its sum.\nTime Complexity: O(n^2)\nUse two nested loops — outer loop picks the start index, inner loop extends the subarray and tracks the running sum. Update maxLength when sum equals k.",
         "codeFile": "LongestSubarrayBruteForce.java",
-        "submittedAt": "2026-03-22",
+        "submittedAt": "2026-03-24",
         "timeSpent": 0,
         "upvotes": 0,
         "downvotes": 0,
         "author": {
-          "userId": "5be07b27-e87e-440a-a77e-51deedc92f48",
+          "userId": "09721270-b19f-462a-9975-24bca5710843",
           "username": "SallySparrow"
         },
         "comments": []
@@ -149,15 +150,26 @@
       {
         "content": "HashMap (Prefix Sum) Approach: Keep track of each prefix sum in a HashMap.\nIf currentPrefixSum - previousPrefixSum \u003d k, then previousPrefixSum \u003d currentPrefixSum - k.\nWhile iterating:\n  - Keep track of prefix sum\n  - Store the first occurrence of each prefix sum in a HashMap\n  - If (prefixSum - k) exists in the map, we found a valid subarray\nWhy store the first occurrence? Because we want the longest subarray.\nTime Complexity: O(n)",
         "codeFile": "LongestSubarrayHashMap.java",
-        "submittedAt": "2026-03-22",
+        "submittedAt": "2026-03-24",
         "timeSpent": 0,
         "upvotes": 0,
         "downvotes": 0,
         "author": {
-          "userId": "5be07b27-e87e-440a-a77e-51deedc92f48",
+          "userId": "09721270-b19f-462a-9975-24bca5710843",
           "username": "SallySparrow"
         },
-        "comments": []
+        "comments": [
+          {
+            "content": "I\u0027m confused about how the prefix sum map works here. Can someone explain why we only store the first occurrence?",
+            "upvotes": 0,
+            "downvotes": 0,
+            "createdAt": "2026-03-24",
+            "author": {
+              "username": "JimmyBauer"
+            },
+            "comments": []
+          }
+        ]
       }
     ],
     "bookmarkedQuestions": [],
