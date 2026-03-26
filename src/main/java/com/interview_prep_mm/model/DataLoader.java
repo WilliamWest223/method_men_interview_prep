@@ -1,6 +1,6 @@
 package com.interview_prep_mm.model;
 
-import java.io.FileReader;
+import java.io.BufferedReader;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -41,13 +41,17 @@ public class DataLoader extends DataConstants {
         ArrayList<User> users = new ArrayList<User>();
 
         try {
-            FileReader reader = new FileReader(USER_FILE_NAME);
-            JSONArray usersJSON = (JSONArray) new JSONParser().parse(reader);
+            BufferedReader reader = Database.getReaderFromFile(USER_FILE_NAME, Database.CLASSPATH_USERS);
+            if (reader == null) {
+                return users;
+            }
+            try (reader) {
+                JSONArray usersJSON = (JSONArray) new JSONParser().parse(reader);
 
-            for (int i = 0; i < usersJSON.size(); i++) {
-                JSONObject userJSON = (JSONObject) usersJSON.get(i);
+                for (int i = 0; i < usersJSON.size(); i++) {
+                    JSONObject userJSON = (JSONObject) usersJSON.get(i);
 
-                String userId = (String) userJSON.get(USER_ID);
+                    String userId = (String) userJSON.get(USER_ID);
                 String username = (String) userJSON.get(USER_USERNAME);
                 String passwordHash = (String) userJSON.get(USER_PASSWORD_HASH);
                 String email = (String) userJSON.get(USER_EMAIL);
@@ -111,6 +115,7 @@ public class DataLoader extends DataConstants {
             }
 
             return users;
+            }
 
         } catch (Exception e) {
             e.printStackTrace();
@@ -135,7 +140,11 @@ public class DataLoader extends DataConstants {
         ArrayList<Question> questions = new ArrayList<Question>();
 
         try {
-            FileReader reader = new FileReader(QUESTION_FILE_NAME);
+            BufferedReader reader = Database.getReaderFromFile(QUESTION_FILE_NAME, Database.CLASSPATH_QUESTIONS);
+            if (reader == null) {
+                return questions;
+            }
+            try (reader) {
             JSONArray questionsJSON = (JSONArray) new JSONParser().parse(reader);
 
             for (int i = 0; i < questionsJSON.size(); i++) {
@@ -291,6 +300,7 @@ public class DataLoader extends DataConstants {
             }
 
             return questions;
+            }
 
         } catch (Exception e) {
             e.printStackTrace();

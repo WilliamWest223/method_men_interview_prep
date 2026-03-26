@@ -37,7 +37,7 @@ public class DataWriter extends DataConstants {
             usersJSON.add(getUserJSON(user));
         }
 
-        return writeToFile(USER_TEMP_FILE_NAME, usersJSON);
+        return writeToFile(USER_TEMP_FILE_NAME, usersJSON, Database.CLASSPATH_USERS);
     }
 
     /**
@@ -52,7 +52,7 @@ public class DataWriter extends DataConstants {
         for (User user : users) {
             usersJSON.add(getUserJSON(user));
         }
-        return writeToFile(USER_FILE_NAME, usersJSON);
+        return writeToFile(USER_FILE_NAME, usersJSON, Database.CLASSPATH_USERS);
     }
 
     /**
@@ -67,7 +67,7 @@ public class DataWriter extends DataConstants {
         for (Question question : questions) {
             questionsJSON.add(getQuestionJSON(question));
         }
-        return writeToFile(QUESTION_FILE_NAME, questionsJSON);
+        return writeToFile(QUESTION_FILE_NAME, questionsJSON, Database.CLASSPATH_QUESTIONS);
     }
 
     /**
@@ -84,7 +84,7 @@ public class DataWriter extends DataConstants {
             questionsJSON.add(getQuestionJSON(question));
         }
 
-        return writeToFile(QUESTION_TEMP_FILE_NAME, questionsJSON);
+        return writeToFile(QUESTION_TEMP_FILE_NAME, questionsJSON, Database.CLASSPATH_QUESTIONS);
     }
 
     /**
@@ -350,8 +350,9 @@ public class DataWriter extends DataConstants {
      * @return {@code true} if the file was written successfully; {@code false}
      * otherwise
      */
-    private static boolean writeToFile(String fileName, ArrayList<Map<String, Object>> data) {
-        try (FileWriter file = new FileWriter(fileName)) {
+    private static boolean writeToFile(String fileName, ArrayList<Map<String, Object>> data, String classpathAnchor) {
+        String path = Database.resolveWritePath(fileName, classpathAnchor);
+        try (FileWriter file = new FileWriter(path)) {
             Gson gson = new GsonBuilder()
                     .setPrettyPrinting()
                     .create();
