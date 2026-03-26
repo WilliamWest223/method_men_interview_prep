@@ -13,6 +13,10 @@ public abstract class DataConstants {
     protected static final String QUESTION_FILE_NAME = "json/questions.json";
     protected static final String QUESTION_TEMP_FILE_NAME = "json/questions_temp.json";
 
+    /** Classpath anchors for JUnit; files live under {@code src/test/resources}. Leading slash = classpath root. */
+    protected static final String USER_FILE_NAME_CLASSPATH = "/json/users.json";
+    protected static final String QUESTION_FILE_NAME_CLASSPATH = "/json/questions.json";
+
     // User fields
     protected static final String USER_ID = "userId";
     protected static final String USER_USERNAME = "username";

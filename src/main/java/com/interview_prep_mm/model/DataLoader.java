@@ -41,7 +41,7 @@ public class DataLoader extends DataConstants {
         ArrayList<User> users = new ArrayList<User>();
 
         try {
-            BufferedReader reader = Database.getReaderFromFile(USER_FILE_NAME, Database.CLASSPATH_USERS);
+            BufferedReader reader = Database.getReaderFromFile(USER_FILE_NAME, USER_FILE_NAME_CLASSPATH);
             if (reader == null) {
                 return users;
             }
@@ -140,7 +140,7 @@ public class DataLoader extends DataConstants {
         ArrayList<Question> questions = new ArrayList<Question>();
 
         try {
-            BufferedReader reader = Database.getReaderFromFile(QUESTION_FILE_NAME, Database.CLASSPATH_QUESTIONS);
+            BufferedReader reader = Database.getReaderFromFile(QUESTION_FILE_NAME, QUESTION_FILE_NAME_CLASSPATH);
             if (reader == null) {
                 return questions;
             }

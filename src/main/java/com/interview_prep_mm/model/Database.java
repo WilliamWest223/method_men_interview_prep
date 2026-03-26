@@ -19,10 +19,6 @@ import java.nio.file.Path;
  */
 public class Database extends DataConstants {
 
-    /** Classpath anchors (leading slash = classpath root). Files must exist under {@code src/test/resources/json/}. */
-    public static final String CLASSPATH_USERS = "/json/users.json";
-    public static final String CLASSPATH_QUESTIONS = "/json/questions.json";
-
     public static boolean isJUnitTest() {
         for (StackTraceElement element : Thread.currentThread().getStackTrace()) {
             String cn = element.getClassName();
@@ -37,7 +33,7 @@ public class Database extends DataConstants {
      * Opens a reader for JSON data: filesystem path in production, classpath resource in JUnit.
      *
      * @param relativePath project-relative path (e.g. {@link #USER_FILE_NAME})
-     * @param classpathResource classpath resource for tests (e.g. {@link #CLASSPATH_USERS})
+     * @param classpathResource classpath resource for tests (e.g. {@link #USER_FILE_NAME_CLASSPATH})
      */
     public static BufferedReader getReaderFromFile(String relativePath, String classpathResource) {
         try {

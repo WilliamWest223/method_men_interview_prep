@@ -37,7 +37,7 @@ public class DataWriter extends DataConstants {
             usersJSON.add(getUserJSON(user));
         }
 
-        return writeToFile(USER_TEMP_FILE_NAME, usersJSON, Database.CLASSPATH_USERS);
+        return writeToFile(USER_TEMP_FILE_NAME, usersJSON, USER_FILE_NAME_CLASSPATH);
     }
 
     /**
@@ -52,7 +52,7 @@ public class DataWriter extends DataConstants {
         for (User user : users) {
             usersJSON.add(getUserJSON(user));
         }
-        return writeToFile(USER_FILE_NAME, usersJSON, Database.CLASSPATH_USERS);
+        return writeToFile(USER_FILE_NAME, usersJSON, USER_FILE_NAME_CLASSPATH);
     }
 
     /**
@@ -67,7 +67,7 @@ public class DataWriter extends DataConstants {
         for (Question question : questions) {
             questionsJSON.add(getQuestionJSON(question));
         }
-        return writeToFile(QUESTION_FILE_NAME, questionsJSON, Database.CLASSPATH_QUESTIONS);
+        return writeToFile(QUESTION_FILE_NAME, questionsJSON, QUESTION_FILE_NAME_CLASSPATH);
     }
 
     /**
@@ -84,7 +84,7 @@ public class DataWriter extends DataConstants {
             questionsJSON.add(getQuestionJSON(question));
         }
 
-        return writeToFile(QUESTION_TEMP_FILE_NAME, questionsJSON, Database.CLASSPATH_QUESTIONS);
+        return writeToFile(QUESTION_TEMP_FILE_NAME, questionsJSON, QUESTION_FILE_NAME_CLASSPATH);
     }
 
     /**
