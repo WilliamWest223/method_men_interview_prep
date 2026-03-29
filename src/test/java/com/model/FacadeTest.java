@@ -901,6 +901,7 @@ public class FacadeTest {
 
         assertFalse(facade.demoteUser(contributor));
     }
+    
     // suspendUser()
 
 
