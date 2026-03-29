@@ -22,7 +22,7 @@ import com.interview_prep_mm.model.Solution;
 
 /**
  * @author Phoenix Toon
- * Unit tests for Section
+ * Unit tests for Section, {@link Section}
  *
  * Covers: all constructors, addSolution(), removeSolution(), and toString()
  */
