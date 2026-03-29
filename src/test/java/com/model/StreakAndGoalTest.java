@@ -21,8 +21,6 @@ import com.interview_prep_mm.model.QuestionType;
  * Unit tests for streak and goal-progress logic
  *
  * Covers: updateStreak(), resetStreak() ,incrementGoalProgress(), resetGoalProgress(), isGoalMet(), attemptQuestion()
- * 
- * Each test uses a fresh Player instance so there is no shared state.
  */
 public class StreakAndGoalTest {
  
