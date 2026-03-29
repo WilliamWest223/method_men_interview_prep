@@ -18,7 +18,7 @@ import com.interview_prep_mm.model.QuestionType;
 
 /**
  * @author Phoenix Toon
- * Unit tests for streak and goal-progress logic
+ * Unit tests for streak and goal-progress logic in Player, {@link Player}
  *
  * Covers: updateStreak(), resetStreak() ,incrementGoalProgress(), resetGoalProgress(), isGoalMet(), attemptQuestion()
  */
