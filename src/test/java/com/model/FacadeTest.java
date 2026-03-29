@@ -901,4 +901,238 @@ public class FacadeTest {
 
         assertFalse(facade.demoteUser(contributor));
     }
+    // suspendUser()
+
+
+    @Test
+    public void testSuspendUser_asAdmin_setsStatusToSuspended() {
+        Facade facade = makeFacadeWithData();
+        Player player = (Player) UserList.getInstance().findUserByUsername("alice");
+        facade.login("adminUser", "adminpass");
+
+        facade.suspendUser(player);
+
+        assertEquals(AccountStatus.SUSPENDED, player.getAccountStatus());
+    }
+
+    @Test
+    public void testSuspendUser_nullUser_returnsFalse() {
+        Facade facade = makeFacadeWithData();
+        facade.login("adminUser", "adminpass");
+
+        boolean result = facade.suspendUser(null);
+
+        assertFalse(result);
+    }
+
+
+    // banUser()
+
+    @Test
+    public void testBanUser_asAdmin_setsStatusToBanned() {
+        Facade facade = makeFacadeWithData();
+        Contributor contributor = (Contributor) UserList.getInstance().findUserByUsername("sally");
+        facade.login("adminUser", "adminpass");
+
+        facade.banUser(contributor);
+
+        assertEquals(AccountStatus.BANNED, contributor.getAccountStatus());
+    }
+
+    @Test
+    public void testBanUser_notLoggedIn_returnsFalse() {
+        Facade facade = makeFacadeWithData();
+        Player player = (Player) UserList.getInstance().findUserByUsername("alice");
+
+        boolean result = facade.banUser(player);
+
+        assertFalse(result);
+    }
+
+    @Test
+    public void testBanUser_nullUser_returnsFalse() {
+        Facade facade = makeFacadeWithData();
+        facade.login("adminUser", "adminpass");
+
+        boolean result = facade.banUser(null);
+
+        assertFalse(result);
+    }
+
+
+    // grantAdmin()
+
+    @Test
+    public void testGrantAdmin_notLoggedIn_returnsFalse() {
+        Facade facade = makeFacadeWithData();
+        Player player = (Player) UserList.getInstance().findUserByUsername("alice");
+
+        boolean result = facade.grantAdmin(player);
+
+        assertFalse(result);
+    }
+
+    @Test
+    public void testGrantAdmin_asAdmin_setsAdminTrue() {
+        Facade facade = makeFacadeWithData();
+        Player player = (Player) UserList.getInstance().findUserByUsername("alice");
+        facade.login("adminUser", "adminpass");
+
+        facade.grantAdmin(player);
+
+        assertTrue(player.isAdmin());
+    }
+
+    @Test
+    public void testGrantAdmin_nullUser_returnsFalse() {
+        Facade facade = makeFacadeWithData();
+        facade.login("adminUser", "adminpass");
+
+        boolean result = facade.grantAdmin(null);
+
+        assertFalse(result);
+    }
+
+
+    // revokeAdmin()
+
+    @Test
+    public void testRevokeAdmin_notLoggedIn_returnsFalse() {
+        Facade facade = makeFacadeWithData();
+        Contributor contributor = (Contributor) UserList.getInstance().findUserByUsername("sally");
+        contributor.setAdmin(true);
+
+        boolean result = facade.revokeAdmin(contributor);
+
+        assertFalse(result);
+    }
+
+    @Test
+    public void testRevokeAdmin_nullUser_returnsFalse() {
+        Facade facade = makeFacadeWithData();
+        facade.login("adminUser", "adminpass");
+
+        boolean result = facade.revokeAdmin(null);
+
+        assertFalse(result);
+    }
+
+    @Test
+    public void testRevokeAdmin_asAdmin_setsAdminFalse() {
+        Facade facade = makeFacadeWithData();
+        Contributor contributor = (Contributor) UserList.getInstance().findUserByUsername("sally");
+        contributor.setAdmin(true);
+        facade.login("adminUser", "adminpass");
+
+        facade.revokeAdmin(contributor);
+
+        assertFalse(contributor.isAdmin());
+    }
+
+
+    // promoteUser()
+
+    @Test
+    public void testPromoteUser_notLoggedIn_returnsFalse() {
+        Facade facade = makeFacadeWithData();
+        Player player = (Player) UserList.getInstance().findUserByUsername("alice");
+
+        boolean result = facade.promoteUser(player, null, "B.S.");
+
+        assertFalse(result);
+    }
+
+    @Test
+    public void testPromoteUser_asAdmin_replacesPlayerWithContributorInUserList() {
+        Facade facade = makeFacadeWithData();
+        Player player = (Player) UserList.getInstance().findUserByUsername("alice");
+        facade.login("adminUser", "adminpass");
+
+        boolean result = facade.promoteUser(player, null, "B.S.");
+
+        User updatedUser = UserList.getInstance().findUserByUsername("alice");
+        assertTrue(result);
+        assertNotNull(updatedUser);
+        assertTrue(updatedUser instanceof Contributor);
+    }
+
+    @Test
+    public void testPromoteUser_asAdmin_preservesSameUserId() {
+        Facade facade = makeFacadeWithData();
+        Player player = (Player) UserList.getInstance().findUserByUsername("alice");
+        String originalId = player.getUserId();
+        facade.login("adminUser", "adminpass");
+
+        facade.promoteUser(player, null, "B.S.");
+
+        User updatedUser = UserList.getInstance().findUserByUsername("alice");
+        assertEquals(originalId, updatedUser.getUserId());
+    }
+
+    @Test
+    public void testPromoteUser_asAdmin_newContributorIsNotAdmin() {
+        Facade facade = makeFacadeWithData();
+        Player player = (Player) UserList.getInstance().findUserByUsername("alice");
+        facade.login("adminUser", "adminpass");
+
+        facade.promoteUser(player, null, "B.S.");
+
+        User updatedUser = UserList.getInstance().findUserByUsername("alice");
+        assertTrue(updatedUser instanceof Contributor);
+        assertFalse(updatedUser.isAdmin());
+    }
+
+
+    // demoteUser()
+
+    @Test
+    public void testDemoteUser_notLoggedIn_returnsFalse() {
+        Facade facade = makeFacadeWithData();
+        Contributor contributor = (Contributor) UserList.getInstance().findUserByUsername("sally");
+
+        boolean result = facade.demoteUser(contributor);
+
+        assertFalse(result);
+    }
+
+    @Test
+    public void testDemoteUser_asAdmin_replacesContributorWithPlayerInUserList() {
+        Facade facade = makeFacadeWithData();
+        Contributor contributor = (Contributor) UserList.getInstance().findUserByUsername("sally");
+        facade.login("adminUser", "adminpass");
+
+        boolean result = facade.demoteUser(contributor);
+
+        User updatedUser = UserList.getInstance().findUserByUsername("sally");
+        assertTrue(result);
+        assertNotNull(updatedUser);
+        assertTrue(updatedUser instanceof Player);
+        assertFalse(updatedUser instanceof Contributor);
+    }
+
+    @Test
+    public void testDemoteUser_asAdmin_preservesSameUserId() {
+        Facade facade = makeFacadeWithData();
+        Contributor contributor = (Contributor) UserList.getInstance().findUserByUsername("sally");
+        String originalId = contributor.getUserId();
+        facade.login("adminUser", "adminpass");
+
+        facade.demoteUser(contributor);
+
+        User updatedUser = UserList.getInstance().findUserByUsername("sally");
+        assertEquals(originalId, updatedUser.getUserId());
+    }
+
+    @Test
+    public void testDemoteUser_asAdmin_removesContributorType() {
+        Facade facade = makeFacadeWithData();
+        Contributor contributor = (Contributor) UserList.getInstance().findUserByUsername("sally");
+        facade.login("adminUser", "adminpass");
+
+        facade.demoteUser(contributor);
+
+        User updatedUser = UserList.getInstance().findUserByUsername("sally");
+        assertNotNull(updatedUser);
+        assertFalse(updatedUser instanceof Contributor);
+    }
 }
