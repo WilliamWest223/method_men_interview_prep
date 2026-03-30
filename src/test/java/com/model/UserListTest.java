@@ -17,6 +17,38 @@ import java.util.HashMap;
  */
 public class UserListTest {
 
+    /*
+     * AI-ASSISTED TEST CLASS — Reasoning Table
+     * Tested by: William West
+     *
+     * +------------------------------------------------+--------------------------------------------------------------+
+     * | Test | Reasoning |
+     * +------------------------------------------------+--------------------------------------------------------------+
+     * | testSingletonNotNull | singleton must always return a non-null instance |
+     * | testSingletonReturnsSameInstance | repeated getInstance() calls must return same object |
+     * | testAddUser | adding a user must increase list size by 1 |
+     * | testAddUserNullIgnored | null user must not be added |
+     * | testAddUserDuplicateIgnored | same user object added twice should only appear once |
+     * | testAddMultipleUsers | list must support multiple distinct users |
+     * | testRemoveUser | removing a user must decrease list size |
+     * | testRemoveUserNotPresent | removing an absent user should not throw |
+     * | testUpdateUserReplacesById | update must find-by-ID and replace |
+     * | testUpdateUserNullIgnored | null user must not crash — silently ignored |
+     * | testUpdateUserNotFoundDoesNothing | updating a user not in the list should not add it |
+     * | testFindUserByUsernameFound | lookup by exact username |
+     * | testFindUserByUsernameNotFound | missing username returns null |
+     * | testFindUserByUsernameCaseSensitive | username lookup must be case-sensitive|
+     * | testFindUserByEmailFound | lookup by email address |
+     * | testFindUserByEmailNotFound | missing email returns null |
+     * | testSearchUsersByUsername | partial username match returns results |
+     * | testSearchUsersByEmail | email match returns results |
+     * | testSearchUsersPartialMatch | partial email domain matches multiple users |
+     * | testSearchUsersNoMatch | nonsense search returns empty list |
+     * | testSearchUsersBothNull | null search terms return empty list |
+     * | testGetUsersReturnsListReference | getter must return non-null reference |
+     * +------------------------------------------------+--------------------------------------------------------------+
+     */
+
     private UserList userList;
     private Player alice;
     private Player bob;
@@ -107,6 +139,14 @@ public class UserListTest {
                 new HashMap<>(), new ArrayList<>(), new ArrayList<>());
         userList.updateUser(updatedAlice);
         assertEquals("alice_updated", userList.getUsers().get(0).getUsername());
+    }
+
+    @Test
+    public void testUpdateUserNullIgnored() {
+        userList.addUser(alice);
+        userList.updateUser(null); // this should not throw and should do nothing
+        assertEquals(1, userList.getUsers().size());
+        assertEquals("alice", userList.getUsers().get(0).getUsername());
     }
 
     @Test
