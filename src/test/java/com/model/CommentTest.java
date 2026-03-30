@@ -46,7 +46,7 @@ import com.interview_prep_mm.model.Player;
 
 public class CommentTest 
 {
-        // Helpers
+        
  
     /** Builds a minimal Player to use as a comment author or voter. */
     private Player makePlayer(String id, String username) {
@@ -63,7 +63,7 @@ public class CommentTest
         return new Comment(author, content, LocalDate.now(), 0, 0);
     }
  
-    // Constructor
+    
  
     /** Constructor initializes replies to a non-null empty list. */
     @Test
