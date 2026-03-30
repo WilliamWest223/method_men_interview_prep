@@ -14,41 +14,47 @@ import com.interview_prep_mm.model.AccountStatus;
 import com.interview_prep_mm.model.Comment;
 import com.interview_prep_mm.model.Player;
 
+/*
+ * @author Dawson Prewett
+ * +--------------------------------+-------------------------------------------------------------------------+
+ * | Test                           | Reasoning                                                               |
+ * +--------------------------------+-------------------------------------------------------------------------+
+ * | makePlayer                     | Creates a temp player for to run the comments on. nnnnnnn               |
+ * | nullReply_listRemainsEmpty     | If a null value is added, check to see if the list remains as empty.    |
+ * | replyNotInList_listStaysEmpty  | If a reply is not in the list, the list stays empty.                    |
+ * | twoReplies_sizeIsTwo           | Adding two replies to a comment stores them in the same list            |
+ * | existingReply_isAbsentFromList | Check to see if the existing reply is absent from list.                 |
+ * | replyNotInList_listStaysEmpty  | Removing a reply from a list that was never there keeps the list empty. |
+ * | RemoveReply_onlyTarget         | If a reply is removed, make sure it is just the one that was targeted.  |
+ * | newVote_downvoteCountUnchanged | If upvote is chosen does not change the down vote count.                |
+ * | newVote_upvoteCountUnchanged   | If downvote is chosen does not change the up vote count.                |
+ * | twoUsersVoteDifferently_status | User votes are indepedent to the user.                                  |
+ * 
+ * +--------------------------------+-------------------------------------------------------------------------+
+ */
+
+
+
+
+
+
+
+
 /**
  * Comment testing class.
  * 
- * @author Dawson Prewett 
+ * 
+ * Covers: constructor, addReply(), removeReply(), upvote(), downvote(),
+ *  getVoteScore(), getVoteStatus(), and toString()
+ * 
  * 
  */
-
-/**
- * 
- * 
-+--------------------------------+-------------------------------------------------------------------+
-
-| Test                                | Reasoning                                                                |
-
-+--------------------------------+--------------------------------------------------------------------+
-
-| empty user name       |     usernames need to be at least 6 characters  |
-
-| duplicate user name  |     each username has to be unique                    |
-
-| no "@"                          |     emails need to require an at sign                     |
-
-| no "domain"                |     emails need a domain name                             |
-
-+--------------------------------+--------------------------------------------------------------------+
- * 
- */
-
-
 
 public class CommentTest 
 {
         
  
-    /** Builds a minimal Player to use as a comment author or voter. */
+    
     private Player makePlayer(String id, String username) {
         return new Player(
                 id, username, String.valueOf("pass".hashCode()),
@@ -58,27 +64,24 @@ public class CommentTest
                 new HashMap<>(), new ArrayList<>(), new ArrayList<>());
     }
  
-    /** Builds a minimal Comment with zero initial votes. */
+   
     private Comment makeComment(Player author, String content) {
         return new Comment(author, content, LocalDate.now(), 0, 0);
     }
  
     
  
-    /** Constructor initializes replies to a non-null empty list. */
     @Test
-    public void testConstructor_repliesListIsInitializedEmpty() {
+    public void repliesListIsInitializedEmpty() {
         Player p = makePlayer("p-001", "alice");
         Comment c = makeComment(p, "Hello");
         assertNotNull(c.getReplies());
         assertTrue(c.getReplies().isEmpty());
     }
  
-    // addReply()
- 
-    /** Adding one reply increases the replies list size to 1. */
+  
     @Test
-    public void testAddReply_oneReply_sizeIsOne() {
+    public void oneReply_sizeIsOne() {
         Player p = makePlayer("p-001", "alice");
         Comment parent = makeComment(p, "Parent");
         Comment reply = makeComment(p, "Reply");
@@ -86,9 +89,8 @@ public class CommentTest
         assertEquals(1, parent.getReplies().size());
     }
  
-    /** Added reply object is present in the replies list. */
     @Test
-    public void testAddReply_replyIsPresentInList() {
+    public void replyIsPresentInList() {
         Player p = makePlayer("p-001", "alice");
         Comment parent = makeComment(p, "Parent");
         Comment reply = makeComment(p, "Reply");
@@ -96,9 +98,9 @@ public class CommentTest
         assertTrue(parent.getReplies().contains(reply));
     }
  
-    /** Adding two distinct replies stores both in the list. */
+    
     @Test
-    public void testAddReply_twoReplies_sizeIsTwo() {
+    public void twoReplies_sizeIsTwo() {
         Player p = makePlayer("p-001", "alice");
         Comment parent = makeComment(p, "Parent");
         parent.addReply(makeComment(p, "First reply"));
@@ -106,25 +108,19 @@ public class CommentTest
         assertEquals(2, parent.getReplies().size());
     }
  
-    /**
-     * Adding null does not throw and the replies list remains empty.
-     * NOTE: The current implementation calls replies.add(null) without a null
-     * guard, which is a bug — null will be inserted into the list.
-     * This test documents the expected safe behavior.
-     */
+    
+     
     @Test
-    public void testAddReply_nullReply_listRemainsEmpty() {
+    public void nullReply_listRemainsEmpty() {
         Player p = makePlayer("p-001", "alice");
         Comment parent = makeComment(p, "Parent");
         parent.addReply(null);
         assertTrue(parent.getReplies().isEmpty());
     }
  
-    // removeReply()
  
-    /** Removing an existing reply decreases the list size by one. */
     @Test
-    public void testRemoveReply_existingReply_decreasesSizeByOne() {
+    public void existingReply_decreasesSizeByOne() {
         Player p = makePlayer("p-001", "alice");
         Comment parent = makeComment(p, "Parent");
         Comment reply1 = makeComment(p, "First reply");
@@ -135,9 +131,9 @@ public class CommentTest
         assertEquals(1, parent.getReplies().size());
     }
  
-    /** After removal, the removed reply is no longer in the list. */
+    
     @Test
-    public void testRemoveReply_existingReply_isAbsentFromList() {
+    public void existingReply_isAbsentFromList() {
         Player p = makePlayer("p-001", "alice");
         Comment parent = makeComment(p, "Parent");
         Comment reply = makeComment(p, "Reply");
@@ -146,9 +142,8 @@ public class CommentTest
         assertFalse(parent.getReplies().contains(reply));
     }
  
-    /** Removing a reply that was never added leaves the list unchanged. */
     @Test
-    public void testRemoveReply_replyNotInList_listStaysEmpty() {
+    public void replyNotInList_listStaysEmpty() {
         Player p = makePlayer("p-001", "alice");
         Comment parent = makeComment(p, "Parent");
         Comment notAdded = makeComment(p, "Never added");
@@ -156,9 +151,8 @@ public class CommentTest
         assertTrue(parent.getReplies().isEmpty());
     }
  
-    /** Removing one reply does not remove the other reply in the list. */
     @Test
-    public void testRemoveReply_onlyTargetReplyIsRemoved() {
+    public void RemoveReply_onlyTarget() {
         Player p = makePlayer("p-001", "alice");
         Comment parent = makeComment(p, "Parent");
         Comment reply1 = makeComment(p, "First reply");
@@ -169,11 +163,9 @@ public class CommentTest
         assertTrue(parent.getReplies().contains(reply2));
     }
  
-    // upvote()
- 
-    /** A first-time upvote increments the upvote count by exactly one. */
+   
     @Test
-    public void testUpvote_newVote_upvoteCountIncrementsByOne() {
+    public void upvoteCountIncrementsByOne() {
         Player author = makePlayer("p-001", "alice");
         Player voter  = makePlayer("p-002", "bob");
         Comment c = makeComment(author, "Hello");
@@ -181,9 +173,9 @@ public class CommentTest
         assertEquals(1, c.getUpvotes());
     }
  
-    /** A first-time upvote does not change the downvote count. */
+    
     @Test
-    public void testUpvote_newVote_downvoteCountUnchanged() {
+    public void downvoteCountUnchanged() {
         Player author = makePlayer("p-001", "alice");
         Player voter  = makePlayer("p-002", "bob");
         Comment c = makeComment(author, "Hello");
@@ -191,9 +183,9 @@ public class CommentTest
         assertEquals(0, c.getDownvotes());
     }
  
-    /** Upvoting the same comment twice does not increment upvotes a second time. */
+    
     @Test
-    public void testUpvote_sameUserUpvotesTwice_countRemainsOne() {
+    public void UserUpvotesTwice_countRemainsOne() {
         Player author = makePlayer("p-001", "alice");
         Player voter  = makePlayer("p-002", "bob");
         Comment c = makeComment(author, "Hello");
@@ -202,9 +194,9 @@ public class CommentTest
         assertEquals(1, c.getUpvotes());
     }
  
-    /** Switching from a downvote to an upvote decrements downvotes by one. */
+
     @Test
-    public void testUpvote_switchFromDownvote_downvoteCountDecremented() {
+    public void switchFromDownvote_downvoteCountDecremented() {
         Player author = makePlayer("p-001", "alice");
         Player voter  = makePlayer("p-002", "bob");
         Comment c = makeComment(author, "Hello");
@@ -213,9 +205,9 @@ public class CommentTest
         assertEquals(0, c.getDownvotes());
     }
  
-    /** Switching from a downvote to an upvote increments upvotes by one. */
+    
     @Test
-    public void testUpvote_switchFromDownvote_upvoteCountIncremented() {
+    public void switchFromDownvote_upvoteCountIncremented() {
         Player author = makePlayer("p-001", "alice");
         Player voter  = makePlayer("p-002", "bob");
         Comment c = makeComment(author, "Hello");
@@ -224,9 +216,9 @@ public class CommentTest
         assertEquals(1, c.getUpvotes());
     }
  
-    /** After upvoting, getVoteStatus returns 1 for that user. */
+  
     @Test
-    public void testUpvote_voteStatusSetToOne() {
+    public void voteStatusSetToOne() {
         Player author = makePlayer("p-001", "alice");
         Player voter  = makePlayer("p-002", "bob");
         Comment c = makeComment(author, "Hello");
@@ -234,9 +226,7 @@ public class CommentTest
         assertEquals(1, c.getVoteStatus(voter));
     }
  
-    // downvote()
- 
-    /** A first-time downvote increments the downvote count by exactly one. */
+   
     @Test
     public void testDownvote_newVote_downvoteCountIncrementsByOne() {
         Player author = makePlayer("p-001", "alice");
@@ -246,9 +236,9 @@ public class CommentTest
         assertEquals(1, c.getDownvotes());
     }
  
-    /** A first-time downvote does not change the upvote count. */
+    
     @Test
-    public void testDownvote_newVote_upvoteCountUnchanged() {
+    public void newVote_upvoteCountUnchanged() {
         Player author = makePlayer("p-001", "alice");
         Player voter  = makePlayer("p-002", "bob");
         Comment c = makeComment(author, "Hello");
@@ -256,9 +246,9 @@ public class CommentTest
         assertEquals(0, c.getUpvotes());
     }
  
-    /** Downvoting the same comment twice does not increment downvotes a second time. */
+    
     @Test
-    public void testDownvote_sameUserDownvotesTwice_countRemainsOne() {
+    public void sameUserDownvotesTwice_countRemainsOne() {
         Player author = makePlayer("p-001", "alice");
         Player voter  = makePlayer("p-002", "bob");
         Comment c = makeComment(author, "Hello");
@@ -267,9 +257,9 @@ public class CommentTest
         assertEquals(1, c.getDownvotes());
     }
  
-    /** Switching from an upvote to a downvote decrements upvotes by one. */
+   
     @Test
-    public void testDownvote_switchFromUpvote_upvoteCountDecremented() {
+    public void switchFromUpvote_upvoteCountDecremented() {
         Player author = makePlayer("p-001", "alice");
         Player voter  = makePlayer("p-002", "bob");
         Comment c = makeComment(author, "Hello");
@@ -278,9 +268,9 @@ public class CommentTest
         assertEquals(0, c.getUpvotes());
     }
  
-    /** Switching from an upvote to a downvote increments downvotes by one. */
+    
     @Test
-    public void testDownvote_switchFromUpvote_downvoteCountIncremented() {
+    public void switchFromUpvote_downvoteCountIncremented() {
         Player author = makePlayer("p-001", "alice");
         Player voter  = makePlayer("p-002", "bob");
         Comment c = makeComment(author, "Hello");
@@ -289,9 +279,9 @@ public class CommentTest
         assertEquals(1, c.getDownvotes());
     }
  
-    /** After downvoting, getVoteStatus returns -1 for that user. */
+
     @Test
-    public void testDownvote_voteStatusSetToNegativeOne() {
+    public void voteStatusSetToNegativeOne() {
         Player author = makePlayer("p-001", "alice");
         Player voter  = makePlayer("p-002", "bob");
         Comment c = makeComment(author, "Hello");
@@ -299,54 +289,48 @@ public class CommentTest
         assertEquals(-1, c.getVoteStatus(voter));
     }
  
-    // getVoteScore()
- 
-    /** Vote score is upvotes minus downvotes when upvotes exceed downvotes. */
+    
     @Test
-    public void testGetVoteScore_moreUpvotes_returnsPositiveScore() {
+    public void moreUpvotes_returnsPositiveScore() {
         Player author = makePlayer("p-001", "alice");
         Comment c = new Comment(author, "Hello", LocalDate.now(), 7, 3);
         assertEquals(4, c.getVoteScore());
     }
  
-    /** Vote score is zero when upvotes and downvotes are equal. */
+    
     @Test
-    public void testGetVoteScore_equalVotes_returnsZero() {
+    public void Score_equalVotes_returnsZero() {
         Player author = makePlayer("p-001", "alice");
         Comment c = new Comment(author, "Hello", LocalDate.now(), 4, 4);
         assertEquals(0, c.getVoteScore());
     }
  
-    /** Vote score is negative when downvotes exceed upvotes. */
+    
     @Test
-    public void testGetVoteScore_moreDownvotes_returnsNegativeScore() {
+    public void moreDownvotes_returnsNegativeScore() {
         Player author = makePlayer("p-001", "alice");
         Comment c = new Comment(author, "Hello", LocalDate.now(), 1, 5);
         assertEquals(-4, c.getVoteScore());
     }
  
-    /** Vote score is zero on a brand-new comment with no votes cast. */
     @Test
-    public void testGetVoteScore_noVotes_returnsZero() {
+    public void noVotes_returnsZero() {
         Player author = makePlayer("p-001", "alice");
         Comment c = makeComment(author, "Hello");
         assertEquals(0, c.getVoteScore());
     }
  
-    // getVoteStatus()
- 
-    /** A user who has never voted has a vote status of 0. */
+    
     @Test
-    public void testGetVoteStatus_userHasNotVoted_returnsZero() {
+    public void userHasNotVoted_returnsZero() {
         Player author    = makePlayer("p-001", "alice");
         Player nonVoter  = makePlayer("p-002", "bob");
         Comment c = makeComment(author, "Hello");
         assertEquals(0, c.getVoteStatus(nonVoter));
     }
  
-    /** Two different users can each vote and have independent vote statuses. */
     @Test
-    public void testGetVoteStatus_twoUsersVoteDifferently_statusesAreIndependent() {
+    public void twoUsersVoteDifferently_statusesAreIndependent() {
         Player author    = makePlayer("p-001", "alice");
         Player upvoter   = makePlayer("p-002", "bob");
         Player downvoter = makePlayer("p-003", "carol");
@@ -357,35 +341,31 @@ public class CommentTest
         assertEquals(-1, c.getVoteStatus(downvoter));
     }
  
-    // toString()
- 
-    /** toString includes the author's username. */
+
     @Test
-    public void testToString_containsAuthorUsername() {
+    public void containsAuthorUsername() {
         Player p = makePlayer("p-001", "alice");
         Comment c = makeComment(p, "Hello");
         assertTrue(c.toString().contains("alice"));
     }
  
-    /** toString includes the comment's content text. */
+    
     @Test
-    public void testToString_containsContent() {
+    public void containsContent() {
         Player p = makePlayer("p-001", "alice");
         Comment c = makeComment(p, "Unique content string");
         assertTrue(c.toString().contains("Unique content string"));
     }
  
-    /** toString reflects a positive vote score with the correct label and value. */
     @Test
-    public void testToString_positiveScore_containsCorrectScore() {
+    public void positiveScore_containsCorrectScore() {
         Player author = makePlayer("p-001", "alice");
         Comment c = new Comment(author, "Hello", LocalDate.now(), 5, 2);
         assertTrue(c.toString().contains("score=3"));
     }
  
-    /** toString reflects a zero vote score on a fresh comment. */
     @Test
-    public void testToString_noVotes_containsScoreZero() {
+    public void noVotes_containsScoreZero() {
         Player p = makePlayer("p-001", "alice");
         Comment c = makeComment(p, "Hello");
         assertTrue(c.toString().contains("score=0"));
