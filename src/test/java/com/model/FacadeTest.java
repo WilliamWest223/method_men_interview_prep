@@ -31,14 +31,44 @@ import com.interview_prep_mm.model.UserList;
  * @author Phoenix Toon
  * Unit tests for Facade, {@link Facade}
  *
- * Covers: singleton, login(), logout(), isLoggedIn(), getCurrentUser(), register(),
- * registerContributor(), searchQuestions(), getDailyQuestion(), getAllQuestions(),
- * bookmarkQuestion(), removeBookmark(), getBookmarkedQuestions(), submitSolution(),
- * deleteSolution(), getQuestionSolutions(), addCommentToQuestion(), addCommentToSolution(),
- * deleteComment(), getQuestionComments(), getSolutionComments(), createQuestion(),
- * editQuestion(), deleteQuestion(), suspendUser(), banUser(), grantAdmin(),
- * revokeAdmin(), promoteUser(), and demoteUser()
+ * +---------------------------------------------+---------------------------------------------------------------+
+ * | Test                                        | Reasoning                                                     |
+ * +---------------------------------------------+---------------------------------------------------------------+
+ * | testGetInstance_notNull                     | singleton must exist before any facade calls can be made      |
+ * | testGetInstance_returnsSameInstance         | singleton must always return the same object, not a copy      |
+ * | testLogin_correctCredentials_returnsUser    | valid credentials should authenticate and return the user     |
+ * | testLogin_correctCredentials_setsCurrentUser| a successful login must set the active session user           |
+ * | testLogin_wrongPassword_returnsNull         | wrong password must be rejected, not partially accepted       |
+ * | testLogin_wrongPassword_doesNotSetCurrentUser| failed login must not pollute the current user session       |
+ * | testLogin_unknownUsername_returnsNull       | nonexistent user must not authenticate                        |
+ * | testLogin_setsIsLoggedInTrue                | login must flip the session flag so the app knows who's in   |
+ * | testLogout_clearsCurrentUser                | logout must wipe the session so no user bleeds into next use  |
+ * | testLogout_setsIsLoggedInFalse              | logout must reset the flag or isLoggedIn becomes meaningless  |
+ * | testIsLoggedIn_falseWhenNotLoggedIn         | default state before any login must be not logged in          |
+ * | testGetCurrentUser_nullWhenNotLoggedIn      | no session means no current user, null is the correct answer  |
+ * | testRegister_validInput_returnsUser         | valid registration data must produce a real user object       |
+ * | testRegister_validInput_addsToUserList      | new user must actually be persisted in the user list          |
+ * | testRegister_duplicateUsername_returnsNull  | duplicate usernames would break lookup uniqueness             |
+ * | testBanUser_asAdmin_setsStatusToBanned      | admin action must change target's account status              |
+ * | testBanUser_notLoggedIn_returnsFalse        | unauthenticated callers must not be able to ban anyone        |
+ * | testBanUser_nullUser_returnsFalse           | null target must be rejected gracefully without crashing      |
+ * | testGrantAdmin_notLoggedIn_returnsFalse     | privilege escalation must require an active admin session     |
+ * | testGrantAdmin_asAdmin_setsAdminTrue        | admin must be able to grant admin rights to another user      |
+ * | testGrantAdmin_nullUser_returnsFalse        | granting admin on null must not throw or silently succeed     |
+ * | testRevokeAdmin_notLoggedIn_returnsFalse    | revoking privileges also requires an active admin session     |
+ * | testRevokeAdmin_nullUser_returnsFalse       | null target for revoke must be handled safely                 |
+ * | testRevokeAdmin_asAdmin_setsAdminFalse      | admin must be able to remove another user's admin flag        |
+ * | testPromoteUser_notLoggedIn_returnsFalse    | promotion is an admin action and must require authentication  |
+ * | testPromoteUser_asAdmin_replacesWithContrib | promoting a player must swap their type to Contributor        |
+ * | testPromoteUser_asAdmin_preservesSameUserId | promotion must not change the user's identity/primary key     |
+ * | testPromoteUser_asAdmin_newContribNotAdmin  | a freshly promoted contributor must not inherit admin rights  |
+ * | testDemoteUser_notLoggedIn_returnsFalse     | demotion is an admin action and must require authentication   |
+ * | testDemoteUser_asAdmin_replacesWithPlayer   | demoting a contributor must swap their type back to Player    |
+ * | testDemoteUser_asAdmin_preservesSameUserId  | demotion must not change the user's identity/primary key      |
+ * | testDemoteUser_asAdmin_removesContribType   | demoted user must no longer be an instance of Contributor     |
+ * +---------------------------------------------+---------------------------------------------------------------+
  */
+
 public class FacadeTest {
 
     // Helpers
