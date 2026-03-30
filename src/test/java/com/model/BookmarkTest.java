@@ -22,7 +22,24 @@ import com.interview_prep_mm.model.QuestionType;
  * @author Jordan Chen
  * Unit tests for bookmark behavior in {@link Player}/{@link com.interview_prep_mm.model.User}.
  *
- * Covers: addBookmark() and removeBookmark().
+ * +--------------------------------------+----------------------------------------------+
+ * | Test                                 | Reasoning                                    |
+ * +--------------------------------------+----------------------------------------------+
+ * | testAddBookmark_addsQuestionId       | Verifies bookmarking stores the question ID  |
+ * |                                      | in the user's bookmark list.                 |
+ * +--------------------------------------+----------------------------------------------+
+ * | testAddBookmark_duplicateIgnored     | Verifies adding the same bookmark twice      |
+ * |                                      | does not create a duplicate entry.           |
+ * +--------------------------------------+----------------------------------------------+
+ * | testRemoveBookmark_existingRemoved   | Verifies removing an existing bookmark       |
+ * |                                      | actually deletes it from the list.           |
+ * +--------------------------------------+----------------------------------------------+
+ * | testRemoveBookmark_missingIgnored    | Verifies removing a bookmark that is not     |
+ * |                                      | present leaves the bookmark list unchanged.  |
+ * +--------------------------------------+----------------------------------------------+
+ * | testBookmarkListStartsEmpty          | Verifies a new user begins with no saved     |
+ * |                                      | bookmarks.                                   |
+ * +--------------------------------------+----------------------------------------------+
  */
 public class BookmarkTest {
 
