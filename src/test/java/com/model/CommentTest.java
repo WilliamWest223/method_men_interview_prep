@@ -43,11 +43,6 @@ import com.interview_prep_mm.model.Player;
 /**
  * Comment testing class.
  * 
- * 
- * Covers: constructor, addReply(), removeReply(), upvote(), downvote(),
- *  getVoteScore(), getVoteStatus(), and toString()
- * 
- * 
  */
 
 public class CommentTest 
