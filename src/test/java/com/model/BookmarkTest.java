@@ -21,7 +21,7 @@ import com.interview_prep_mm.model.QuestionType;
 /**
  * @author Jordan Chen
  * Unit tests for bookmark behavior in {@link Player}/{@link com.interview_prep_mm.model.User}.
- *
+ * AI was used to help make this.
  * +--------------------------------------+----------------------------------------------+
  * | Test                                 | Reasoning                                    |
  * +--------------------------------------+----------------------------------------------+
