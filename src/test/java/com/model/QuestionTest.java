@@ -263,7 +263,7 @@ public class QuestionTest {
         assertNull(q.getImagePath());
     }
 
-    /** removeImage does not clear the path when a different path is given. */
+    
     @Test
     public void testRmv_wrongPath_PathUnchanged() {
         Question q = makeQuestion("q-001", "Binary Search");
