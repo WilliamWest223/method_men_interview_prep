@@ -20,6 +20,43 @@ import java.util.HashMap;
  */
 public class QuestionListTest {
 
+    /*
+     * AI-ASSISTED TEST CLASS — Reasoning Table
+     * Tested by: William West
+     *
+     * +------------------------------------------------+--------------------------------------------------------------+
+     * | Test | Reasoning |
+     * +------------------------------------------------+--------------------------------------------------------------+
+     * | testSingletonNotNull | singleton must always return a non-null instance |
+     * | testSingletonSameInstance | repeated getInstance() calls must return the same object |
+     * | testAddQuestion | adding a question must increase list size by 1 |
+     * | testAddQuestionNullIgnored | null question must not be added to the list |
+     * | testAddQuestionDuplicateIgnored | same question object added twice should only appear once |
+     * | testRemoveQuestion | removing a question must decrease list size |
+     * | testRemoveQuestionNotPresent | removing an absent question should not throw|
+     * | testUpdateQuestionReplacesById | update must find-by-ID and replace the object |
+     * | testUpdateQuestionNullIgnored | null update should be silently ignored |
+     * | testUpdateQuestionNotFoundDoesNothing | updating a question not in the list should not add it |
+     * | testFindQuestionByNameFound | lookup by exact name |
+     * | testFindQuestionByNameCaseInsensitive | name lookup must be case-insensitive |
+     * | testFindQuestionByNameNotFound | missing name returns null |
+     * | testFindQuestionByNameNull | null name returns null without throwing |
+     * | testFindQuestionByIdFound | lookup by UUID |
+     * | testFindQuestionByIdNotFound | missing ID returns null |
+     * | testFindQuestionByIdNull | null ID returns null without throwing |
+     * | testSearchByKeyword | keyword filter narrows results to matching questions
+     * | testSearchByDifficulty | difficulty filter returns only matching level |
+     * | testSearchByCourse | course filter returns only matching course |
+     * | testSearchByTopic | topic filter returns only questions with that topic |
+     * | testSearchAllNullReturnsAll | no filters should return the full question list |
+     * | testSearchNoMatch | nonsense keyword should return empty list |
+     * | testGetDailyQuestionEmptyListReturnsNull | empty list has no question to return — must be null |
+     * | testGetDailyQuestionWithQuestions | daily question must be one of the questions in the list |
+     * | testGetDailyQuestionDeterministic | same day should always return the same question |
+     * | testGetQuestionsReturnsListReference | getter must return non-null reference |
+     * +------------------------------------------------+--------------------------------------------------------------+
+     */
+
     private QuestionList questionList;
     private Contributor author;
     private Question q1;
