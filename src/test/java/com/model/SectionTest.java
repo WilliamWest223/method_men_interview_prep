@@ -24,7 +24,32 @@ import com.interview_prep_mm.model.Solution;
  * @author Phoenix Toon
  * Unit tests for Section, {@link Section}
  *
- * Covers: all constructors, addSolution(), removeSolution(), and toString()
+ * +----------------------------------------------+--------------------------------------------------------------+
+ * | Test                                         | Reasoning                                                    |
+ * +----------------------------------------------+--------------------------------------------------------------+
+ * | testConstructorWithQuestion_titleIsSet       | title must be stored so sections can be identified           |
+ * | testConstructorWithQuestion_questionIsSet    | question reference must be kept to link content to prompt    |
+ * | testConstructorWithQuestion_solutionsEmpty   | fresh section should have no solutions yet                   |
+ * | testConstructorWithQuestion_contentEmpty     | question-based section has no free text, starts blank        |
+ * | testConstructorWithSolutions_titleIsSet      | title must be stored regardless of which constructor is used |
+ * | testConstructorWithSolutions_solutionsAreSet | passed-in solutions must all be stored in the list           |
+ * | testConstructorWithSolutions_contentEmpty    | solutions-based section has no free text, starts blank       |
+ * | testConstructorWithContent_titleIsSet        | title must be stored for content-only sections too           |
+ * | testConstructorWithContent_contentIsSet      | content string must be stored so it can be displayed         |
+ * | testConstructorWithContent_solutionsEmpty    | content-only section should start with no solutions          |
+ * | testAddSolution_increasesSizeByOne           | adding a solution must grow the list by exactly one          |
+ * | testAddSolution_solutionIsPresent            | added solution must actually be retrievable from the list    |
+ * | testAddSolution_multipleSolutions            | section must hold more than one solution at a time           |
+ * | testAddSolution_duplicateIgnored             | same solution added twice must not appear twice in the list  |
+ * | testAddSolution_nullIgnored                  | null solution must not be inserted or cause a crash          |
+ * | testRemoveSolution_decreasesSizeByOne        | removing a solution must shrink the list by exactly one      |
+ * | testRemoveSolution_solutionIsAbsent          | removed solution must no longer be findable in the list      |
+ * | testRemoveSolution_notPresent_doesNothing    | removing something never added must not throw or corrupt     |
+ * | testRemoveSolution_onlyRemovesTarget         | removing one solution must leave all others untouched        |
+ * | testToString_containsTitle                   | title must appear in output so section is identifiable       |
+ * | testToString_containsSolutionCount           | solution count in output to verify section state at a glance |
+ * | testToString_emptySectionShowsZero           | empty section must show zero so count is always presnt       |
+ * +----------------------------------------------+--------------------------------------------------------------+
  */
 public class SectionTest {
 

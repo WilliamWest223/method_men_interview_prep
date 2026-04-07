@@ -20,7 +20,41 @@ import com.interview_prep_mm.model.QuestionType;
  * @author Phoenix Toon
  * Unit tests for streak and goal-progress logic in Player, {@link Player}
  *
- * Covers: updateStreak(), resetStreak() ,incrementGoalProgress(), resetGoalProgress(), isGoalMet(), attemptQuestion()
+ * +----------------------------------------------------------+----------------------------------------------------------+
+ * | Test                                                     | Reasoning                                                |
+ * +----------------------------------------------------------+----------------------------------------------------------+
+ * | testUpdateStreak_firstActivity_streakBecomesOne          | null lastActivityDate means no prior day, streak starts at 1 |
+ * | testUpdateStreak_firstActivity_setsLastActivityDateToday | first activity must record today so tomorrow can compare |
+ * | testUpdateStreak_consecutiveDay_incrementsStreak         | activity the day after last must extend the streak       |
+ * | testUpdateStreak_sameDay_doesNotIncrement                | two actions on the same day must only count as one       |
+ * | testUpdateStreak_brokenStreak_resetsToOne                | gap of 2+ days breaks continuity, streak restarts at 1   |
+ * | testUpdateStreak_brokenStreak_preservesLongestStreak     | a broken streak must not erase the all-time record       |
+ * | testUpdateStreak_newPersonalBest_updatesLongestStreak    | beating the record must update the longest streak field  |
+ * | testUpdateStreak_notNewBest_longestStreakUnchanged        | a streak below the record must not overwrite it          |
+ * | testUpdateStreak_brokenStreak_updatesLastActivityDate    | even after a break, today must be recorded as last active|
+ * | testResetStreak_returnsZero                              | reset must return 0 to confirm the new value to callers  |
+ * | testResetStreak_currentStreakIsZero                      | streak field must be 0 after a reset                     |
+ * | testResetStreak_longestStreakPreserved                   | resetting current streak must never touch the record     |
+ * | testResetStreak_alreadyZeroStaysZero                     | resetting an already-zero streak must stay at zero       |
+ * | testIncrementGoalProgress_increasesProgressByOne         | each question attempted must move progress forward by 1  |
+ * | testIncrementGoalProgress_multipleIncrements             | repeated increments must accumulate correctly            |
+ * | testResetGoalProgress_setsProgressToZero                 | daily reset must clear progress so next day starts fresh |
+ * | testIsGoalMet_falseWhenProgressBelowTarget               | partial progress must not be treated as completion       |
+ * | testIsGoalMet_trueWhenProgressEqualsTarget               | hitting the exact target must count as goal met          |
+ * | testIsGoalMet_trueWhenProgressExceedsTarget              | going over the target must still count as goal met       |
+ * | testIsGoalMet_falseAfterReset                            | resetting must undo a previously met goal                |
+ * | testIsGoalMet_trueAfterIncrementReachesTarget            | final increment that hits the target must flip goal to met|
+ * | testAttemptQuestion_addsToAttemptedMap                   | first attempt must register the question in the map      |
+ * | testAttemptQuestion_secondAttemptIncrementsCount         | second attempt on same question must increment count     |
+ * | testAttemptQuestion_incrementsProgress                   | each attempt must count toward the daily goal progress   |
+ * | testAttemptQuestion_updatesStreak                        | first ever attempt must start the streak at 1            |
+ * | testAttemptQuestion_multipleDistinct_progressAccumulates | distinct questions must each add to progress separately  |
+ * | testAttemptQuestion_consecutiveDays_buildsStreak         | attempting on back-to-back days must extend the streak   |
+ * | testAttemptQuestion_goalMetAfterEnoughAttempts           | enough attempts in one day must satisfy the daily goal   |
+ * | testAttemptQuestion_brokenStreakResetsInsideCall          | broken streak must reset to 1 inside the attempt call   |
+ * | testAttemptQuestion_sameQuestionThreeTimes_countThree    | same question attempted three times must show count of 3 |
+ * | testAttemptQuestion_updatesLastActivityDateToToday       | attempting a question must record today as last active   |
+ * +----------------------------------------------------------+----------------------------------------------------------+
  */
 public class StreakAndGoalTest {
  
