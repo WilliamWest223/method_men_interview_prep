@@ -1,9 +1,12 @@
-package com.interview_prep_mm;
+package com.interview_prep_mm.controllers;
 
 import java.io.IOException;
+
+import com.interview_prep_mm.App;
+
 import javafx.fxml.FXML;
 
-public class SecondaryController {
+public class LoginController {
 
     @FXML
     private void switchToPrimary() throws IOException {
