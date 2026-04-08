@@ -10,21 +10,17 @@
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
-<HBox prefHeight="720.0" prefWidth="1280.0"
-      xmlns="http://javafx.com/javafx/8.0.171"
-      xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="com.interview_prep_mm.controllers.HomeController"
-      styleClass="auth-root">
+<HBox prefHeight="720.0" prefWidth="1280.0" styleClass="auth-root" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.interview_prep_mm.controllers.HomeController">
 
     <children>
 
-        <VBox alignment="CENTER" prefHeight="720.0" prefWidth="540.0" spacing="20.0" styleClass="brand-panel">
+              <VBox alignment="CENTER" prefHeight="720.0" prefWidth="540.0" spacing="20.0" styleClass="brand-panel">
             <children>
-                <Label text="METHOD MEN" styleClass="brand-title"/>
-                <Label text="INTERVIEW PREP | CODING MASTERY" styleClass="brand-subtitle"/>
+                <Label styleClass="brand-title" text="METHOD MEN" />
+                <Label prefWidth="199.0" styleClass="brand-subtitle" text="INTERVIEW PREP | CODING MASTERY" />
             </children>
             <padding>
-                <Insets top="40.0" right="40.0" bottom="40.0" left="40.0"/>
+                <Insets bottom="40.0" left="40.0" right="40.0" top="40.0" />
             </padding>
         </VBox>
 
@@ -32,39 +28,39 @@
             <children>
                 <VBox maxWidth="360.0" spacing="16.0" styleClass="login-card">
                     <children>
-                        <Label text="Welcome back" styleClass="form-title"/>
-                        <Label text="Sign in to continue your practice" styleClass="form-subtitle"/>
+                        <Label prefWidth="59.0" styleClass="form-title" text="Welcome" />
+                        <Label styleClass="form-subtitle" text="Sign in to continue your practice" />
 
                         <VBox spacing="8.0">
                             <children>
-                                <Label text="Username" styleClass="field-label"/>
-                                <TextField fx:id="usernameField" promptText="Enter your username" styleClass="text-input"/>
+                                <Label styleClass="field-label" text="Username" />
+                                <TextField fx:id="usernameField" promptText="Enter your username" styleClass="text-input" />
                             </children>
                         </VBox>
 
                         <VBox spacing="8.0">
                             <children>
-                                <Label text="Password" styleClass="field-label"/>
-                                <PasswordField fx:id="passwordField" promptText="Enter your password" styleClass="text-input"/>
+                                <Label styleClass="field-label" text="Password" />
+                                <PasswordField fx:id="passwordField" promptText="Enter your password" styleClass="text-input" />
                             </children>
                         </VBox>
 
                         <HBox alignment="CENTER_RIGHT">
                             <children>
-                                <Hyperlink text="Forgot password?" styleClass="link-text"/>
+                                <Hyperlink styleClass="link-text" text="Forgot password?" />
                             </children>
                         </HBox>
 
-                        <Button text="Sign In" onAction="#goToDashboard" maxWidth="1.7976931348623157E308" styleClass="primary-button"/>
+                        <Button maxWidth="1.7976931348623157E308" onAction="#goToDashboard" styleClass="primary-button" text="Sign In" />
 
                         <HBox alignment="CENTER" spacing="8.0">
                             <children>
-                                <Label text="Don't have an account?" styleClass="small-text"/>
-                                <Hyperlink text="Sign up" onAction="#goToSignup" styleClass="link-text"/>
+                                <Label styleClass="small-text" text="Don't have an account?" />
+                                <Hyperlink onAction="#goToSignup" styleClass="link-text" text="Sign up" />
                             </children>
                         </HBox>
 
-                        <Region prefHeight="10.0"/>
+                        <Region prefHeight="10.0" />
                     </children>
                 </VBox>
             </children>
