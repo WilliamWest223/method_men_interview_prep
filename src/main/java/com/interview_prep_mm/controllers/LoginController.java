@@ -9,7 +9,7 @@ import javafx.fxml.FXML;
 public class LoginController {
 
     @FXML
-    private void switchToPrimary() throws IOException {
+    private void goToDashboard() throws IOException {
         App.setRoot("dashboard");
     }
 }

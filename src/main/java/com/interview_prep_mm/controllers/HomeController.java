@@ -9,7 +9,7 @@ import javafx.fxml.FXML;
 public class HomeController {
 
     @FXML
-    private void switchToSecondary() throws IOException {
+    private void goToLogin() throws IOException {
         App.setRoot("login");
     }
 }
