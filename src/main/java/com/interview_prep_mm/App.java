@@ -14,6 +14,7 @@ import javafx.stage.Stage;
 public class App extends Application {
 
     private static Scene scene;
+    private static String currentUsername = "";
 
     @Override
     public void start(Stage stage) throws IOException {
@@ -34,6 +35,14 @@ public class App extends Application {
 
     public static void main(String[] args) {
         launch();
+    }
+
+    public static String getCurrentUsername() {
+        return currentUsername;
+    }
+    
+    public static void setCurrentUsername(String username) {
+        currentUsername = username;
     }
 
 }
