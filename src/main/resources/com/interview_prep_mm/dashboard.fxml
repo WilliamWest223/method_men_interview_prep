@@ -8,7 +8,7 @@
 <VBox alignment="CENTER" spacing="20.0" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.interview_prep_mm.controllers.DashboardController">
     <children>
         <Label text="Dashboard Page" />
-        <Label fx:id="greetingLabel" text="Welcome!" />
+        <Label fx:id="greetingLabel" text="Welcome !" />
         <Button fx:id="dashboardButton" text="Go to Home" onAction="#goToHome" />
     </children>
     <padding>
