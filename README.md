@@ -5,6 +5,9 @@ Interview Prep MM is a Java application designed to help users practice intervie
 ## Implementation Presentation Video
 https://youtu.be/7nblbT_5eB0 
 
+## High Fidelity Prototype
+https://www.figma.com/proto/hb6iD3CLS71HyIKhfw38Fj/Method-Men---High-Fidelity-Prototype?node-id=3-2&p=f&t=mHTH6o6rUpCLVmDK-0&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=3%3A2
+
 ## Authors
 
 - Jordan Chen
