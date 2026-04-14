@@ -58,6 +58,6 @@ public class HomeController {
 
     @FXML
     private void goToSignup() throws IOException {
-        App.setRoot("login");
+        App.setRoot("signup");
     }
 }
