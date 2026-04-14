@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<HBox prefHeight="720.0" prefWidth="1280.0" styleClass="auth-root" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.interview_prep_mm.controllers.SignupController">
+
+    <children>
+
+        <VBox alignment="CENTER" prefHeight="720.0" prefWidth="540.0" spacing="20.0" styleClass="brand-panel">
+            <children>
+                <Label styleClass="brand-title" text="METHOD MEN" />
+                <Label prefWidth="199.0" styleClass="brand-subtitle" text="INTERVIEW PREP | CODING MASTERY" />
+            </children>
+            <padding>
+                <Insets bottom="40.0" left="40.0" right="40.0" top="40.0" />
+            </padding>
+        </VBox>
+
+        <VBox alignment="CENTER" prefHeight="720.0" prefWidth="740.0" styleClass="form-panel">
+            <children>
+                <VBox maxWidth="360.0" spacing="16.0" styleClass="login-card">
+                    <children>
+                        <Label styleClass="form-title" text="Create Account" />
+                        <Label styleClass="form-subtitle" text="Join Method Men and start practicing" />
+
+                        <VBox spacing="8.0">
+                            <children>
+                                <Label styleClass="field-label" text="Username" />
+                                <TextField fx:id="usernameField" promptText="Choose a username" />
+                            </children>
+                        </VBox>
+
+                        <VBox spacing="8.0">
+                            <children>
+                                <Label styleClass="field-label" text="Email" />
+                                <TextField fx:id="emailField" promptText="Enter your email" />
+                            </children>
+                        </VBox>
+
+                        <VBox spacing="8.0">
+                            <children>
+                                <Label styleClass="field-label" text="Password" />
+                                <PasswordField fx:id="passwordField" promptText="At least 8 characters" />
+                            </children>
+                        </VBox>
+
+                        <VBox spacing="8.0">
+                            <children>
+                                <Label styleClass="field-label" text="Confirm Password" />
+                                <PasswordField fx:id="confirmPasswordField" promptText="Re-enter your password" />
+                            </children>
+                        </VBox>
+
+                        <VBox spacing="8.0">
+                            <children>
+                                <Label styleClass="field-label" text="Date of Birth" />
+                                <DatePicker fx:id="dobPicker" promptText="MM/DD/YYYY" maxWidth="1.7976931348623157E308" />
+                            </children>
+                        </VBox>
+
+                        <Label fx:id="errorLabel" textFill="red" wrapText="true" />
+
+                        <Button maxWidth="1.7976931348623157E308" onAction="#handleSignUp" styleClass="primary-button" text="Create Account" />
+
+                        <HBox alignment="CENTER" spacing="8.0">
+                            <children>
+                                <Label styleClass="small-text" text="Already have an account?" />
+                                <Hyperlink onAction="#goToLogin" styleClass="link-text" text="Sign in" />
+                            </children>
+                        </HBox>
+
+                        <Region prefHeight="10.0" />
+                    </children>
+                </VBox>
+            </children>
+        </VBox>
+
+    </children>
+</HBox>
