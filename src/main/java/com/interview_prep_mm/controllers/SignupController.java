@@ -12,6 +12,8 @@ import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 
 public class SignupController {
 
@@ -21,11 +23,21 @@ public class SignupController {
     @FXML private PasswordField confirmPasswordField;
     @FXML private DatePicker dobPicker;
     @FXML private Label errorLabel;
+    @FXML private ImageView logoImageView;
 
     @FXML
     public void initialize() {
         Facade.getInstance().initialize();
-        errorLabel.setText("");
+        if (logoImageView != null) {
+            var logoUrl = App.class.getResource("/images/MethodMenLogo.png");
+            if (logoUrl != null) {
+                logoImageView.setImage(new Image(logoUrl.toExternalForm()));
+            }
+        }
+
+        if (errorLabel != null) {
+            errorLabel.setText("");
+        }
     }
 
     @FXML

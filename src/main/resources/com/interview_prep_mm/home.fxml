@@ -9,16 +9,16 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.image.ImageView?>
 
-<HBox prefHeight="720.0" prefWidth="1280.0" styleClass="auth-root" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.interview_prep_mm.controllers.HomeController">
+<HBox prefHeight="720.0" prefWidth="1280.0" styleClass="auth-root" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.interview_prep_mm.controllers.HomeController">
 
     <children>
 
               <VBox alignment="CENTER" prefHeight="720.0" prefWidth="540.0" spacing="20.0" styleClass="brand-panel">
-            <children>
-                <Label styleClass="brand-title" text="METHOD MEN" />
-                <Label prefWidth="199.0" styleClass="brand-subtitle" text="INTERVIEW PREP | CODING MASTERY" />
-            </children>
+                <children>
+                    <ImageView fx:id="logoImageView" fitWidth="390" fitHeight="390" preserveRatio="true" />
+                </children>
             <padding>
                 <Insets bottom="40.0" left="40.0" right="40.0" top="40.0" />
             </padding>
