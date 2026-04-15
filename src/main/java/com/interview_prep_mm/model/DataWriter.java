@@ -16,15 +16,14 @@ import com.google.gson.GsonBuilder;
  * {@link Question}, {@link Solution}, and {@link Comment} into JSON-ready map
  * structures and saves them to the file names defined in {@link DataConstants}.
  *
- * Temporary save methods write to temporary files, while full save methods
- * write directly to the main data files.
+ * Save methods write directly to the main data files.
  *
  * @author Hayden Gregoire
  */
 public class DataWriter extends DataConstants {
 
     /**
-     * Saves all users to the temporary user data file.
+     * Saves all users directly to the main user data file.
      *
      * @param users the list of users to save
      * @return {@code true} if the users were written successfully;
@@ -37,41 +36,11 @@ public class DataWriter extends DataConstants {
             usersJSON.add(getUserJSON(user));
         }
 
-        return writeToFile(USER_TEMP_FILE_NAME, usersJSON, USER_FILE_NAME_CLASSPATH);
-    }
-
-    /**
-     * Saves all users directly to the main user data file.
-     *
-     * @param users the list of users to save
-     * @return {@code true} if the users were written successfully;
-     * {@code false} otherwise
-     */
-    public static boolean saveUsersToFile(ArrayList<User> users) {
-        ArrayList<Map<String, Object>> usersJSON = new ArrayList<>();
-        for (User user : users) {
-            usersJSON.add(getUserJSON(user));
-        }
         return writeToFile(USER_FILE_NAME, usersJSON, USER_FILE_NAME_CLASSPATH);
     }
 
     /**
      * Saves all questions directly to the main question data file.
-     *
-     * @param questions the list of questions to save
-     * @return {@code true} if the questions were written successfully;
-     * {@code false} otherwise
-     */
-    public static boolean saveQuestionsToFile(ArrayList<Question> questions) {
-        ArrayList<Map<String, Object>> questionsJSON = new ArrayList<>();
-        for (Question question : questions) {
-            questionsJSON.add(getQuestionJSON(question));
-        }
-        return writeToFile(QUESTION_FILE_NAME, questionsJSON, QUESTION_FILE_NAME_CLASSPATH);
-    }
-
-    /**
-     * Saves all questions to the temporary question data file.
      *
      * @param questions the list of questions to save
      * @return {@code true} if the questions were written successfully;
@@ -84,7 +53,7 @@ public class DataWriter extends DataConstants {
             questionsJSON.add(getQuestionJSON(question));
         }
 
-        return writeToFile(QUESTION_TEMP_FILE_NAME, questionsJSON, QUESTION_FILE_NAME_CLASSPATH);
+        return writeToFile(QUESTION_FILE_NAME, questionsJSON, QUESTION_FILE_NAME_CLASSPATH);
     }
 
     /**
@@ -365,28 +334,4 @@ public class DataWriter extends DataConstants {
         }
     }
 
-    /**
-     * Tests the data writing methods by loading users and questions and then
-     * saving them to their respective temporary files.
-     *
-     * @param args command-line arguments; not used
-     */
-    public static void main(String[] args) {
-        ArrayList<User> users = DataLoader.getUsers();
-        boolean userSuccess = saveUsers(users);
-
-        if (userSuccess) {
-            System.out.println("Users saved successfully.");
-        } else {
-            System.out.println("Failed to save users.");
-        }
-
-        ArrayList<Question> questions = DataLoader.getQuestions();
-        boolean questionSuccess = saveQuestions(questions);
-        if (questionSuccess) {
-            System.out.println("Questions saved successfully.");
-        } else {
-            System.out.println("Failed to save Questions");
-        }
-    }
 }
