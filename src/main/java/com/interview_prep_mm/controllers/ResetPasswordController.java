@@ -1,8 +1,11 @@
 package com.interview_prep_mm.controllers;
 
+import java.io.IOException;
+
+import com.interview_prep_mm.App;
+
 import javafx.fxml.FXML;
 import javafx.scene.control.TextField;
-import javafx.scene.image.ImageView;
 
 public class ResetPasswordController {
 
@@ -10,22 +13,24 @@ public class ResetPasswordController {
     private TextField emailField;
 
     @FXML
-    private ImageView logoImageView;
-
-    @FXML
     private void initialize() {
-        // Load logo here if needed
-        // Example:
-        // logoImageView.setImage(new Image(getClass().getResource("/images/methodmenlogo.png").toExternalForm()));
+        // Screen setup if needed later
     }
 
     @FXML
     private void handleSendResetLink() {
-        System.out.println("Send reset link clicked for: " + emailField.getText());
+        String email = emailField.getText();
+
+        if (email == null || email.trim().isEmpty()) {
+            System.out.println("Please enter an email address.");
+            return;
+        }
+
+        System.out.println("Reset link requested for: " + email);
     }
 
     @FXML
-    private void handleSignIn() {
-        System.out.println("Navigate back to sign in screen");
+    private void handleSignIn() throws IOException {
+        App.setRoot("home");
     }
 }
