@@ -72,4 +72,9 @@ public class HomeController {
     private void goToSignup() throws IOException {
         App.setRoot("signup");
     }
+    
+    @FXML
+    private void goToResetPassword() throws IOException {
+    App.setRoot("resetpassword");
+    }
 }
