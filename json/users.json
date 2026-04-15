@@ -142,8 +142,8 @@
         "upvotes": 0,
         "downvotes": 0,
         "author": {
-          "userId": "09721270-b19f-462a-9975-24bca5710843",
-          "username": "SallySparrow"
+          "userId": "unknown",
+          "username": "unknown"
         },
         "comments": []
       },
@@ -155,23 +155,32 @@
         "upvotes": 0,
         "downvotes": 0,
         "author": {
-          "userId": "09721270-b19f-462a-9975-24bca5710843",
-          "username": "SallySparrow"
+          "userId": "unknown",
+          "username": "unknown"
         },
-        "comments": [
-          {
-            "content": "I\u0027m confused about how the prefix sum map works here. Can someone explain why we only store the first occurrence?",
-            "upvotes": 0,
-            "downvotes": 0,
-            "createdAt": "2026-03-24",
-            "author": {
-              "username": "JimmyBauer"
-            },
-            "comments": []
-          }
-        ]
+        "comments": []
       }
     ],
+    "bookmarkedQuestions": [],
+    "attemptedQuestions": {}
+  },
+  {
+    "userId": "18180af5-079e-4f45-87cb-d325f5cc9afb",
+    "username": "haydengregoire",
+    "passwordHash": "-277857503",
+    "email": "haydencg@gmail.com",
+    "dateOfBirth": "2000-01-01",
+    "status": "ACTIVE",
+    "createdAt": "2026-04-15",
+    "currentStreak": 0,
+    "longestStreak": 0,
+    "lastActivityDate": "2026-04-15",
+    "questionsPerDay": 1,
+    "currentProgress": 0,
+    "goalDate": "2027-04-15",
+    "isAdmin": false,
+    "userType": "PLAYER",
+    "solutions": [],
     "bookmarkedQuestions": [],
     "attemptedQuestions": {}
   }

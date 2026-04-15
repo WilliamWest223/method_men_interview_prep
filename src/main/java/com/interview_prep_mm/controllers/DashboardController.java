@@ -1,13 +1,19 @@
 package com.interview_prep_mm.controllers;
 
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.HashMap;
 
 import com.interview_prep_mm.App;
 import com.interview_prep_mm.model.Facade;
+import com.interview_prep_mm.model.Question;
+import com.interview_prep_mm.model.SearchCriteria;
 import com.interview_prep_mm.model.User;
 
 import javafx.fxml.FXML;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
 
 public class DashboardController {
 
@@ -18,7 +24,55 @@ public class DashboardController {
     private Label greetingLabel;
 
     @FXML
+    private Label subGreetingLabel;
+
+    @FXML
+    private Label currentStreakLabel;
+
+    @FXML
+    private Label longestStreakLabel;
+
+    @FXML
+    private Label dailyGoalLabel;
+
+    @FXML
+    private Label questionsSolvedLabel;
+
+    @FXML
+    private Label challengeTitleLabel;
+
+    @FXML
+    private Label challengeDescriptionLabel;
+
+    @FXML
+    private Button bookmarkOneButton;
+
+    @FXML
+    private Button bookmarkTwoButton;
+
+    @FXML
+    private Button bookmarkThreeButton;
+
+    @FXML
+    private Label recentRowOneLabel;
+
+    @FXML
+    private Label recentRowTwoLabel;
+
+    @FXML
+    private Label recentRowThreeLabel;
+
+    @FXML
+    private Label actionFeedbackLabel;
+
+    @FXML
+    private TextField searchField;
+
+    private ArrayList<Question> bookmarkedQuestions = new ArrayList<>();
+
+    @FXML
     public void initialize() {
+        Facade.getInstance().initialize();
         User currentUser = Facade.getInstance().getCurrentUser();
         String username = "User";
 
@@ -31,7 +85,168 @@ public class DashboardController {
         }
 
         if (greetingLabel != null) {
-            greetingLabel.setText("Welcome " + username + "!");
+            greetingLabel.setText("Good morning, " + username);
+        }
+
+        if (subGreetingLabel != null) {
+            subGreetingLabel.setText("Keep up your streak. You are doing great.");
+        }
+
+        if (currentUser != null) {
+            if (currentStreakLabel != null) {
+                currentStreakLabel.setText(currentUser.getCurrentStreak() + " days");
+            }
+            if (longestStreakLabel != null) {
+                longestStreakLabel.setText(currentUser.getLongestStreak() + " days");
+            }
+            if (dailyGoalLabel != null) {
+                dailyGoalLabel.setText(currentUser.getCurrentProgress() + " / "
+                        + currentUser.getQuestionsPerDay() + " questions");
+            }
+            if (questionsSolvedLabel != null) {
+                HashMap<String, Integer> attempted = currentUser.getAttemptedQuestions();
+                int attemptedCount = attempted != null ? attempted.size() : 0;
+                questionsSolvedLabel.setText(String.valueOf(attemptedCount));
+            }
+        }
+
+        Question dailyQuestion = Facade.getInstance().getDailyQuestion();
+        if (dailyQuestion != null) {
+            challengeTitleLabel.setText(dailyQuestion.getName());
+            challengeDescriptionLabel.setText(dailyQuestion.getDescription());
+        }
+
+        refreshBookmarks();
+        populateRecentActivity();
+    }
+
+    private void refreshBookmarks() {
+        bookmarkedQuestions = Facade.getInstance().getBookmarkedQuestions();
+
+        setBookmarkButton(bookmarkOneButton, 0);
+        setBookmarkButton(bookmarkTwoButton, 1);
+        setBookmarkButton(bookmarkThreeButton, 2);
+    }
+
+    private void setBookmarkButton(Button button, int index) {
+        if (button == null) {
+            return;
+        }
+        if (bookmarkedQuestions != null && index < bookmarkedQuestions.size()) {
+            button.setText(bookmarkedQuestions.get(index).getName());
+            button.setDisable(false);
+        } else {
+            button.setText("No bookmarks yet");
+            button.setDisable(true);
+        }
+    }
+
+    private void populateRecentActivity() {
+        User currentUser = Facade.getInstance().getCurrentUser();
+        if (currentUser == null || currentUser.getAttemptedQuestions() == null || currentUser.getAttemptedQuestions().isEmpty()) {
+            recentRowOneLabel.setText("No activity yet");
+            recentRowTwoLabel.setText("");
+            recentRowThreeLabel.setText("");
+            return;
+        }
+
+        ArrayList<String> attemptedIds = new ArrayList<>(currentUser.getAttemptedQuestions().keySet());
+        ArrayList<Question> allQuestions = Facade.getInstance().getAllQuestions();
+        ArrayList<String> rows = new ArrayList<>();
+
+        for (String id : attemptedIds) {
+            for (Question question : allQuestions) {
+                if (question.getQuestionId().equals(id)) {
+                    int attempts = currentUser.getAttemptedQuestions().get(id);
+                    rows.add(question.getName() + "   " + question.getCourse() + "   "
+                            + question.getDifficulty() + "   Attempted x" + attempts);
+                    break;
+                }
+            }
+            if (rows.size() == 3) {
+                break;
+            }
+        }
+
+        recentRowOneLabel.setText(rows.size() > 0 ? rows.get(0) : "No activity yet");
+        recentRowTwoLabel.setText(rows.size() > 1 ? rows.get(1) : "");
+        recentRowThreeLabel.setText(rows.size() > 2 ? rows.get(2) : "");
+    }
+
+    @FXML
+    private void handleDashboardNav() {
+        setFeedback("You are already on Dashboard.");
+    }
+
+    @FXML
+    private void handleQuestionsNav() {
+        setFeedback("Questions page is coming next. Use search for now.");
+    }
+
+    @FXML
+    private void handleProfileNav() {
+        setFeedback("Profile page is coming next.");
+    }
+
+    @FXML
+    private void handleSearch() {
+        String keyword = searchField != null ? searchField.getText().trim() : "";
+        if (keyword.isEmpty()) {
+            setFeedback("Enter a keyword to search questions.");
+            return;
+        }
+
+        ArrayList<Question> results = Facade.getInstance().searchQuestions(new SearchCriteria(keyword, null, null, null));
+        setFeedback("Found " + results.size() + " question(s) for \"" + keyword + "\".");
+    }
+
+    @FXML
+    private void handleStartChallenge() {
+        Question dailyQuestion = Facade.getInstance().getDailyQuestion();
+        if (dailyQuestion == null) {
+            setFeedback("No daily challenge is currently available.");
+            return;
+        }
+        challengeTitleLabel.setText(dailyQuestion.getName());
+        challengeDescriptionLabel.setText(dailyQuestion.getDescription());
+        setFeedback("Daily challenge loaded.");
+    }
+
+    @FXML
+    private void handleViewAllBookmarks() {
+        refreshBookmarks();
+        setFeedback("Loaded " + bookmarkedQuestions.size() + " bookmark(s).");
+    }
+
+    @FXML
+    private void openBookmarkOne() {
+        openBookmarkAt(0);
+    }
+
+    @FXML
+    private void openBookmarkTwo() {
+        openBookmarkAt(1);
+    }
+
+    @FXML
+    private void openBookmarkThree() {
+        openBookmarkAt(2);
+    }
+
+    private void openBookmarkAt(int index) {
+        if (bookmarkedQuestions == null || index >= bookmarkedQuestions.size()) {
+            setFeedback("Bookmark not available.");
+            return;
+        }
+        Question selected = bookmarkedQuestions.get(index);
+        challengeTitleLabel.setText(selected.getName());
+        challengeDescriptionLabel.setText(selected.getDescription());
+        setFeedback("Opened bookmark: " + selected.getName());
+    }
+
+    private void setFeedback(String message) {
+        if (actionFeedbackLabel != null) {
+            actionFeedbackLabel.setText(message);
         }
     }
 
