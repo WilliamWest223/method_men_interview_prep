@@ -112,8 +112,8 @@ public class ScenarioDriver {
             ql.addQuestion(bstTraverse);
         }
 
-        DataWriter.saveUsersToFile(ul.getUsers());
-        DataWriter.saveQuestionsToFile(ql.getQuestions());
+        DataWriter.saveUsers(ul.getUsers());
+        DataWriter.saveQuestions(ql.getQuestions());
 
         // ============================================================
         System.out.println("========================================");
@@ -257,7 +257,7 @@ public class ScenarioDriver {
         System.out.println(solutionCount == 2 ? "PASS" : "FAIL: Expected 2 solutions, got " + solutionCount);
 
         facade.saveAll();
-        DataWriter.saveQuestionsToFile(QuestionList.getInstance().getQuestions());
+        DataWriter.saveQuestions(QuestionList.getInstance().getQuestions());
         System.out.println("Question saved to: " + System.getProperty("user.dir") + "/json/questions.json");
         facade.logout();
 
@@ -395,8 +395,8 @@ public class ScenarioDriver {
 
         // Save to the actual JSON files (not just temp)
         facade.saveAll();
-        DataWriter.saveUsersToFile(UserList.getInstance().getUsers());
-        DataWriter.saveQuestionsToFile(QuestionList.getInstance().getQuestions());
+        DataWriter.saveUsers(UserList.getInstance().getUsers());
+        DataWriter.saveQuestions(QuestionList.getInstance().getQuestions());
         System.out.println("Saved to json/users.json and json/questions.json.");
 
         // Reload from JSON
