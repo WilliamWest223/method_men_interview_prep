@@ -47,7 +47,7 @@
 
                         <HBox alignment="CENTER_RIGHT">
                             <children>
-                                <Hyperlink styleClass="link-text" text="Forgot password?" />
+                                <Hyperlink text="Forgot password?" styleClass="link-text" onAction="#goToResetPassword" />
                             </children>
                         </HBox>
 
