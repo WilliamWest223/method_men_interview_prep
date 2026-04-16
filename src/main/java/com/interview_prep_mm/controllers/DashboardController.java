@@ -179,8 +179,8 @@ public class DashboardController {
     }
 
     @FXML
-    private void handleQuestionsNav() {
-        setFeedback("Questions page is coming next. Use search for now.");
+    private void handleQuestionsNav() throws IOException {
+        App.setRoot("questions");
     }
 
     @FXML
@@ -201,15 +201,16 @@ public class DashboardController {
     }
 
     @FXML
-    private void handleStartChallenge() {
+    private void handleStartChallenge() throws IOException {
         Question dailyQuestion = Facade.getInstance().getDailyQuestion();
         if (dailyQuestion == null) {
             setFeedback("No daily challenge is currently available.");
             return;
         }
+        Facade.getInstance().setSelectedQuestion(dailyQuestion);
         challengeTitleLabel.setText(dailyQuestion.getName());
         challengeDescriptionLabel.setText(dailyQuestion.getDescription());
-        setFeedback("Daily challenge loaded.");
+        App.setRoot("question-detail");
     }
 
     @FXML
@@ -239,9 +240,12 @@ public class DashboardController {
             return;
         }
         Question selected = bookmarkedQuestions.get(index);
-        challengeTitleLabel.setText(selected.getName());
-        challengeDescriptionLabel.setText(selected.getDescription());
-        setFeedback("Opened bookmark: " + selected.getName());
+        Facade.getInstance().setSelectedQuestion(selected);
+        try {
+            App.setRoot("question-detail");
+        } catch (IOException e) {
+            setFeedback("Unable to open bookmark: " + selected.getName());
+        }
     }
 
     private void setFeedback(String message) {
