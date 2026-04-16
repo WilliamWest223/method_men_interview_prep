@@ -16,6 +16,7 @@ public class Facade {
     private User currentUser;
     private UserList userList;
     private QuestionList questionList;
+    private Question selectedQuestion;
     private static Facade instance;
 
     private Facade() {
@@ -61,6 +62,7 @@ public class Facade {
 
     public void logout() {
         currentUser = null;
+        selectedQuestion = null;
     }
 
     public boolean isLoggedIn() {
@@ -76,6 +78,14 @@ public class Facade {
             return new ArrayList<>();
         }
         return questionList.getQuestions();
+    }
+
+    public void setSelectedQuestion(Question question) {
+        selectedQuestion = question;
+    }
+
+    public Question getSelectedQuestion() {
+        return selectedQuestion;
     }
 
     public Question getDailyQuestion() {
