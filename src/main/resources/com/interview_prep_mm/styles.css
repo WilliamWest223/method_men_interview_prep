@@ -352,3 +352,129 @@
     -fx-font-size: 12px;
     -fx-font-weight: bold;
 }
+
+/* ─── PROFILE PAGE ─────────────────────────────────────────── */
+
+.profile-hero-card {
+    -fx-background-color: linear-gradient(to right, #162033, #1c2d4a);
+    -fx-background-radius: 16;
+    -fx-border-color: #273249;
+    -fx-border-radius: 16;
+    -fx-padding: 28 32;
+}
+
+/* Avatar circle — initials badge */
+.profile-avatar {
+    -fx-background-color: linear-gradient(to bottom right, #00d4aa, #0097a7);
+    -fx-background-radius: 50;
+    -fx-text-fill: #0d1117;
+    -fx-font-size: 34px;
+    -fx-font-weight: bold;
+    -fx-font-family: "Arial";
+    -fx-min-width: 88px;
+    -fx-min-height: 88px;
+    -fx-max-width: 88px;
+    -fx-max-height: 88px;
+    -fx-alignment: CENTER;
+}
+
+.profile-username {
+    -fx-text-fill: #f0f6fc;
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-font-family: "Arial";
+}
+
+.profile-email {
+    -fx-text-fill: #7d8da6;
+    -fx-font-size: 14px;
+}
+
+.profile-meta-text {
+    -fx-text-fill: #8b97aa;
+    -fx-font-size: 13px;
+}
+
+/* Account type badges */
+.profile-badge-player {
+    -fx-background-color: #1a3a52;
+    -fx-text-fill: #4da6d9;
+    -fx-background-radius: 6;
+    -fx-padding: 3 10;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.profile-badge-contributor {
+    -fx-background-color: #1e3a1a;
+    -fx-text-fill: #6dcc4d;
+    -fx-background-radius: 6;
+    -fx-padding: 3 10;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.profile-badge-admin {
+    -fx-background-color: #3a1a1a;
+    -fx-text-fill: #e05c5c;
+    -fx-background-radius: 6;
+    -fx-padding: 3 10;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+/* Stat cards */
+.profile-stat-card {
+    -fx-min-height: 120px;
+}
+
+.profile-stat-label {
+    -fx-text-fill: #6b7a8d;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-font-family: "Arial";
+}
+
+.profile-stat-value {
+    -fx-text-fill: #00d4aa;
+    -fx-font-size: 40px;
+    -fx-font-weight: bold;
+    -fx-font-family: "Arial";
+}
+
+.profile-stat-unit {
+    -fx-text-fill: #6b7a8d;
+    -fx-font-size: 12px;
+}
+
+/* Section headers inside cards */
+.profile-section-title {
+    -fx-text-fill: #f0f6fc;
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+    -fx-font-family: "Arial";
+}
+
+/* Daily goal text field — narrow */
+.profile-goal-field {
+    -fx-pref-width: 72px;
+    -fx-max-width: 72px;
+}
+
+/* Account details rows */
+.profile-detail-key {
+    -fx-text-fill: #8b97aa;
+    -fx-font-size: 13px;
+}
+
+.profile-detail-val {
+    -fx-text-fill: #dce4ee;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+.profile-status-active {
+    -fx-text-fill: #00d4aa;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}

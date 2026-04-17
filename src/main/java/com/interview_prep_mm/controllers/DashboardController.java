@@ -184,8 +184,8 @@ public class DashboardController {
     }
 
     @FXML
-    private void handleProfileNav() {
-        setFeedback("Profile page is coming next.");
+    private void handleProfileNav() throws IOException {
+        App.setRoot("profile-settings");
     }
 
     @FXML

@@ -14,6 +14,9 @@ import javafx.scene.control.Label;
 public class QuestionDetailController {
 
     @FXML
+    private Label navUsernameLabel;
+
+    @FXML
     private Label questionNameLabel;
 
     @FXML
@@ -37,6 +40,10 @@ public class QuestionDetailController {
     @FXML
     public void initialize() {
         Facade.getInstance().initialize();
+        if (navUsernameLabel != null && Facade.getInstance().getCurrentUser() != null) {
+            String username = Facade.getInstance().getCurrentUser().getUsername();
+            if (username != null) navUsernameLabel.setText(username);
+        }
         loadSelectedQuestion();
     }
 
@@ -69,6 +76,27 @@ public class QuestionDetailController {
             return "None";
         }
         return String.join(", ", items);
+    }
+
+    @FXML
+    private void handleDashboardNav() throws IOException {
+        App.setRoot("dashboard");
+    }
+
+    @FXML
+    private void handleQuestionsNav() throws IOException {
+        App.setRoot("questions");
+    }
+
+    @FXML
+    private void handleProfileNav() throws IOException {
+        App.setRoot("profile-settings");
+    }
+
+    @FXML
+    private void handleLogout() throws IOException {
+        Facade.getInstance().logout();
+        App.setRoot("home");
     }
 
     @FXML
