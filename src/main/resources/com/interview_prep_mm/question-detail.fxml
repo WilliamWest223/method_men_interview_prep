@@ -44,7 +44,12 @@
                                 <Label fx:id="tagsLabel" styleClass="dashboard-table-row" text="Tags: None" wrapText="true" />
                                 <Label fx:id="hintsLabel" styleClass="dashboard-table-row" text="Hints: None" wrapText="true" />
                                 <Label fx:id="solutionCountLabel" styleClass="dashboard-table-row" text="Solutions: 0" />
-                                <Button onAction="#handleStartChallenge" styleClass="primary-button" text="Start Challenge" />
+                                <HBox spacing="10.0">
+                                    <children>
+                                        <Button onAction="#handleStartChallenge" styleClass="primary-button" text="Start Challenge" />
+                                        <Button fx:id="bookmarkButton" onAction="#handleBookmarkToggle" styleClass="dashboard-secondary-button" text="Bookmark" />
+                                    </children>
+                                </HBox>
                             </children>
                         </VBox>
 

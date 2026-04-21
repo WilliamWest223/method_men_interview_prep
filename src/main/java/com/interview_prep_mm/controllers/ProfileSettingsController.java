@@ -5,12 +5,15 @@ import java.io.IOException;
 import com.interview_prep_mm.App;
 import com.interview_prep_mm.model.Contributor;
 import com.interview_prep_mm.model.Facade;
+import com.interview_prep_mm.model.Question;
 import com.interview_prep_mm.model.User;
+import java.util.ArrayList;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
+import javafx.scene.layout.VBox;
 
 public class ProfileSettingsController {
 
@@ -33,6 +36,7 @@ public class ProfileSettingsController {
     @FXML private Label bookmarksCountLabel;
     @FXML private Label solutionsCountLabel;
     @FXML private Label pageFeedbackLabel;
+    @FXML private VBox bookmarksContainer;
 
     @FXML
     public void initialize() {
@@ -109,6 +113,47 @@ public class ProfileSettingsController {
         if (solutionsCountLabel != null) {
             int solCount = currentUser.getSolutions() != null ? currentUser.getSolutions().size() : 0;
             solutionsCountLabel.setText(String.valueOf(solCount));
+        }
+
+        loadBookmarks();
+    }
+
+    private void loadBookmarks() {
+        if (bookmarksContainer == null) return;
+        bookmarksContainer.getChildren().clear();
+
+        ArrayList<Question> bookmarks = Facade.getInstance().getBookmarkedQuestions();
+        if (bookmarks == null || bookmarks.isEmpty()) {
+            Label noBookmarks = new Label("No bookmarked questions yet.");
+            noBookmarks.getStyleClass().add("dashboard-table-row");
+            bookmarksContainer.getChildren().add(noBookmarks);
+            return;
+        }
+
+        for (Question q : bookmarks) {
+            VBox card = new VBox(5);
+            card.getStyleClass().add("dashboard-card");
+            card.setStyle("-fx-border-color: #2e3545; -fx-border-radius: 6px; -fx-padding: 10px;");
+
+            Label title = new Label(q.getName());
+            title.setStyle("-fx-font-weight: bold; -fx-text-fill: #ffffff; -fx-font-size: 14px;");
+
+            Label meta = new Label(q.getDifficulty() + " | " + q.getQuestionType() + " | " + q.getCourse());
+            meta.setStyle("-fx-text-fill: #9CA3AF; -fx-font-size: 12px;");
+
+            javafx.scene.control.Button goBtn = new javafx.scene.control.Button("View Question");
+            goBtn.getStyleClass().add("dashboard-secondary-button");
+            goBtn.setOnAction(e -> {
+                Facade.getInstance().setSelectedQuestion(q);
+                try {
+                    App.setRoot("question-detail");
+                } catch (IOException ex) {
+                    ex.printStackTrace();
+                }
+            });
+
+            card.getChildren().addAll(title, meta, goBtn);
+            bookmarksContainer.getChildren().add(card);
         }
     }
 

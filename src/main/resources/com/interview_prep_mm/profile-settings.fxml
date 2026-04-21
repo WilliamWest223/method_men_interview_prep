@@ -154,6 +154,17 @@
                             </VBox>
                         </HBox>
 
+                        <!-- BOOKMARKS ROW -->
+                        <VBox spacing="14.0" styleClass="dashboard-card">
+                            <children>
+                                <Label styleClass="profile-section-title" text="Bookmarked Questions" />
+                                <Label styleClass="dashboard-card-title" text="Questions you have saved for later practice." />
+                                <VBox fx:id="bookmarksContainer" spacing="10.0">
+                                    <!-- Dynamic content here -->
+                                </VBox>
+                            </children>
+                        </VBox>
+
                         <Label fx:id="pageFeedbackLabel" styleClass="dashboard-feedback" text="" />
 
                     </children>
