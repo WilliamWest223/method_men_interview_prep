@@ -64,9 +64,12 @@ public class DataLoader extends DataConstants {
                 int questionsPerDay = ((Long) userJSON.get(USER_QUESTIONS_PER_DAY)).intValue();
                 int currentProgress = ((Long) userJSON.get(USER_CURRENT_PROGRESS)).intValue();
                 LocalDate goalDate = LocalDate.parse((String) userJSON.get(USER_GOAL_DATE));
+                String userType = (String) userJSON.get(USER_TYPE);
                 Object isAdminObj = userJSON.get(USER_IS_ADMIN);
                 boolean isAdmin = isAdminObj != null && (boolean) isAdminObj;
-                String userType = (String) userJSON.get(USER_TYPE);
+                if ("ADMIN".equalsIgnoreCase(userType)) {
+                    isAdmin = true;
+                }
 
                 // Solutions
                 ArrayList<Solution> solutions = new ArrayList<>();

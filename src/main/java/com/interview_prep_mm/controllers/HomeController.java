@@ -57,7 +57,11 @@ public class HomeController {
 
         if (user != null) {
             errorLabel.setText("");
-            App.setRoot("dashboard");
+            if (user.isAdmin()) {
+                App.setRoot("admin-panel");
+            } else {
+                App.setRoot("dashboard");
+            }
         } else {
             errorLabel.setText("Invalid username or password.");
         }

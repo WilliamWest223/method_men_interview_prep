@@ -8,12 +8,14 @@ import com.interview_prep_mm.model.Facade;
 import com.interview_prep_mm.model.User;
 
 import javafx.fxml.FXML;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 
 public class ProfileSettingsController {
 
     @FXML private Label navUsernameLabel;
+    @FXML private Button adminNavButton;
     @FXML private Label avatarLabel;
     @FXML private Label usernameLabel;
     @FXML private Label emailLabel;
@@ -41,6 +43,11 @@ public class ProfileSettingsController {
         String username = currentUser.getUsername() != null ? currentUser.getUsername() : "User";
 
         if (navUsernameLabel != null) navUsernameLabel.setText(username);
+        if (adminNavButton != null) {
+            boolean isAdmin = currentUser.isAdmin();
+            adminNavButton.setVisible(isAdmin);
+            adminNavButton.setManaged(isAdmin);
+        }
 
         // Avatar — first letter of username, uppercased
         if (avatarLabel != null) {
@@ -107,6 +114,11 @@ public class ProfileSettingsController {
 
     @FXML
     private void handleDashboardNav() throws IOException {
+        User currentUser = Facade.getInstance().getCurrentUser();
+        if (currentUser != null && currentUser.isAdmin()) {
+            App.setRoot("admin-panel");
+            return;
+        }
         App.setRoot("dashboard");
     }
 
@@ -118,6 +130,16 @@ public class ProfileSettingsController {
     @FXML
     private void handleProfileNav() {
         // Already on profile — no-op
+    }
+
+    @FXML
+    private void handleAdminNav() throws IOException {
+        User currentUser = Facade.getInstance().getCurrentUser();
+        if (currentUser == null || !currentUser.isAdmin()) {
+            setFeedback("Admin panel is only available to admins.");
+            return;
+        }
+        App.setRoot("admin-panel");
     }
 
     @FXML

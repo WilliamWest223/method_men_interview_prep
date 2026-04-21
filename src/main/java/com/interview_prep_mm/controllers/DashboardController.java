@@ -54,6 +54,9 @@ public class DashboardController {
     private Button bookmarkThreeButton;
 
     @FXML
+    private Button adminNavButton;
+
+    @FXML
     private Label recentRowOneLabel;
 
     @FXML
@@ -82,6 +85,12 @@ public class DashboardController {
 
         if (navUsernameLabel != null) {
             navUsernameLabel.setText(username);
+        }
+
+        if (adminNavButton != null) {
+            boolean isAdmin = currentUser != null && currentUser.isAdmin();
+            adminNavButton.setVisible(isAdmin);
+            adminNavButton.setManaged(isAdmin);
         }
 
         if (greetingLabel != null) {
@@ -186,6 +195,16 @@ public class DashboardController {
     @FXML
     private void handleProfileNav() throws IOException {
         App.setRoot("profile-settings");
+    }
+
+    @FXML
+    private void handleAdminNav() throws IOException {
+        User currentUser = Facade.getInstance().getCurrentUser();
+        if (currentUser == null || !currentUser.isAdmin()) {
+            setFeedback("Admin panel is only available to admins.");
+            return;
+        }
+        App.setRoot("admin-panel");
     }
 
     @FXML

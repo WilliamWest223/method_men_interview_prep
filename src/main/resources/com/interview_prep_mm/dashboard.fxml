@@ -21,6 +21,7 @@
                 <Button onAction="#handleDashboardNav" styleClass="dashboard-nav-button dashboard-nav-button-active" text="Dashboard" />
                 <Button onAction="#handleQuestionsNav" styleClass="dashboard-nav-button" text="Questions" />
                 <Button onAction="#handleProfileNav" styleClass="dashboard-nav-button" text="Profile" />
+                <Button fx:id="adminNavButton" onAction="#handleAdminNav" styleClass="dashboard-nav-button" text="Admin" />
 
                 <Region HBox.hgrow="ALWAYS" />
 

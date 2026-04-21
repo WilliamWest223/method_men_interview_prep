@@ -80,6 +80,13 @@ public class Facade {
         return questionList.getQuestions();
     }
 
+    public ArrayList<User> getAllUsers() {
+        if (userList == null) {
+            return new ArrayList<>();
+        }
+        return userList.getUsers();
+    }
+
     public void setSelectedQuestion(Question question) {
         selectedQuestion = question;
     }
@@ -335,6 +342,14 @@ public class Facade {
             return false;
         }
         user.setAccountStatus(AccountStatus.BANNED);
+        return true;
+    }
+
+    public boolean reactivateUser(User user) {
+        if (!isLoggedIn() || !currentUser.isAdmin() || user == null) {
+            return false;
+        }
+        user.setAccountStatus(AccountStatus.ACTIVE);
         return true;
     }
 
