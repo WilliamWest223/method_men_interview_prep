@@ -9,6 +9,7 @@ import com.interview_prep_mm.model.Question;
 import com.interview_prep_mm.model.Solution;
 
 import javafx.fxml.FXML;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 
 public class QuestionDetailController {
@@ -38,6 +39,9 @@ public class QuestionDetailController {
     private Label feedbackLabel;
 
     @FXML
+    private Button bookmarkButton;
+
+    @FXML
     public void initialize() {
         Facade.getInstance().initialize();
         if (navUsernameLabel != null && Facade.getInstance().getCurrentUser() != null) {
@@ -55,8 +59,14 @@ public class QuestionDetailController {
             descriptionLabel.setText("Return to the question list and choose a question.");
             tagsLabel.setText("");
             hintsLabel.setText("");
+            hintsLabel.setText("");
             solutionCountLabel.setText("Solutions: 0");
+            if (bookmarkButton != null) bookmarkButton.setVisible(false);
             return;
+        }
+        if (bookmarkButton != null) {
+            bookmarkButton.setVisible(true);
+            updateBookmarkButton(selected);
         }
 
         questionNameLabel.setText(selected.getName());
@@ -76,6 +86,32 @@ public class QuestionDetailController {
             return "None";
         }
         return String.join(", ", items);
+    }
+
+    private void updateBookmarkButton(Question question) {
+        if (Facade.getInstance().getCurrentUser() != null && bookmarkButton != null) {
+            java.util.ArrayList<String> bookmarks = Facade.getInstance().getCurrentUser().getBookmarkedQuestions();
+            if (bookmarks != null && bookmarks.contains(question.getQuestionId())) {
+                bookmarkButton.setText("Remove Bookmark");
+            } else {
+                bookmarkButton.setText("Bookmark");
+            }
+        }
+    }
+
+    @FXML
+    private void handleBookmarkToggle() {
+        Question selected = Facade.getInstance().getSelectedQuestion();
+        if (selected == null || Facade.getInstance().getCurrentUser() == null) return;
+        
+        java.util.ArrayList<String> bookmarks = Facade.getInstance().getCurrentUser().getBookmarkedQuestions();
+        if (bookmarks != null && bookmarks.contains(selected.getQuestionId())) {
+            Facade.getInstance().removeBookmark(selected);
+        } else {
+            Facade.getInstance().bookmarkQuestion(selected);
+        }
+        Facade.getInstance().saveAll();
+        updateBookmarkButton(selected);
     }
 
     @FXML
@@ -110,7 +146,7 @@ public class QuestionDetailController {
     }
 
     @FXML
-    private void handleStartChallenge() {
-        feedbackLabel.setText("Challenge flow can be connected next.");
+    private void handleStartChallenge() throws IOException {
+        App.setRoot("submit-solution");
     }
 }
