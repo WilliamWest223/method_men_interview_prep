@@ -46,7 +46,15 @@ public class QuestionsController {
             adminNavButton.setVisible(isAdmin);
             adminNavButton.setManaged(isAdmin);
         }
-        loadAllQuestions();
+        String pendingSearchKeyword = Facade.getInstance().consumePendingQuestionSearchKeyword();
+        if (pendingSearchKeyword != null && !pendingSearchKeyword.isBlank()) {
+            if (searchField != null) {
+                searchField.setText(pendingSearchKeyword);
+            }
+            handleSearch();
+        } else {
+            loadAllQuestions();
+        }
     }
 
     @FXML
