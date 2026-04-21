@@ -178,7 +178,7 @@
     "questionsPerDay": 1,
     "currentProgress": 0,
     "goalDate": "2027-04-15",
-    "isAdmin": false,
+    "isAdmin": true,
     "userType": "ADMIN",
     "solutions": [],
     "bookmarkedQuestions": [],
@@ -239,7 +239,7 @@
     "currentProgress": 0,
     "goalDate": "2026-12-31",
     "isAdmin": true,
-    "userType": "CONTRIBUTOR",
+    "userType": "ADMIN",
     "solutions": [],
     "bookmarkedQuestions": [],
     "attemptedQuestions": {}
