@@ -179,7 +179,7 @@
     "currentProgress": 0,
     "goalDate": "2027-04-15",
     "isAdmin": false,
-    "userType": "PLAYER",
+    "userType": "ADMIN",
     "solutions": [],
     "bookmarkedQuestions": [],
     "attemptedQuestions": {}

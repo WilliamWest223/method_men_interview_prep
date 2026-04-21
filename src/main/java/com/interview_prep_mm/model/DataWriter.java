@@ -83,7 +83,9 @@ public class DataWriter extends DataConstants {
         userJSON.put(USER_GOAL_DATE, user.getGoalDate().toString());
         userJSON.put(USER_IS_ADMIN, user.isAdmin());
 
-        if (user instanceof Contributor) {
+        if (user.isAdmin()) {
+            userJSON.put(USER_TYPE, "ADMIN");
+        } else if (user instanceof Contributor) {
             userJSON.put(USER_TYPE, "CONTRIBUTOR");
         } else {
             userJSON.put(USER_TYPE, "PLAYER");

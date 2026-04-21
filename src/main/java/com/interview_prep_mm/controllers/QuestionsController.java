@@ -32,17 +32,30 @@ public class QuestionsController {
     private Label navUsernameLabel;
 
     @FXML
+    private Button adminNavButton;
+
+    @FXML
     public void initialize() {
         Facade.getInstance().initialize();
         User currentUser = Facade.getInstance().getCurrentUser();
         if (navUsernameLabel != null && currentUser != null && currentUser.getUsername() != null) {
             navUsernameLabel.setText(currentUser.getUsername());
         }
+        if (adminNavButton != null) {
+            boolean isAdmin = currentUser != null && currentUser.isAdmin();
+            adminNavButton.setVisible(isAdmin);
+            adminNavButton.setManaged(isAdmin);
+        }
         loadAllQuestions();
     }
 
     @FXML
     private void handleDashboardNav() throws IOException {
+        User currentUser = Facade.getInstance().getCurrentUser();
+        if (currentUser != null && currentUser.isAdmin()) {
+            App.setRoot("admin-panel");
+            return;
+        }
         App.setRoot("dashboard");
     }
 
@@ -57,6 +70,16 @@ public class QuestionsController {
     }
 
     @FXML
+    private void handleAdminNav() throws IOException {
+        User currentUser = Facade.getInstance().getCurrentUser();
+        if (currentUser == null || !currentUser.isAdmin()) {
+            feedbackLabel.setText("Admin panel is only available to admins.");
+            return;
+        }
+        App.setRoot("admin-panel");
+    }
+
+    @FXML
     private void handleLogout() throws IOException {
         Facade.getInstance().logout();
         App.setRoot("home");
@@ -65,7 +88,7 @@ public class QuestionsController {
     // kept for backward compatibility with any FXML that may still reference them
     @FXML
     private void goToDashboard() throws IOException {
-        App.setRoot("dashboard");
+        handleDashboardNav();
     }
 
     @FXML
