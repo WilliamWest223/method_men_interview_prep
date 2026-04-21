@@ -7,7 +7,6 @@ import java.util.HashMap;
 import com.interview_prep_mm.App;
 import com.interview_prep_mm.model.Facade;
 import com.interview_prep_mm.model.Question;
-import com.interview_prep_mm.model.SearchCriteria;
 import com.interview_prep_mm.model.User;
 
 import javafx.fxml.FXML;
@@ -208,15 +207,15 @@ public class DashboardController {
     }
 
     @FXML
-    private void handleSearch() {
+    private void handleSearch() throws IOException {
         String keyword = searchField != null ? searchField.getText().trim() : "";
         if (keyword.isEmpty()) {
             setFeedback("Enter a keyword to search questions.");
             return;
         }
 
-        ArrayList<Question> results = Facade.getInstance().searchQuestions(new SearchCriteria(keyword, null, null, null));
-        setFeedback("Found " + results.size() + " question(s) for \"" + keyword + "\".");
+        Facade.getInstance().setPendingQuestionSearchKeyword(keyword);
+        App.setRoot("questions");
     }
 
     @FXML
