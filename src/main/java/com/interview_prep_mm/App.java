@@ -2,6 +2,8 @@ package com.interview_prep_mm;
 
 import java.io.IOException;
 
+import com.interview_prep_mm.model.Facade;
+
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -23,6 +25,11 @@ public class App extends Application {
         stage.setTitle("Method Men");
         stage.setScene(scene);
         stage.show();
+    }
+
+    @Override
+    public void stop() {
+        Facade.getInstance().shutdown();
     }
 
     public static void setRoot(String fxml) throws IOException {

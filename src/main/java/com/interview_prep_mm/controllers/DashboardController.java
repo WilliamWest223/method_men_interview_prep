@@ -261,7 +261,7 @@ public class DashboardController {
 
     @FXML
     private void handleLogout() throws IOException {
-        Facade.getInstance().logout();
+        Facade.getInstance().shutdown();
         App.setRoot("home");
     }
 }

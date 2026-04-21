@@ -40,6 +40,7 @@ public class QuestionsController {
 
     @FXML
     private void goToHome() throws IOException {
+        Facade.getInstance().shutdown();
         App.setRoot("home");
     }
 
