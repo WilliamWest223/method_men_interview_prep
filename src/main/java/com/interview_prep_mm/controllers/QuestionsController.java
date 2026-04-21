@@ -7,6 +7,7 @@ import com.interview_prep_mm.App;
 import com.interview_prep_mm.model.Facade;
 import com.interview_prep_mm.model.Question;
 import com.interview_prep_mm.model.SearchCriteria;
+import com.interview_prep_mm.model.User;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -28,11 +29,40 @@ public class QuestionsController {
     private ArrayList<Question> currentQuestions = new ArrayList<>();
 
     @FXML
+    private Label navUsernameLabel;
+
+    @FXML
     public void initialize() {
         Facade.getInstance().initialize();
+        User currentUser = Facade.getInstance().getCurrentUser();
+        if (navUsernameLabel != null && currentUser != null && currentUser.getUsername() != null) {
+            navUsernameLabel.setText(currentUser.getUsername());
+        }
         loadAllQuestions();
     }
 
+    @FXML
+    private void handleDashboardNav() throws IOException {
+        App.setRoot("dashboard");
+    }
+
+    @FXML
+    private void handleQuestionsNav() {
+        // Already on questions — no-op
+    }
+
+    @FXML
+    private void handleProfileNav() throws IOException {
+        App.setRoot("profile-settings");
+    }
+
+    @FXML
+    private void handleLogout() throws IOException {
+        Facade.getInstance().logout();
+        App.setRoot("home");
+    }
+
+    // kept for backward compatibility with any FXML that may still reference them
     @FXML
     private void goToDashboard() throws IOException {
         App.setRoot("dashboard");
