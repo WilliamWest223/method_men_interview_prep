@@ -26,7 +26,7 @@
     "createdAt": "2026-02-10",
     "upvotes": 15,
     "downvotes": 1,
-    "isDailyQuestion": false,
+    "isDailyQuestion": true,
     "template": "",
     "correctAnswerIndex": -1,
     "choices": [],
@@ -150,7 +150,7 @@
     "createdAt": "2026-03-24",
     "upvotes": 0,
     "downvotes": 0,
-    "isDailyQuestion": true,
+    "isDailyQuestion": false,
     "template": "",
     "correctAnswerIndex": -1,
     "choices": [],
@@ -185,18 +185,7 @@
           "userId": "09721270-b19f-462a-9975-24bca5710843",
           "username": "SallySparrow"
         },
-        "comments": [
-          {
-            "content": "I\u0027m confused about how the prefix sum map works here. Can someone explain why we only store the first occurrence?",
-            "upvotes": 0,
-            "downvotes": 0,
-            "createdAt": "2026-03-24",
-            "author": {
-              "username": "JimmyBauer"
-            },
-            "comments": []
-          }
-        ]
+        "comments": []
       }
     ],
     "sections": [],
