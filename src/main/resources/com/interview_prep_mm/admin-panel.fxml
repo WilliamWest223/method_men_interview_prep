@@ -10,58 +10,61 @@
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox prefHeight="720.0" prefWidth="1280.0" spacing="16.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.interview_prep_mm.controllers.AdminPanelController">
+<VBox prefHeight="720.0" prefWidth="1280.0" spacing="16.0" styleClass="dashboard-root" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.interview_prep_mm.controllers.AdminPanelController">
     <children>
-        <HBox alignment="CENTER_LEFT" spacing="10.0">
+        <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="dashboard-nav">
             <children>
-                <Label fx:id="navUsernameLabel" text="Admin" />
+                <Label fx:id="navUsernameLabel" styleClass="dashboard-nav-user" text="Admin" />
                 <Region HBox.hgrow="ALWAYS" />
-                <Button onAction="#handleDashboardNav" text="Dashboard" />
-                <Button onAction="#handleQuestionsNav" text="Questions" />
-                <Button onAction="#handleProfileNav" text="Profile" />
-                <Button onAction="#handleAdminNav" text="Admin" />
+                <Button onAction="#handleDashboardNav" styleClass="dashboard-nav-button" text="Dashboard" />
+                <Button onAction="#handleQuestionsNav" styleClass="dashboard-nav-button" text="Questions" />
+                <Button onAction="#handleProfileNav" styleClass="dashboard-nav-button" text="Profile" />
+                <Button onAction="#handleAdminNav" styleClass="dashboard-nav-button dashboard-nav-button-active" text="Admin" />
                 <Region HBox.hgrow="ALWAYS" />
-                <Button onAction="#handleRefreshData" text="Refresh" />
-                <Button onAction="#handleLogout" text="Logout" />
+                <Button onAction="#handleRefreshData" styleClass="dashboard-secondary-button" text="Refresh" />
+                <Button onAction="#handleLogout" styleClass="dashboard-secondary-button" text="Logout" />
             </children>
+            <padding>
+                <Insets bottom="14.0" left="20.0" right="20.0" top="14.0" />
+            </padding>
         </HBox>
 
         <HBox spacing="10.0">
             <children>
-                <VBox spacing="4.0">
+                <VBox spacing="4.0" styleClass="dashboard-card" HBox.hgrow="ALWAYS">
                     <children>
-                        <Label text="Total Users" />
-                        <Label fx:id="totalUsersLabel" text="0" />
+                        <Label styleClass="dashboard-card-title" text="Total Users" />
+                        <Label fx:id="totalUsersLabel" styleClass="dashboard-card-value" text="0" />
                     </children>
                 </VBox>
-                <VBox spacing="4.0">
+                <VBox spacing="4.0" styleClass="dashboard-card" HBox.hgrow="ALWAYS">
                     <children>
-                        <Label text="Pending Reports" />
-                        <Label fx:id="pendingReportsLabel" text="0" />
+                        <Label styleClass="dashboard-card-title" text="Pending Reports" />
+                        <Label fx:id="pendingReportsLabel" styleClass="dashboard-card-value" text="0" />
                     </children>
                 </VBox>
-                <VBox spacing="4.0">
+                <VBox spacing="4.0" styleClass="dashboard-card" HBox.hgrow="ALWAYS">
                     <children>
-                        <Label text="Contributor Apps" />
-                        <Label fx:id="contributorAppsLabel" text="0" />
+                        <Label styleClass="dashboard-card-title" text="Contributor Apps" />
+                        <Label fx:id="contributorAppsLabel" styleClass="dashboard-card-value" text="0" />
                     </children>
                 </VBox>
-                <VBox spacing="4.0">
+                <VBox spacing="4.0" styleClass="dashboard-card" HBox.hgrow="ALWAYS">
                     <children>
-                        <Label text="Total Questions" />
-                        <Label fx:id="totalQuestionsLabel" text="0" />
+                        <Label styleClass="dashboard-card-title" text="Total Questions" />
+                        <Label fx:id="totalQuestionsLabel" styleClass="dashboard-card-value" text="0" />
                     </children>
                 </VBox>
             </children>
         </HBox>
 
-        <VBox spacing="8.0">
+        <VBox spacing="8.0" styleClass="dashboard-card">
             <children>
-                <Label text="User Management" />
+                <Label styleClass="profile-section-title" text="User Management" />
                 <HBox spacing="8.0">
                     <children>
-                        <TextField fx:id="userSearchField" onAction="#handleSearchUsers" promptText="Search users..." HBox.hgrow="ALWAYS" />
-                        <Button onAction="#handleSearchUsers" text="Search" />
+                        <TextField fx:id="userSearchField" onAction="#handleSearchUsers" promptText="Search users..." styleClass="dashboard-search" HBox.hgrow="ALWAYS" />
+                        <Button onAction="#handleSearchUsers" styleClass="dashboard-secondary-button" text="Search" />
                     </children>
                 </HBox>
                 <VBox fx:id="userListContainer" spacing="6.0" />
@@ -70,22 +73,22 @@
 
         <HBox spacing="16.0">
             <children>
-                <VBox spacing="8.0" HBox.hgrow="ALWAYS">
+                <VBox spacing="8.0" styleClass="dashboard-card" HBox.hgrow="ALWAYS">
                     <children>
-                        <Label text="Pending Reports" />
+                        <Label styleClass="profile-section-title" text="Pending Reports" />
                         <VBox fx:id="reportsContainer" spacing="6.0" />
                     </children>
                 </VBox>
-                <VBox spacing="8.0" HBox.hgrow="ALWAYS">
+                <VBox spacing="8.0" styleClass="dashboard-card" HBox.hgrow="ALWAYS">
                     <children>
-                        <Label text="Contributor Applications" />
+                        <Label styleClass="profile-section-title" text="Contributor Applications" />
                         <VBox fx:id="contributorAppsContainer" spacing="6.0" />
                     </children>
                 </VBox>
             </children>
         </HBox>
 
-        <Label fx:id="actionFeedbackLabel" text="" />
+        <Label fx:id="actionFeedbackLabel" styleClass="dashboard-feedback" text="" />
     </children>
     <padding>
         <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
