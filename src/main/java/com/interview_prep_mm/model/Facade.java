@@ -17,6 +17,7 @@ public class Facade {
     private UserList userList;
     private QuestionList questionList;
     private Question selectedQuestion;
+    private String pendingQuestionSearchKeyword;
     private static Facade instance;
 
     private Facade() {
@@ -63,6 +64,7 @@ public class Facade {
     public void logout() {
         currentUser = null;
         selectedQuestion = null;
+        pendingQuestionSearchKeyword = null;
     }
 
     public boolean isLoggedIn() {
@@ -112,6 +114,21 @@ public class Facade {
                 criteria.getCourse(),
                 criteria.getDifficulty()
         );
+    }
+
+    public void setPendingQuestionSearchKeyword(String keyword) {
+        if (keyword == null) {
+            pendingQuestionSearchKeyword = null;
+            return;
+        }
+        String trimmed = keyword.trim();
+        pendingQuestionSearchKeyword = trimmed.isEmpty() ? null : trimmed;
+    }
+
+    public String consumePendingQuestionSearchKeyword() {
+        String keyword = pendingQuestionSearchKeyword;
+        pendingQuestionSearchKeyword = null;
+        return keyword;
     }
 
     public ArrayList<Solution> getQuestionSolutions(Question question) {
@@ -240,6 +257,13 @@ public class Facade {
             if (q != null) bookmarks.add(q);
         }
         return bookmarks;
+    }
+
+    public ArrayList<Question> getQuestionsCreatedByUser(User user) {
+        if (questionList == null) {
+            return new ArrayList<>();
+        }
+        return questionList.getQuestionsCreatedByUser(user);
     }
 
     // Contributor-specific actions — still require instanceof Contributor

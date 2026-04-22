@@ -71,6 +71,34 @@ public class QuestionList {
         return null;
     }
 
+    /**
+     * Questions created by this user: contributor {@code createdQuestions} ids when applicable,
+     * otherwise {@link Question#getAuthor()} user id match.
+     */
+    public ArrayList<Question> getQuestionsCreatedByUser(User user) {
+        if (user == null) {
+            return new ArrayList<>();
+        }
+        ArrayList<Question> created = new ArrayList<>();
+        if (user instanceof Contributor contributor) {
+            if (contributor.getCreatedQuestions() != null) {
+                for (String id : contributor.getCreatedQuestions()) {
+                    Question q = findQuestionById(id);
+                    if (q != null) {
+                        created.add(q);
+                    }
+                }
+            }
+            return created;
+        }
+        for (Question q : questions) {
+            if (q.getAuthor() != null && q.getAuthor().getUserId().equals(user.getUserId())) {
+                created.add(q);
+            }
+        }
+        return created;
+    }
+
     public ArrayList<Question> searchQuestions(String keyword, ArrayList<Topic> topics,
                                                Course course, Difficulty difficulty) {
         ArrayList<Question> results = new ArrayList<>();

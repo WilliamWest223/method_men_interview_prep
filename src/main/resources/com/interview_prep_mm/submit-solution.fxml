@@ -5,6 +5,7 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TextArea?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Priority?>
 <?import javafx.scene.layout.Region?>
@@ -35,10 +36,30 @@
                         <TextArea fx:id="solutionContentArea" promptText="Explain your approach and include key implementation details..." wrapText="true" VBox.vgrow="ALWAYS" />
 
                         <Label styleClass="dashboard-card-title" text="Optional Code File Path" />
-                        <TextField fx:id="codeFileField" promptText="e.g., src/solutions/MySolution.java" />
+                        <VBox spacing="5.0">
+                            <children>
+                                <HBox spacing="10.0">
+                                    <children>
+                                        <TextField fx:id="codeFileField" promptText="e.g., src/solutions/MySolution.java" HBox.hgrow="ALWAYS" />
+                                        <Button onAction="#handleBrowseCodeFile" styleClass="dashboard-secondary-button" text="Browse..." />
+                                    </children>
+                                </HBox>
+                                <TextArea fx:id="codePreviewArea" editable="false" prefHeight="120.0" visible="false" managed="false" style="-fx-font-family: monospace;" promptText="Code preview..." />
+                            </children>
+                        </VBox>
 
                         <Label styleClass="dashboard-card-title" text="Optional Image Path" />
-                        <TextField fx:id="imagePathField" promptText="e.g., screenshots/solution.png" />
+                        <VBox spacing="5.0">
+                            <children>
+                                <HBox spacing="10.0">
+                                    <children>
+                                        <TextField fx:id="imagePathField" promptText="e.g., screenshots/solution.png" HBox.hgrow="ALWAYS" />
+                                        <Button onAction="#handleBrowseImageFile" styleClass="dashboard-secondary-button" text="Browse..." />
+                                    </children>
+                                </HBox>
+                                <ImageView fx:id="imagePreview" fitHeight="200.0" fitWidth="300.0" preserveRatio="true" visible="false" managed="false" />
+                            </children>
+                        </VBox>
 
                         <HBox alignment="CENTER_RIGHT">
                             <children>

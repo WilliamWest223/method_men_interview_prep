@@ -13,6 +13,8 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <java.version>21</java.version>
         <javafx.version>21</javafx.version>
+        <!-- Used by maven-resources-plugin; helps m2e replace files in target/classes without FileAlreadyExistsException -->
+        <maven.resources.overwrite>true</maven.resources.overwrite>
     </properties>
 
     <dependencies>
@@ -77,10 +79,21 @@
         <resources>
             <resource>
                 <directory>src/main/resources</directory>
+                <!-- Avoid filtered copy path unless explicitly needed (reduces m2e copy edge cases) -->
+                <filtering>false</filtering>
             </resource>
         </resources>
         
         <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-resources-plugin</artifactId>
+                <!-- 3.3.x can throw FileAlreadyExistsException on copy (MRESOURCES-278); 3.2.0 is stable for m2e -->
+                <version>3.2.0</version>
+                <configuration>
+                    <overwrite>true</overwrite>
+                </configuration>
+            </plugin>
 
             <!-- Compiler Plugin: put dependencies on module-path for main compilation -->
             <plugin>
