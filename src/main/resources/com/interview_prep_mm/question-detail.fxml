@@ -4,6 +4,7 @@
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
@@ -34,6 +35,13 @@
 
                         <VBox spacing="10.0" styleClass="dashboard-card">
                             <children>
+                                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                    <children>
+                                        <Label fx:id="questionVoteScoreLabel" styleClass="dashboard-card-title" text="Score: 0" />
+                                        <Button onAction="#handleQuestionUpvote" styleClass="dashboard-secondary-button" text="Upvote" />
+                                        <Button onAction="#handleQuestionDownvote" styleClass="dashboard-secondary-button" text="Downvote" />
+                                    </children>
+                                </HBox>
                                 <Label styleClass="dashboard-card-value" text="Description" />
                                 <Label fx:id="descriptionLabel" styleClass="dashboard-card-title" text="" wrapText="true" />
                             </children>
@@ -46,10 +54,30 @@
                                 <Label fx:id="solutionCountLabel" styleClass="dashboard-table-row" text="Solutions: 0" />
                                 <HBox spacing="10.0">
                                     <children>
-                                        <Button onAction="#handleStartChallenge" styleClass="primary-button" text="Start Challenge" />
+                                        <Button onAction="#handleStartChallenge" styleClass="primary-button" text="Submit a Solution" />
                                         <Button fx:id="bookmarkButton" onAction="#handleBookmarkToggle" styleClass="dashboard-secondary-button" text="Bookmark" />
                                     </children>
                                 </HBox>
+                            </children>
+                        </VBox>
+
+                        <VBox spacing="10.0" styleClass="dashboard-card">
+                            <children>
+                                <Label styleClass="dashboard-card-value" text="Question Comments" />
+                                <VBox fx:id="questionCommentsContainer" spacing="10.0" />
+                                <HBox spacing="10.0">
+                                    <children>
+                                        <TextField fx:id="questionCommentField" promptText="Add a comment..." HBox.hgrow="ALWAYS" />
+                                        <Button onAction="#handlePostQuestionComment" styleClass="primary-button" text="Post" />
+                                    </children>
+                                </HBox>
+                            </children>
+                        </VBox>
+
+                        <VBox spacing="10.0">
+                            <children>
+                                <Label styleClass="dashboard-greeting-subtitle" text="Community Solutions" />
+                                <VBox fx:id="solutionsContainer" spacing="15.0" />
                             </children>
                         </VBox>
 

@@ -3,8 +3,13 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.ProgressBar?>
 <?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Priority?>
 <?import javafx.scene.layout.Region?>
@@ -13,16 +18,22 @@
 <VBox prefHeight="720.0" prefWidth="1280.0" styleClass="dashboard-root" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.interview_prep_mm.controllers.ProfileSettingsController">
     <children>
 
-        <!-- CONSISTENT TOP NAV -->
         <HBox alignment="CENTER_LEFT" prefHeight="72.0" spacing="16.0" styleClass="dashboard-nav">
             <children>
-                <Label fx:id="navUsernameLabel" styleClass="dashboard-nav-user" text="User" />
+                <VBox spacing="2.0">
+                    <children>
+                        <Label styleClass="profile-nav-brand-title" text="Method Men" />
+                        <Label fx:id="navUsernameLabel" styleClass="profile-nav-brand-sub" text="User" />
+                    </children>
+                </VBox>
                 <Region HBox.hgrow="ALWAYS" />
                 <Button onAction="#handleDashboardNav" styleClass="dashboard-nav-button" text="Dashboard" />
                 <Button onAction="#handleQuestionsNav" styleClass="dashboard-nav-button" text="Questions" />
                 <Button onAction="#handleProfileNav" styleClass="dashboard-nav-button dashboard-nav-button-active" text="Profile" />
                 <Button fx:id="adminNavButton" onAction="#handleAdminNav" styleClass="dashboard-nav-button" text="Admin" />
                 <Region HBox.hgrow="ALWAYS" />
+                <TextField fx:id="searchProfileField" onAction="#handleSearchQuestions" promptText="Search questions..." styleClass="dashboard-search" />
+                <Button onAction="#handleSearchQuestions" styleClass="dashboard-secondary-button" text="Search" />
                 <Button onAction="#handleLogout" styleClass="dashboard-secondary-button" text="Logout" />
             </children>
             <padding>
@@ -30,149 +41,238 @@
             </padding>
         </HBox>
 
-        <!-- PAGE CONTENT -->
-        <ScrollPane fitToWidth="true" styleClass="dashboard-scroll" VBox.vgrow="ALWAYS">
-            <content>
-                <VBox spacing="24.0">
-                    <children>
+        <HBox spacing="0.0" VBox.vgrow="ALWAYS">
+            <children>
 
-                        <!-- PROFILE HERO CARD -->
-                        <HBox alignment="CENTER_LEFT" spacing="28.0" styleClass="profile-hero-card">
+                <!-- Left sidebar (prototype) -->
+                <VBox minWidth="220.0" prefWidth="260.0" spacing="20.0" styleClass="profile-sidebar">
+                    <children>
+                        <HBox alignment="CENTER_LEFT" spacing="14.0">
                             <children>
-                                <Label fx:id="avatarLabel" styleClass="profile-avatar" text="?" />
-                                <VBox spacing="8.0">
+                                <Label fx:id="avatarLabel" styleClass="profile-avatar profile-sidebar-avatar" text="?" />
+                                <VBox spacing="4.0">
                                     <children>
-                                        <Label fx:id="usernameLabel" styleClass="profile-username" text="Username" />
-                                        <Label fx:id="emailLabel" styleClass="profile-email" text="email@example.com" />
-                                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                        <Label fx:id="usernameLabel" styleClass="profile-sidebar-name" text="Username" />
+                                        <Label fx:id="accountTypeLabel" styleClass="profile-sidebar-role" text="Player" />
+                                        <Label fx:id="memberSinceLabel" styleClass="profile-sidebar-meta" text="Member since —" />
+                                    </children>
+                                </VBox>
+                            </children>
+                        </HBox>
+                        <Separator styleClass="profile-sidebar-sep" />
+                        <VBox spacing="4.0">
+                            <children>
+                                <Button fx:id="sidebarOverviewButton" onAction="#handleSidebarOverview" styleClass="profile-sidebar-item profile-sidebar-item-active" text="Overview" />
+                                <Button fx:id="sidebarAccountButton" onAction="#handleSidebarAccount" styleClass="profile-sidebar-item" text="Account Settings" />
+                                <Button fx:id="becomeContributorButton" managed="false" onAction="#handleBecomeContributor" styleClass="profile-sidebar-item profile-sidebar-item-warn" text="Become a Contributor" visible="false" />
+                            </children>
+                        </VBox>
+                        <Region VBox.vgrow="ALWAYS" />
+                        <Button onAction="#handleDeleteAccount" styleClass="profile-sidebar-item profile-sidebar-item-danger" text="Delete Account" />
+                    </children>
+                    <padding>
+                        <Insets bottom="24.0" left="20.0" right="16.0" top="20.0" />
+                    </padding>
+                </VBox>
+
+                <ScrollPane fitToHeight="true" fitToWidth="true" styleClass="dashboard-scroll" HBox.hgrow="ALWAYS">
+                    <content>
+                        <VBox spacing="28.0" styleClass="profile-page-root profile-main-column">
+                            <children>
+
+                                <!-- Profile Settings + form -->
+                                <VBox spacing="12.0">
+                                    <children>
+                                        <Label styleClass="profile-section-title" text="Profile Settings" />
+                                        <Label styleClass="profile-section-subtitle" text="Manage your account information." />
+                                        <GridPane hgap="20.0" vgap="18.0">
+                                            <columnConstraints>
+                                                <ColumnConstraints hgrow="ALWAYS" minWidth="200.0" percentWidth="50.0" />
+                                                <ColumnConstraints hgrow="ALWAYS" minWidth="200.0" percentWidth="50.0" />
+                                            </columnConstraints>
                                             <children>
-                                                <Label fx:id="accountTypeLabel" styleClass="profile-badge-player" text="Player" />
-                                                <Label fx:id="memberSinceLabel" styleClass="profile-meta-text" text="Member since —" />
+                                                <VBox spacing="6.0" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                                                    <children>
+                                                        <Label styleClass="profile-form-label" text="Username" />
+                                                        <TextField fx:id="editUsernameField" styleClass="dashboard-search" />
+                                                        <Label styleClass="profile-form-hint" text="4–16 characters, starts with a letter." />
+                                                    </children>
+                                                </VBox>
+                                                <VBox spacing="6.0" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                                                    <children>
+                                                        <Label styleClass="profile-form-label" text="Email" />
+                                                        <TextField fx:id="editEmailField" styleClass="dashboard-search" />
+                                                    </children>
+                                                </VBox>
+                                                <VBox spacing="6.0" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                                                    <children>
+                                                        <Label styleClass="profile-form-label" text="Current password" />
+                                                        <PasswordField fx:id="currentPasswordField" promptText="Enter current password…" styleClass="dashboard-search" />
+                                                    </children>
+                                                </VBox>
+                                                <VBox spacing="6.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                                                    <children>
+                                                        <Label styleClass="profile-form-label" text="New password" />
+                                                        <PasswordField fx:id="newPasswordField" promptText="8–16 chars, special character…" styleClass="dashboard-search" />
+                                                    </children>
+                                                </VBox>
+                                            </children>
+                                        </GridPane>
+                                    </children>
+                                </VBox>
+
+                                <Separator styleClass="profile-section-sep" />
+
+                                <!-- Daily goal + today's progress -->
+                                <VBox spacing="14.0">
+                                    <children>
+                                        <Label styleClass="profile-section-title" text="Daily Goal Settings" />
+                                        <HBox alignment="CENTER_LEFT" spacing="12.0">
+                                            <children>
+                                                <Label styleClass="profile-form-label" text="Questions per day" />
+                                                <TextField fx:id="dailyGoalField" promptText="e.g. 5" styleClass="dashboard-search profile-goal-field-wide" />
+                                                <Label styleClass="dashboard-card-title" text="questions per day" />
+                                            </children>
+                                        </HBox>
+                                        <VBox spacing="8.0">
+                                            <children>
+                                                <HBox alignment="CENTER_LEFT" spacing="12.0">
+                                                    <children>
+                                                        <Label styleClass="profile-form-label" text="Today's progress" />
+                                                        <Label fx:id="dailyProgressLabel" styleClass="profile-progress-text" text="0 / 0" />
+                                                    </children>
+                                                </HBox>
+                                                <ProgressBar fx:id="dailyProgressBar" maxWidth="1.7976931348623157E308" prefHeight="10.0" progress="0.0" styleClass="profile-progress-bar" />
+                                            </children>
+                                        </VBox>
+                                        <HBox alignment="CENTER_LEFT" spacing="8.0">
+                                            <children>
+                                                <Label styleClass="dashboard-card-title" text="Goal target date:" />
+                                                <Label fx:id="goalDateLabel" styleClass="profile-meta-text" text="Not set" />
                                             </children>
                                         </HBox>
                                     </children>
                                 </VBox>
+
+                                <Separator styleClass="profile-section-sep" />
+
+                                <!-- Your stats (3 cards, prototype-style) -->
+                                <VBox spacing="14.0">
+                                    <children>
+                                        <Label styleClass="profile-section-title" text="Your Stats" />
+                                        <HBox spacing="14.0">
+                                            <children>
+                                                <VBox alignment="CENTER" spacing="6.0" styleClass="dashboard-card profile-stat-card" HBox.hgrow="ALWAYS">
+                                                    <children>
+                                                        <Label styleClass="profile-stat-label" text="CURRENT STREAK" />
+                                                        <Label fx:id="currentStreakLabel" styleClass="profile-stat-value" text="0" />
+                                                        <Label styleClass="profile-stat-unit" text="days" />
+                                                    </children>
+                                                </VBox>
+                                                <VBox alignment="CENTER" spacing="6.0" styleClass="dashboard-card profile-stat-card" HBox.hgrow="ALWAYS">
+                                                    <children>
+                                                        <Label styleClass="profile-stat-label" text="LONGEST STREAK" />
+                                                        <Label fx:id="longestStreakLabel" styleClass="profile-stat-value" text="0" />
+                                                        <Label styleClass="profile-stat-unit" text="days" />
+                                                    </children>
+                                                </VBox>
+                                                <VBox alignment="CENTER" spacing="6.0" styleClass="dashboard-card profile-stat-card" HBox.hgrow="ALWAYS">
+                                                    <children>
+                                                        <Label styleClass="profile-stat-label" text="QUESTIONS SOLVED" />
+                                                        <Label fx:id="questionsAttemptedLabel" styleClass="profile-stat-value" text="0" />
+                                                        <Label styleClass="profile-stat-unit" text="total" />
+                                                    </children>
+                                                </VBox>
+                                            </children>
+                                        </HBox>
+                                        <HBox alignment="CENTER_LEFT" spacing="12.0">
+                                            <children>
+                                                <Button onAction="#handleSaveChanges" styleClass="primary-button" text="Save Changes" />
+                                                <Button onAction="#handleCancelProfile" styleClass="dashboard-secondary-button" text="Cancel" />
+                                            </children>
+                                        </HBox>
+                                        <Label fx:id="settingsFeedbackLabel" styleClass="dashboard-feedback" text="" />
+                                    </children>
+                                </VBox>
+
+                                <Separator styleClass="profile-section-sep" />
+
+                                <!-- Account summary strip -->
+                                <VBox spacing="12.0" styleClass="dashboard-card profile-account-strip">
+                                    <children>
+                                        <Label styleClass="profile-section-title" text="Account Details" />
+                                        <HBox spacing="24.0">
+                                            <children>
+                                                <HBox alignment="CENTER_LEFT" spacing="8.0">
+                                                    <children>
+                                                        <Label styleClass="profile-detail-key" text="Status" />
+                                                        <Label fx:id="accountStatusLabel" styleClass="profile-status-active" text="Active" />
+                                                    </children>
+                                                </HBox>
+                                                <HBox alignment="CENTER_LEFT" spacing="8.0">
+                                                    <children>
+                                                        <Label styleClass="profile-detail-key" text="Bookmarks" />
+                                                        <Label fx:id="bookmarksCountLabel" styleClass="profile-detail-val" text="0" />
+                                                    </children>
+                                                </HBox>
+                                                <HBox alignment="CENTER_LEFT" spacing="8.0">
+                                                    <children>
+                                                        <Label styleClass="profile-detail-key" text="Solutions" />
+                                                        <Label fx:id="solutionsCountLabel" styleClass="profile-detail-val" text="0" />
+                                                    </children>
+                                                </HBox>
+                                                <HBox alignment="CENTER_LEFT" spacing="8.0">
+                                                    <children>
+                                                        <Label styleClass="profile-detail-key" text="Goal date" />
+                                                        <Label fx:id="goalDateDetailLabel" styleClass="profile-detail-val" text="—" />
+                                                    </children>
+                                                </HBox>
+                                            </children>
+                                        </HBox>
+                                    </children>
+                                </VBox>
+
+                                <!-- Activity tabs -->
+                                <VBox spacing="14.0" styleClass="dashboard-card">
+                                    <children>
+                                        <Label styleClass="profile-section-title" text="Your activity" />
+                                        <HBox fx:id="activityTabBar" alignment="CENTER_LEFT" spacing="4.0" styleClass="profile-tab-bar">
+                                            <children>
+                                                <Button fx:id="tabBookmarksButton" onAction="#showBookmarksTab" styleClass="profile-tab-button profile-tab-button-active" text="Bookmarks" />
+                                                <Button fx:id="tabAttemptedButton" onAction="#showAttemptedTab" styleClass="profile-tab-button" text="Attempted Questions" />
+                                                <Button fx:id="tabMyQuestionsButton" managed="false" onAction="#showMyQuestionsTab" styleClass="profile-tab-button" text="My Questions" visible="false" />
+                                            </children>
+                                        </HBox>
+                                        <VBox fx:id="bookmarksTabPanel" spacing="10.0">
+                                            <children>
+                                                <Label styleClass="dashboard-card-title" text="Questions you have saved for later practice." />
+                                                <VBox fx:id="bookmarksContainer" spacing="10.0" />
+                                            </children>
+                                        </VBox>
+                                        <VBox fx:id="attemptedTabPanel" managed="false" spacing="10.0" visible="false">
+                                            <children>
+                                                <Label styleClass="dashboard-card-title" text="Questions you have tried at least once." />
+                                                <VBox fx:id="attemptedContainer" spacing="10.0" />
+                                            </children>
+                                        </VBox>
+                                        <VBox fx:id="myQuestionsTabPanel" managed="false" spacing="10.0" visible="false">
+                                            <children>
+                                                <Label styleClass="dashboard-card-title" text="Questions you have created as a contributor." />
+                                                <VBox fx:id="myQuestionsContainer" spacing="10.0" />
+                                            </children>
+                                        </VBox>
+                                    </children>
+                                </VBox>
+
+                                <Label fx:id="pageFeedbackLabel" styleClass="dashboard-feedback" text="" />
                             </children>
-                        </HBox>
-
-                        <!-- STATS ROW -->
-                        <HBox spacing="14.0">
-                            <children>
-                                <VBox alignment="CENTER" spacing="6.0" styleClass="dashboard-card profile-stat-card" HBox.hgrow="ALWAYS">
-                                    <children>
-                                        <Label styleClass="profile-stat-label" text="CURRENT STREAK" />
-                                        <Label fx:id="currentStreakLabel" styleClass="profile-stat-value" text="0" />
-                                        <Label styleClass="profile-stat-unit" text="days" />
-                                    </children>
-                                </VBox>
-                                <VBox alignment="CENTER" spacing="6.0" styleClass="dashboard-card profile-stat-card" HBox.hgrow="ALWAYS">
-                                    <children>
-                                        <Label styleClass="profile-stat-label" text="LONGEST STREAK" />
-                                        <Label fx:id="longestStreakLabel" styleClass="profile-stat-value" text="0" />
-                                        <Label styleClass="profile-stat-unit" text="days" />
-                                    </children>
-                                </VBox>
-                                <VBox alignment="CENTER" spacing="6.0" styleClass="dashboard-card profile-stat-card" HBox.hgrow="ALWAYS">
-                                    <children>
-                                        <Label styleClass="profile-stat-label" text="QUESTIONS ATTEMPTED" />
-                                        <Label fx:id="questionsAttemptedLabel" styleClass="profile-stat-value" text="0" />
-                                        <Label styleClass="profile-stat-unit" text="total" />
-                                    </children>
-                                </VBox>
-                                <VBox alignment="CENTER" spacing="6.0" styleClass="dashboard-card profile-stat-card" HBox.hgrow="ALWAYS">
-                                    <children>
-                                        <Label styleClass="profile-stat-label" text="TODAY'S PROGRESS" />
-                                        <Label fx:id="dailyProgressLabel" styleClass="profile-stat-value" text="0/0" />
-                                        <Label styleClass="profile-stat-unit" text="questions" />
-                                    </children>
-                                </VBox>
-                            </children>
-                        </HBox>
-
-                        <!-- ACTIVITY ROW -->
-                        <HBox spacing="14.0">
-                            <!-- DAILY GOAL SETTINGS -->
-                            <VBox spacing="16.0" styleClass="dashboard-card" HBox.hgrow="ALWAYS">
-                                <children>
-                                    <Label styleClass="profile-section-title" text="Daily Goal" />
-                                    <Label styleClass="dashboard-card-title" text="Set how many questions you want to practice each day." />
-                                    <HBox alignment="CENTER_LEFT" spacing="12.0">
-                                        <children>
-                                            <TextField fx:id="dailyGoalField" promptText="e.g. 5" styleClass="dashboard-search profile-goal-field" />
-                                            <Label styleClass="dashboard-card-title" text="questions per day" />
-                                            <Region HBox.hgrow="ALWAYS" />
-                                            <Button onAction="#handleSaveGoal" styleClass="primary-button" text="Save Goal" />
-                                        </children>
-                                    </HBox>
-                                    <HBox alignment="CENTER_LEFT" spacing="8.0">
-                                        <children>
-                                            <Label styleClass="dashboard-card-title" text="Goal target date:" />
-                                            <Label fx:id="goalDateLabel" styleClass="profile-meta-text" text="Not set" />
-                                        </children>
-                                    </HBox>
-                                    <Label fx:id="settingsFeedbackLabel" styleClass="dashboard-feedback" text="" />
-                                </children>
-                            </VBox>
-
-                            <!-- ACCOUNT INFO -->
-                            <VBox prefWidth="320.0" spacing="14.0" styleClass="dashboard-card">
-                                <children>
-                                    <Label styleClass="profile-section-title" text="Account Details" />
-                                    <VBox spacing="10.0">
-                                        <children>
-                                            <HBox alignment="CENTER_LEFT" spacing="8.0">
-                                                <children>
-                                                    <Label styleClass="profile-detail-key" text="Status" />
-                                                    <Region HBox.hgrow="ALWAYS" />
-                                                    <Label fx:id="accountStatusLabel" styleClass="profile-status-active" text="Active" />
-                                                </children>
-                                            </HBox>
-                                            <HBox alignment="CENTER_LEFT" spacing="8.0">
-                                                <children>
-                                                    <Label styleClass="profile-detail-key" text="Bookmarks" />
-                                                    <Region HBox.hgrow="ALWAYS" />
-                                                    <Label fx:id="bookmarksCountLabel" styleClass="profile-detail-val" text="0" />
-                                                </children>
-                                            </HBox>
-                                            <HBox alignment="CENTER_LEFT" spacing="8.0">
-                                                <children>
-                                                    <Label styleClass="profile-detail-key" text="Solutions" />
-                                                    <Region HBox.hgrow="ALWAYS" />
-                                                    <Label fx:id="solutionsCountLabel" styleClass="profile-detail-val" text="0" />
-                                                </children>
-                                            </HBox>
-                                            <HBox alignment="CENTER_LEFT" spacing="8.0">
-                                                <children>
-                                                    <Label styleClass="profile-detail-key" text="Goal Date" />
-                                                    <Region HBox.hgrow="ALWAYS" />
-                                                    <Label fx:id="goalDateDetailLabel" styleClass="profile-detail-val" text="—" />
-                                                </children>
-                                            </HBox>
-                                        </children>
-                                    </VBox>
-                                </children>
-                            </VBox>
-                        </HBox>
-
-                        <!-- BOOKMARKS ROW -->
-                        <VBox spacing="14.0" styleClass="dashboard-card">
-                            <children>
-                                <Label styleClass="profile-section-title" text="Bookmarked Questions" />
-                                <Label styleClass="dashboard-card-title" text="Questions you have saved for later practice." />
-                                <VBox fx:id="bookmarksContainer" spacing="10.0">
-                                    <!-- Dynamic content here -->
-                                </VBox>
-                            </children>
+                            <padding>
+                                <Insets bottom="40.0" left="28.0" right="40.0" top="8.0" />
+                            </padding>
                         </VBox>
-
-                        <Label fx:id="pageFeedbackLabel" styleClass="dashboard-feedback" text="" />
-
-                    </children>
-                    <padding>
-                        <Insets bottom="32.0" left="32.0" right="32.0" top="24.0" />
-                    </padding>
-                </VBox>
-            </content>
-        </ScrollPane>
+                    </content>
+                </ScrollPane>
+            </children>
+        </HBox>
     </children>
 </VBox>
