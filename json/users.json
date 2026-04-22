@@ -205,6 +205,26 @@
     "attemptedQuestions": {}
   },
   {
+    "userId": "c3ff6740-99be-4c7d-ab46-b44b2fc2c682",
+    "username": "DawsonPrewett",
+    "passwordHash": "302832143",
+    "email": "123@gmail.com",
+    "dateOfBirth": "2003-09-16",
+    "status": "ACTIVE",
+    "createdAt": "2026-04-21",
+    "currentStreak": 0,
+    "longestStreak": 0,
+    "lastActivityDate": "2026-04-21",
+    "questionsPerDay": 1,
+    "currentProgress": 0,
+    "goalDate": "2027-04-21",
+    "isAdmin": false,
+    "userType": "CONTRIBUTOR",
+    "solutions": [],
+    "bookmarkedQuestions": [],
+    "attemptedQuestions": {}
+  },
+  {
     "userId": "20000000-0000-0000-0000-000000000000",
     "username": "contributor",
     "passwordHash": "1216985755",

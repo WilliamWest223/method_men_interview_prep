@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox prefHeight="720.0" prefWidth="1280.0" styleClass="dashboard-root" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.interview_prep_mm.controllers.CreateQuestionController">
+    <children>
+        <HBox alignment="CENTER_LEFT" spacing="12.0" styleClass="dashboard-nav">
+            <children>
+                <Label styleClass="dashboard-nav-user" text="Create Question" />
+                <Region HBox.hgrow="ALWAYS" />
+                <Button onAction="#goToDashboard" styleClass="dashboard-secondary-button" text="Dashboard" />
+                <Button onAction="#goToQuestions" styleClass="dashboard-secondary-button" text="Questions" />
+            </children>
+            <padding>
+                <Insets bottom="14.0" left="32.0" right="32.0" top="14.0" />
+            </padding>
+        </HBox>
+
+        <ScrollPane fitToWidth="true" styleClass="dashboard-scroll" VBox.vgrow="ALWAYS">
+            <content>
+                <VBox spacing="14.0">
+                    <children>
+                        <Label styleClass="dashboard-greeting-title" text="Create a New Question" />
+
+                        <VBox spacing="10.0" styleClass="dashboard-card">
+                            <children>
+                                <Label styleClass="dashboard-card-value" text="Question Details" />
+
+                                <Label styleClass="dashboard-card-title" text="Name *" />
+                                <TextField fx:id="nameField" promptText="Enter question title" />
+
+                                <Label styleClass="dashboard-card-title" text="Description *" />
+                                <TextArea fx:id="descriptionArea" prefRowCount="4" promptText="Describe the question clearly..." wrapText="true" />
+
+                                <HBox spacing="16.0">
+                                    <children>
+                                        <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                                            <children>
+                                                <Label styleClass="dashboard-card-title" text="Question Type *" />
+                                                <ComboBox fx:id="questionTypeBox" maxWidth="Infinity" />
+                                            </children>
+                                        </VBox>
+                                        <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                                            <children>
+                                                <Label styleClass="dashboard-card-title" text="Difficulty *" />
+                                                <ComboBox fx:id="difficultyBox" maxWidth="Infinity" />
+                                            </children>
+                                        </VBox>
+                                        <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                                            <children>
+                                                <Label styleClass="dashboard-card-title" text="Course *" />
+                                                <ComboBox fx:id="courseBox" maxWidth="Infinity" />
+                                            </children>
+                                        </VBox>
+                                        <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                                            <children>
+                                                <Label styleClass="dashboard-card-title" text="Goal Time (min)" />
+                                                <TextField fx:id="goalTimeField" promptText="e.g. 15" />
+                                            </children>
+                                        </VBox>
+                                    </children>
+                                </HBox>
+
+                                <Label styleClass="dashboard-card-title" text="Tags (comma-separated)" />
+                                <TextField fx:id="tagsField" promptText="e.g. arrays, loops, recursion" />
+
+                                <Label styleClass="dashboard-card-title" text="Hints (comma-separated)" />
+                                <TextField fx:id="hintsField" promptText="e.g. Think about base cases, Use a stack" />
+
+                                <Label styleClass="dashboard-card-title" text="Topics (comma-separated)" />
+                                <TextField fx:id="topicsField" promptText="e.g. ALGORITHMS, DATA_STRUCTURES, RECURSION" />
+
+                                <HBox alignment="CENTER_RIGHT">
+                                    <children>
+                                        <Button onAction="#handleCreateQuestion" styleClass="primary-button" text="Create Question" />
+                                    </children>
+                                </HBox>
+                            </children>
+                            <padding>
+                                <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
+                            </padding>
+                        </VBox>
+
+                        <Label fx:id="feedbackLabel" styleClass="dashboard-feedback" text="" />
+                    </children>
+                    <padding>
+                        <Insets bottom="24.0" left="32.0" right="32.0" top="24.0" />
+                    </padding>
+                </VBox>
+            </content>
+        </ScrollPane>
+    </children>
+</VBox>
