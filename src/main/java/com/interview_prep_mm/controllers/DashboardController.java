@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 import com.interview_prep_mm.App;
+import com.interview_prep_mm.model.Contributor;
 import com.interview_prep_mm.model.Facade;
 import com.interview_prep_mm.model.Question;
 import com.interview_prep_mm.model.SearchCriteria;
@@ -69,6 +70,9 @@ public class DashboardController {
     private Label actionFeedbackLabel;
 
     @FXML
+    private Button createQuestionButton;
+
+    @FXML
     private TextField searchField;
 
     private ArrayList<Question> bookmarkedQuestions = new ArrayList<>();
@@ -85,6 +89,11 @@ public class DashboardController {
 
         if (navUsernameLabel != null) {
             navUsernameLabel.setText(username);
+        }
+
+        if (createQuestionButton != null && currentUser instanceof Contributor) {
+            createQuestionButton.setVisible(true);
+            createQuestionButton.setManaged(true);
         }
 
         if (adminNavButton != null) {
@@ -180,6 +189,11 @@ public class DashboardController {
         recentRowOneLabel.setText(rows.size() > 0 ? rows.get(0) : "No activity yet");
         recentRowTwoLabel.setText(rows.size() > 1 ? rows.get(1) : "");
         recentRowThreeLabel.setText(rows.size() > 2 ? rows.get(2) : "");
+    }
+
+    @FXML
+    private void handleCreateQuestionNav() throws IOException {
+        App.setRoot("create-question");
     }
 
     @FXML
