@@ -93,18 +93,6 @@ public class QuestionsController {
         App.setRoot("home");
     }
 
-    // kept for backward compatibility with any FXML that may still reference them
-    @FXML
-    private void goToDashboard() throws IOException {
-        handleDashboardNav();
-    }
-
-    @FXML
-    private void goToHome() throws IOException {
-        Facade.getInstance().shutdown();
-        App.setRoot("home");
-    }
-
     @FXML
     private void handleSearch() {
         String keyword = searchField != null ? searchField.getText().trim() : "";

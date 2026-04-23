@@ -174,7 +174,7 @@ public abstract class User {
 
     public void addBookmark(Question question) {
         if (bookmarkedQuestions == null) bookmarkedQuestions = new ArrayList<>();
-        if (!bookmarkedQuestions.contains(question)) {
+        if (!bookmarkedQuestions.contains(question.getQuestionId())) {
             bookmarkedQuestions.add(question.getQuestionId());
         }
     }
