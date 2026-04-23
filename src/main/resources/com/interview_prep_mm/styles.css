@@ -859,3 +859,297 @@
 .profile-page-root .profile-tab-button-active {
     -fx-text-fill: #00d4aa;
 }
+
+/* ─── ADMIN PANEL VISUAL REFRESH ─── */
+
+.admin-page-root {
+    -fx-background-color: linear-gradient(to bottom, #0b0f1c, #090d17);
+    -fx-background: #0b0f1c;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.admin-page-root .dashboard-nav {
+    -fx-background-color: #121a30;
+    -fx-border-color: transparent transparent #1f2c49 transparent;
+}
+
+.admin-page-root .dashboard-nav-user {
+    -fx-font-size: 20px;
+}
+
+.admin-page-root .dashboard-nav-button-active {
+    -fx-text-fill: #2de4c8;
+    -fx-border-color: transparent transparent #2de4c8 transparent;
+}
+
+.admin-nav-search {
+    -fx-pref-width: 260px;
+    -fx-background-color: #121931;
+    -fx-border-color: #273354;
+}
+
+.admin-ghost-button {
+    -fx-background-color: #1b2641;
+    -fx-border-color: #33436d;
+}
+
+.admin-shell {
+    -fx-alignment: TOP_LEFT;
+    -fx-padding: 0;
+    -fx-background-color: #0d1117;
+    -fx-background-insets: 0;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-effect: null;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.admin-sidebar {
+    -fx-background-color: #121a2f;
+    -fx-border-color: #1f2c49;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-padding: 14;
+    -fx-min-width: 152px;
+    -fx-max-width: 152px;
+}
+
+.admin-sidebar-back {
+    -fx-font-size: 18px;
+    -fx-text-fill: #a8b4cb;
+    -fx-padding: 0 0 4 0;
+}
+
+.admin-sidebar-item {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-text-fill: #8ea0bf;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 8 10;
+}
+
+.admin-sidebar-item:hover {
+    -fx-text-fill: #dbe7ff;
+    -fx-background-color: rgba(255,255,255,0.05);
+    -fx-background-radius: 8;
+}
+
+.admin-sidebar-item-active {
+    -fx-text-fill: #dbe7ff;
+    -fx-background-color: rgba(45,228,200,0.12);
+    -fx-border-color: transparent transparent transparent #2de4c8;
+    -fx-border-width: 0 0 0 3;
+    -fx-background-radius: 8;
+}
+
+.admin-main {
+    -fx-padding: 2 0 0 0;
+    -fx-background-color: #0d1117;
+}
+
+.admin-title {
+    -fx-font-size: 38px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #f7f9ff;
+}
+
+.admin-badge {
+    -fx-background-color: rgba(255, 198, 82, 0.17);
+    -fx-text-fill: #ffcf66;
+    -fx-border-color: rgba(255, 198, 82, 0.45);
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 3 10;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+
+.admin-stat-card {
+    -fx-background-color: linear-gradient(to bottom, #1a2440, #171f36);
+    -fx-border-color: #2b3a62;
+    -fx-padding: 18 18 16 18;
+}
+
+.admin-page-root .dashboard-card-value {
+    -fx-font-size: 32px;
+    -fx-text-fill: #f5f8ff;
+}
+
+.admin-users-card {
+    -fx-min-height: 420px;
+    -fx-padding: 18;
+}
+
+.admin-right-rail {
+    -fx-min-width: 392px;
+    -fx-max-width: 392px;
+}
+
+.admin-rail-card {
+    -fx-background-color: #171f36;
+    -fx-border-color: #2a385e;
+}
+
+.admin-user-row {
+    -fx-padding: 9 12;
+    -fx-background-color: rgba(255,255,255,0.01);
+    -fx-border-color: transparent transparent #223151 transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+.admin-avatar {
+    -fx-min-width: 30px;
+    -fx-min-height: 30px;
+    -fx-max-width: 30px;
+    -fx-max-height: 30px;
+    -fx-alignment: CENTER;
+    -fx-background-radius: 14;
+    -fx-background-color: linear-gradient(to bottom right, #7c5cff, #39c9ff);
+    -fx-font-weight: bold;
+    -fx-text-fill: #f3f7ff;
+    -fx-font-size: 11px;
+}
+
+.admin-row-username {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #ecf3ff;
+}
+
+.admin-row-email {
+    -fx-font-size: 11px;
+    -fx-text-fill: #8798b8;
+}
+
+.admin-pill {
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-padding: 3 8;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+
+.admin-pill-player {
+    -fx-background-color: rgba(70, 214, 197, 0.18);
+    -fx-text-fill: #46f0d2;
+}
+
+.admin-pill-contributor {
+    -fx-background-color: rgba(137, 109, 255, 0.2);
+    -fx-text-fill: #b79fff;
+}
+
+.admin-pill-admin {
+    -fx-background-color: rgba(255, 198, 82, 0.2);
+    -fx-text-fill: #ffd06f;
+}
+
+.admin-status-active {
+    -fx-background-color: rgba(48, 214, 138, 0.2);
+    -fx-text-fill: #53ef9d;
+}
+
+.admin-status-suspended {
+    -fx-background-color: rgba(255, 198, 82, 0.2);
+    -fx-text-fill: #ffcf66;
+}
+
+.admin-status-banned {
+    -fx-background-color: rgba(255, 91, 125, 0.2);
+    -fx-text-fill: #ff7f9f;
+}
+
+.admin-action-button {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 5 10;
+    -fx-background-radius: 7;
+    -fx-border-radius: 7;
+}
+
+.admin-action-positive {
+    -fx-background-color: #1b6f62;
+    -fx-border-color: #2de4c8;
+    -fx-text-fill: #cffff6;
+}
+
+.admin-action-positive:hover {
+    -fx-background-color: #238373;
+}
+
+.admin-action-negative {
+    -fx-background-color: #5a2342;
+    -fx-border-color: #e46898;
+    -fx-text-fill: #ffd8e6;
+}
+
+.admin-action-negative:hover {
+    -fx-background-color: #6e2b51;
+}
+
+.admin-action-neutral {
+    -fx-background-color: #263659;
+    -fx-border-color: #3f5687;
+    -fx-text-fill: #d8e3ff;
+}
+
+.admin-action-neutral:hover {
+    -fx-background-color: #2f4168;
+}
+
+.admin-rail-item {
+    -fx-padding: 10 12;
+    -fx-background-color: #1a2340;
+    -fx-border-color: #2a395e;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+}
+
+.admin-rail-tag {
+    -fx-background-color: rgba(255, 198, 82, 0.22);
+    -fx-text-fill: #ffcf66;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-padding: 2 8;
+    -fx-background-radius: 7;
+}
+
+.admin-rail-title {
+    -fx-text-fill: #eaf0ff;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+}
+
+.admin-rail-sub {
+    -fx-text-fill: #8ea0bf;
+    -fx-font-size: 12px;
+}
+
+.admin-page-root:focused,
+.admin-page-root *:focused {
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+/* Admin uses shared dashboard scroll styles; only remove outline */
+.admin-page-root .dashboard-scroll,
+.admin-page-root .dashboard-scroll:focused,
+.admin-page-root .dashboard-scroll > .viewport,
+.admin-page-root .dashboard-scroll > .corner {
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-border-insets: 0;
+    -fx-background-insets: 0;
+    -fx-background-radius: 0;
+    -fx-border-radius: 0;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}

@@ -14,6 +14,7 @@ import com.interview_prep_mm.model.Question;
 import com.interview_prep_mm.model.User;
 
 import javafx.fxml.FXML;
+import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
@@ -150,14 +151,30 @@ public class AdminPanelController {
         int limit = Math.min(users.size(), 8);
         for (int i = 0; i < limit; i++) {
             User user = users.get(i);
-            HBox row = new HBox(8);
+            HBox row = new HBox(10);
+            row.getStyleClass().add("admin-user-row");
+            row.setAlignment(Pos.CENTER_LEFT);
 
-            Label info = new Label(user.getUsername() + " (" + user.getEmail() + ") | "
-                    + getRoleLabel(user) + " | " + user.getAccountStatus());
-            Button promoteDemoteButton = new Button(user instanceof Contributor ? "Demote" : "Promote");
-            Button suspendButton = new Button("Suspend");
-            Button banButton = new Button("Ban");
-            Button reactivateButton = new Button("Reactivate");
+            Label avatar = new Label(initialsFor(user.getUsername()));
+            avatar.getStyleClass().add("admin-avatar");
+
+            VBox identityBox = new VBox(2);
+            Label username = new Label(user.getUsername());
+            username.getStyleClass().add("admin-row-username");
+            Label email = new Label(user.getEmail());
+            email.getStyleClass().add("admin-row-email");
+            identityBox.getChildren().addAll(username, email);
+
+            Label rolePill = new Label(getRoleLabel(user));
+            rolePill.getStyleClass().addAll("admin-pill", roleClass(user));
+
+            Label statusPill = new Label(statusLabelFor(user));
+            statusPill.getStyleClass().addAll("admin-pill", statusClass(user));
+
+            Button promoteDemoteButton = createActionButton(user instanceof Contributor ? "Demote" : "Promote");
+            Button suspendButton = createActionButton("Suspend");
+            Button banButton = createActionButton(user.getAccountStatus() == AccountStatus.BANNED ? "Unban" : "Ban");
+            Button reactivateButton = createActionButton("Reactivate");
 
             boolean isSelf = currentUser != null && currentUser.getUserId().equals(user.getUserId());
             if (isSelf) {
@@ -177,12 +194,16 @@ public class AdminPanelController {
                 }
             });
             banButton.setOnAction(event -> {
-                if (Facade.getInstance().banUser(user)) {
+                boolean wasBanned = user.getAccountStatus() == AccountStatus.BANNED;
+                boolean success = wasBanned
+                        ? Facade.getInstance().reactivateUser(user)
+                        : Facade.getInstance().banUser(user);
+                if (success) {
                     Facade.getInstance().saveAll();
                     refreshAllData();
-                    setFeedback("Banned " + user.getUsername() + ".");
+                    setFeedback((wasBanned ? "Unbanned " : "Banned ") + user.getUsername() + ".");
                 } else {
-                    setFeedback("Unable to ban " + user.getUsername() + ".");
+                    setFeedback("Unable to update status for " + user.getUsername() + ".");
                 }
             });
             reactivateButton.setOnAction(event -> {
@@ -197,7 +218,12 @@ public class AdminPanelController {
 
             Region spacer = new Region();
             HBox.setHgrow(spacer, javafx.scene.layout.Priority.ALWAYS);
-            row.getChildren().addAll(info, spacer, promoteDemoteButton, suspendButton, banButton, reactivateButton);
+
+            HBox actions = new HBox(6, promoteDemoteButton, suspendButton, banButton, reactivateButton);
+            actions.setAlignment(Pos.CENTER_RIGHT);
+            actions.getStyleClass().add("admin-actions-row");
+
+            row.getChildren().addAll(avatar, identityBox, rolePill, statusPill, spacer, actions);
             userListContainer.getChildren().add(row);
         }
     }
@@ -239,10 +265,20 @@ public class AdminPanelController {
 
         for (ReportItem report : reportItems) {
             HBox row = new HBox(8);
-            Label content = new Label(report.content + " (reported by " + report.reportedBy + ")");
-            Button removeButton = new Button("Remove");
-            Button dismissButton = new Button("Dismiss");
-            Button viewButton = new Button("View");
+            row.getStyleClass().add("admin-rail-item");
+
+            VBox reportBody = new VBox(4);
+            Label reportType = new Label(report.content.toLowerCase().contains("comment") ? "Comment" : "Question");
+            reportType.getStyleClass().add("admin-rail-tag");
+            Label content = new Label("\"" + report.content + "\"");
+            content.getStyleClass().add("admin-rail-title");
+            Label by = new Label("Reported by " + report.reportedBy);
+            by.getStyleClass().add("admin-rail-sub");
+            reportBody.getChildren().addAll(reportType, content, by);
+
+            Button removeButton = createActionButton("Remove");
+            Button dismissButton = createActionButton("Dismiss");
+            Button viewButton = createActionButton("View");
 
             removeButton.setOnAction(event -> {
                 reportItems.remove(report);
@@ -258,7 +294,8 @@ public class AdminPanelController {
 
             Region spacer = new Region();
             HBox.setHgrow(spacer, javafx.scene.layout.Priority.ALWAYS);
-            row.getChildren().addAll(content, spacer, removeButton, dismissButton, viewButton);
+            HBox actions = new HBox(6, removeButton, dismissButton, viewButton);
+            row.getChildren().addAll(reportBody, spacer, actions);
             reportsContainer.getChildren().add(row);
         }
     }
@@ -281,9 +318,17 @@ public class AdminPanelController {
         for (int i = 0; i < limit; i++) {
             User candidate = candidates.get(i);
             HBox row = new HBox(8);
-            Label info = new Label(candidate.getUsername() + " - " + candidate.getEmail());
-            Button approveButton = new Button("Approve");
-            Button denyButton = new Button("Deny");
+            row.getStyleClass().add("admin-rail-item");
+
+            VBox infoBox = new VBox(3);
+            Label info = new Label(candidate.getUsername());
+            info.getStyleClass().add("admin-rail-title");
+            Label subInfo = new Label(candidate.getEmail());
+            subInfo.getStyleClass().add("admin-rail-sub");
+            infoBox.getChildren().addAll(info, subInfo);
+
+            Button approveButton = createActionButton("Approve");
+            Button denyButton = createActionButton("Deny");
 
             approveButton.setOnAction(event -> {
                 boolean promoted = Facade.getInstance().promoteUser((Player) candidate, new File("pending_resume.pdf"),
@@ -304,9 +349,59 @@ public class AdminPanelController {
 
             Region spacer = new Region();
             HBox.setHgrow(spacer, javafx.scene.layout.Priority.ALWAYS);
-            row.getChildren().addAll(info, spacer, approveButton, denyButton);
+            HBox actions = new HBox(6, approveButton, denyButton);
+            row.getChildren().addAll(infoBox, spacer, actions);
             contributorAppsContainer.getChildren().add(row);
         }
+    }
+
+    private Button createActionButton(String label) {
+        Button button = new Button(label);
+        button.getStyleClass().add("admin-action-button");
+        String lower = label.toLowerCase();
+        if (lower.contains("approve") || lower.contains("promote") || lower.contains("reactivate")
+                || lower.contains("unban")) {
+            button.getStyleClass().add("admin-action-positive");
+        } else if (lower.contains("suspend") || lower.contains("ban") || lower.contains("deny")
+                || lower.contains("remove") || lower.contains("demote")) {
+            button.getStyleClass().add("admin-action-negative");
+        } else {
+            button.getStyleClass().add("admin-action-neutral");
+        }
+        return button;
+    }
+
+    private String roleClass(User user) {
+        if (user.isAdmin()) {
+            return "admin-pill-admin";
+        }
+        if (user instanceof Contributor) {
+            return "admin-pill-contributor";
+        }
+        return "admin-pill-player";
+    }
+
+    private String statusClass(User user) {
+        if (user.getAccountStatus() == AccountStatus.BANNED) {
+            return "admin-status-banned";
+        }
+        if (user.getAccountStatus() == AccountStatus.SUSPENDED) {
+            return "admin-status-suspended";
+        }
+        return "admin-status-active";
+    }
+
+    private String statusLabelFor(User user) {
+        String value = user.getAccountStatus() != null ? user.getAccountStatus().toString() : "ACTIVE";
+        String lower = value.toLowerCase();
+        return Character.toUpperCase(lower.charAt(0)) + lower.substring(1);
+    }
+
+    private String initialsFor(String value) {
+        if (value == null || value.isBlank()) {
+            return "?";
+        }
+        return String.valueOf(Character.toUpperCase(value.charAt(0)));
     }
 
     private String getRoleLabel(User user) {
