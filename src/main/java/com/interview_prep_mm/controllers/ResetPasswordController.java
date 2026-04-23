@@ -3,34 +3,66 @@ package com.interview_prep_mm.controllers;
 import java.io.IOException;
 
 import com.interview_prep_mm.App;
+import com.interview_prep_mm.model.Facade;
+import com.interview_prep_mm.model.User;
+import com.interview_prep_mm.model.UserList;
 
 import javafx.fxml.FXML;
+import javafx.scene.control.Label;
+import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 
 public class ResetPasswordController {
 
     @FXML
-    private TextField emailField;
+    private TextField usernameField;
+
+    @FXML
+    private PasswordField newPasswordField;
+
+    @FXML
+    private Label feedbackLabel;
 
     @FXML
     private void initialize() {
-        // Screen setup if needed later
+        Facade.getInstance().initialize();
     }
 
     @FXML
     private void handleSendResetLink() {
-        String email = emailField.getText();
+        String username = usernameField != null ? usernameField.getText() : null;
+        String newPassword = newPasswordField != null ? newPasswordField.getText() : null;
 
-        if (email == null || email.trim().isEmpty()) {
-            System.out.println("Please enter an email address.");
+        if (username == null || username.trim().isEmpty()) {
+            setFeedback("Please enter a username.");
+            return;
+        }
+        if (newPassword == null || newPassword.isEmpty()) {
+            setFeedback("Please enter a new password.");
             return;
         }
 
-        System.out.println("Reset link requested for: " + email);
+        User user = UserList.getInstance().findUserByUsername(username.trim());
+        if (user == null) {
+            setFeedback("No account found for that username.");
+            return;
+        }
+
+        user.setPasswordHash(String.valueOf(newPassword.hashCode()));
+        Facade.getInstance().saveAll();
+        setFeedback("Password reset successful. You may now sign in.");
     }
 
     @FXML
     private void handleSignIn() throws IOException {
         App.setRoot("home");
+    }
+
+    private void setFeedback(String message) {
+        if (feedbackLabel != null) {
+            feedbackLabel.setText(message);
+        } else {
+            System.out.println(message);
+        }
     }
 }

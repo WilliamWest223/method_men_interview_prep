@@ -164,8 +164,7 @@ public class QuestionList {
         if (questions.isEmpty()) return null;
         Random seeded = new Random(LocalDate.now().toEpochDay());
         Question daily = questions.get(seeded.nextInt(questions.size()));
-        for (Question q : questions) q.setDailyQuestion(false);
-        daily.setDailyQuestion(true);
+        // Read-only: do not mutate any question's daily flag here.
         return daily;
     }
 

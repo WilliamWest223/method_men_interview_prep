@@ -151,7 +151,12 @@ public class QuestionDetailController {
 
     @FXML
     private void handleDashboardNav() throws IOException {
-        App.setRoot("dashboard");
+        com.interview_prep_mm.model.User currentUser = Facade.getInstance().getCurrentUser();
+        if (currentUser != null && currentUser.isAdmin()) {
+            App.setRoot("admin-panel");
+        } else {
+            App.setRoot("dashboard");
+        }
     }
 
     @FXML
@@ -168,16 +173,6 @@ public class QuestionDetailController {
     private void handleLogout() throws IOException {
         Facade.getInstance().logout();
         App.setRoot("home");
-    }
-
-    @FXML
-    private void goBackToQuestions() throws IOException {
-        App.setRoot("questions");
-    }
-
-    @FXML
-    private void goToDashboard() throws IOException {
-        App.setRoot("dashboard");
     }
 
     @FXML
