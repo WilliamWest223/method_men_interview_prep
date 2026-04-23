@@ -18,16 +18,11 @@ import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
-import javafx.scene.control.Tooltip;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
-import javafx.scene.control.TextArea;
-import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
-import javafx.geometry.Pos;
 
 public class AdminPanelController {
 
@@ -312,12 +307,12 @@ public class AdminPanelController {
 
     private void renderContributorApplications() {
         contributorAppsContainer.getChildren().clear();
-        ArrayList<User> candidates = new ArrayList<>();
+        ArrayList<Player> candidates = new ArrayList<>();
         for (User user : userPool) {
             if (user instanceof Player player
                     && user.getAccountStatus() == AccountStatus.ACTIVE
                     && player.hasPendingContributorApplication()) {
-                candidates.add(user);
+                candidates.add(player);
             }
         }
 
@@ -328,7 +323,7 @@ public class AdminPanelController {
 
         int limit = Math.min(candidates.size(), 4);
         for (int i = 0; i < limit; i++) {
-            User candidate = candidates.get(i);
+            Player candidate = candidates.get(i);
             HBox row = new HBox(8);
             row.getStyleClass().add("admin-rail-item");
 
@@ -341,6 +336,7 @@ public class AdminPanelController {
 
             Button approveButton = createActionButton("Approve");
             Button denyButton = createActionButton("Deny");
+            Button viewButton = createActionButton("View");
 
             approveButton.setOnAction(event -> {
                 boolean promoted = Facade.getInstance().promoteUser(
@@ -366,10 +362,23 @@ public class AdminPanelController {
 
             Region spacer = new Region();
             HBox.setHgrow(spacer, javafx.scene.layout.Priority.ALWAYS);
-            HBox actions = new HBox(6, approveButton, denyButton);
+            HBox actions = new HBox(6, approveButton, denyButton, viewButton);
             row.getChildren().addAll(infoBox, spacer, actions);
             contributorAppsContainer.getChildren().add(row);
         }
+    }
+
+    private void showApplicationFile(Player candidate) {
+        String path = candidate.getContributorApplicationFilePath();
+        if (path == null || path.isBlank()) {
+            setFeedback("No application file attached for " + candidate.getUsername() + ".");
+            return;
+        }
+        Alert alert = new Alert(AlertType.INFORMATION);
+        alert.setTitle("Contributor Application File");
+        alert.setHeaderText("Application file for " + candidate.getUsername());
+        alert.setContentText(path);
+        alert.showAndWait();
     }
 
     private Button createActionButton(String label) {
