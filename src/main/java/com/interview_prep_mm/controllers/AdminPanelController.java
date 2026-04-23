@@ -17,9 +17,16 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
+import javafx.scene.control.Tooltip;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Alert.AlertType;
+import javafx.scene.control.TextArea;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
+import javafx.geometry.Pos;
 
 public class AdminPanelController {
 
@@ -131,7 +138,10 @@ public class AdminPanelController {
 
         int count = 0;
         for (User user : userPool) {
-            if (user instanceof Player && !user.isAdmin() && user.getAccountStatus() == AccountStatus.ACTIVE) {
+            if (user instanceof Player player
+                    && !user.isAdmin()
+                    && user.getAccountStatus() == AccountStatus.ACTIVE
+                    && player.hasPendingContributorApplication()) {
                 count++;
             }
         }
@@ -267,7 +277,9 @@ public class AdminPanelController {
         contributorAppsContainer.getChildren().clear();
         ArrayList<User> candidates = new ArrayList<>();
         for (User user : userPool) {
-            if (user instanceof Player && user.getAccountStatus() == AccountStatus.ACTIVE) {
+            if (user instanceof Player player
+                    && user.getAccountStatus() == AccountStatus.ACTIVE
+                    && player.hasPendingContributorApplication()) {
                 candidates.add(user);
             }
         }
@@ -279,15 +291,52 @@ public class AdminPanelController {
 
         int limit = Math.min(candidates.size(), 4);
         for (int i = 0; i < limit; i++) {
-            User candidate = candidates.get(i);
-            HBox row = new HBox(8);
-            Label info = new Label(candidate.getUsername() + " - " + candidate.getEmail());
+            Player candidate = (Player) candidates.get(i);
+            VBox row = new VBox(10);
+            row.getStyleClass().add("admin-contributor-app-row");
+            String statement = candidate.getContributorApplicationStatement();
+            String filePath = candidate.getContributorApplicationFilePath();
+            String trimmedStatement = statement == null ? "" : statement.trim();
+            String preview = trimmedStatement.length() > 120
+                    ? trimmedStatement.substring(0, 120) + "..."
+                    : trimmedStatement;
+            String filePreview = toFilePreview(filePath);
+
+            VBox details = new VBox(4);
+
+            Label identityLabel = new Label(candidate.getUsername() + " (" + candidate.getEmail() + ")");
+            identityLabel.getStyleClass().add("admin-contributor-app-title");
+
+            Label statementLabel = new Label("Statement: " + preview);
+            statementLabel.setWrapText(true);
+            statementLabel.getStyleClass().add("admin-contributor-app-text");
+
+            Label fileLabel = new Label("File: " + filePreview);
+            fileLabel.setWrapText(true);
+            fileLabel.getStyleClass().add("admin-contributor-app-file");
+            if (filePath != null && !filePath.isBlank()) {
+                fileLabel.setTooltip(new Tooltip(filePath));
+            }
+
+            details.getChildren().addAll(identityLabel, statementLabel, fileLabel);
+
+            HBox actions = new HBox(8);
+            actions.setAlignment(Pos.CENTER_RIGHT);
+            Button viewButton = new Button("View File");
             Button approveButton = new Button("Approve");
             Button denyButton = new Button("Deny");
+            viewButton.getStyleClass().add("dashboard-secondary-button");
+            approveButton.getStyleClass().add("dashboard-secondary-button");
+            denyButton.getStyleClass().add("dashboard-secondary-button");
+            viewButton.getStyleClass().add("admin-contributor-action");
+            approveButton.getStyleClass().add("admin-contributor-action");
+            denyButton.getStyleClass().add("admin-contributor-action");
 
             approveButton.setOnAction(event -> {
-                boolean promoted = Facade.getInstance().promoteUser((Player) candidate, new File("pending_resume.pdf"),
-                        "Computer Science");
+                boolean promoted = Facade.getInstance().promoteUser(
+                        candidate,
+                        new File(candidate.getContributorApplicationFilePath()),
+                        "Application review approved by admin");
                 if (promoted) {
                     Facade.getInstance().saveAll();
                     refreshAllData();
@@ -298,15 +347,73 @@ public class AdminPanelController {
             });
 
             denyButton.setOnAction(event -> {
+                candidate.clearContributorApplication();
+                Facade.getInstance().saveAll();
                 refreshAllData();
                 setFeedback("Denied contributor application for " + candidate.getUsername() + ".");
             });
+            viewButton.setOnAction(event -> showApplicationFile(candidate));
 
-            Region spacer = new Region();
-            HBox.setHgrow(spacer, javafx.scene.layout.Priority.ALWAYS);
-            row.getChildren().addAll(info, spacer, approveButton, denyButton);
+            actions.getChildren().addAll(viewButton, approveButton, denyButton);
+            row.getChildren().addAll(details, actions);
             contributorAppsContainer.getChildren().add(row);
         }
+    }
+
+    private String toFilePreview(String filePath) {
+        if (filePath == null || filePath.isBlank()) {
+            return "No file provided";
+        }
+        try {
+            File file = new File(filePath);
+            String name = file.getName();
+            if (name == null || name.isBlank()) {
+                return filePath;
+            }
+            return name;
+        } catch (Exception e) {
+            return filePath;
+        }
+    }
+
+    private void showApplicationFile(Player candidate) {
+        if (candidate == null || candidate.getContributorApplicationFilePath() == null
+                || candidate.getContributorApplicationFilePath().isBlank()) {
+            setFeedback("No file attached for this application.");
+            return;
+        }
+
+        File file = new File(candidate.getContributorApplicationFilePath());
+        if (!file.exists() || file.isDirectory()) {
+            setFeedback("Submitted file no longer exists on disk.");
+            return;
+        }
+
+        String fileName = file.getName().toLowerCase();
+        if (fileName.endsWith(".png") || fileName.endsWith(".jpg") || fileName.endsWith(".jpeg")
+                || fileName.endsWith(".gif") || fileName.endsWith(".webp")) {
+            Alert imageAlert = new Alert(AlertType.INFORMATION);
+            imageAlert.setTitle("Application File Preview");
+            imageAlert.setHeaderText(candidate.getUsername() + " - " + file.getName());
+
+            ImageView imageView = new ImageView(new Image(file.toURI().toString(), true));
+            imageView.setPreserveRatio(true);
+            imageView.setFitWidth(520);
+            imageView.setFitHeight(360);
+            imageAlert.getDialogPane().setContent(imageView);
+            imageAlert.showAndWait();
+            return;
+        }
+
+        Alert fileAlert = new Alert(AlertType.INFORMATION);
+        fileAlert.setTitle("Application File Details");
+        fileAlert.setHeaderText(candidate.getUsername() + " - " + file.getName());
+        TextArea fileDetails = new TextArea(file.getAbsolutePath());
+        fileDetails.setEditable(false);
+        fileDetails.setWrapText(true);
+        fileDetails.setPrefRowCount(4);
+        fileAlert.getDialogPane().setContent(fileDetails);
+        fileAlert.showAndWait();
     }
 
     private String getRoleLabel(User user) {

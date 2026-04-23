@@ -114,6 +114,12 @@ public class DataLoader extends DataConstants {
 
                 user.setBookmarkedQuestions(bookmarkedQuestionIds);
                 user.setAttemptedQuestions(attemptedQuestions);
+                if (user instanceof Player player) {
+                    player.setContributorApplicationStatement(
+                            (String) userJSON.get(USER_CONTRIBUTOR_APPLICATION_STATEMENT));
+                    player.setContributorApplicationFilePath(
+                            (String) userJSON.get(USER_CONTRIBUTOR_APPLICATION_FILE_PATH));
+                }
                 users.add(user);
             }
 
