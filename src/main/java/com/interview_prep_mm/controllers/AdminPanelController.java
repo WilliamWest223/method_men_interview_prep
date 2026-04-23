@@ -18,9 +18,16 @@ import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
+import javafx.scene.control.Tooltip;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Alert.AlertType;
+import javafx.scene.control.TextArea;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
+import javafx.geometry.Pos;
 
 public class AdminPanelController {
 
@@ -132,7 +139,10 @@ public class AdminPanelController {
 
         int count = 0;
         for (User user : userPool) {
-            if (user instanceof Player && !user.isAdmin() && user.getAccountStatus() == AccountStatus.ACTIVE) {
+            if (user instanceof Player player
+                    && !user.isAdmin()
+                    && user.getAccountStatus() == AccountStatus.ACTIVE
+                    && player.hasPendingContributorApplication()) {
                 count++;
             }
         }
@@ -304,7 +314,9 @@ public class AdminPanelController {
         contributorAppsContainer.getChildren().clear();
         ArrayList<User> candidates = new ArrayList<>();
         for (User user : userPool) {
-            if (user instanceof Player && user.getAccountStatus() == AccountStatus.ACTIVE) {
+            if (user instanceof Player player
+                    && user.getAccountStatus() == AccountStatus.ACTIVE
+                    && player.hasPendingContributorApplication()) {
                 candidates.add(user);
             }
         }
@@ -331,8 +343,10 @@ public class AdminPanelController {
             Button denyButton = createActionButton("Deny");
 
             approveButton.setOnAction(event -> {
-                boolean promoted = Facade.getInstance().promoteUser((Player) candidate, new File("pending_resume.pdf"),
-                        "Computer Science");
+                boolean promoted = Facade.getInstance().promoteUser(
+                        candidate,
+                        new File(candidate.getContributorApplicationFilePath()),
+                        "Application review approved by admin");
                 if (promoted) {
                     Facade.getInstance().saveAll();
                     refreshAllData();
@@ -343,9 +357,12 @@ public class AdminPanelController {
             });
 
             denyButton.setOnAction(event -> {
+                candidate.clearContributorApplication();
+                Facade.getInstance().saveAll();
                 refreshAllData();
                 setFeedback("Denied contributor application for " + candidate.getUsername() + ".");
             });
+            viewButton.setOnAction(event -> showApplicationFile(candidate));
 
             Region spacer = new Region();
             HBox.setHgrow(spacer, javafx.scene.layout.Priority.ALWAYS);

@@ -109,6 +109,10 @@ public class DataWriter extends DataConstants {
             attemptedJSON.putAll(user.getAttemptedQuestions());
         }
         userJSON.put(USER_ATTEMPTED_QUESTIONS, attemptedJSON);
+        if (user instanceof Player player) {
+            userJSON.put(USER_CONTRIBUTOR_APPLICATION_STATEMENT, player.getContributorApplicationStatement());
+            userJSON.put(USER_CONTRIBUTOR_APPLICATION_FILE_PATH, player.getContributorApplicationFilePath());
+        }
 
         return userJSON;
     }
