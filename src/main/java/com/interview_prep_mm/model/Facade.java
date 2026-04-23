@@ -321,87 +321,52 @@ public class Facade {
     // --- Admin actions — gated on User.isAdmin() ---
 
     public boolean promoteUser(Player player, java.io.File resume, String degree) {
-        if (!isLoggedIn() || !currentUser.isAdmin()) {
+        if (userList == null) {
             return false;
         }
-        if (!(currentUser instanceof Contributor)) {
-            return false;
-        }
-        Contributor admin = (Contributor) currentUser;
-        Contributor promoted = admin.promoteUser(resume, degree, player);
-        if (promoted != null) {
-            userList.updateUser(promoted);
-            return true;
-        }
-        return false;
+        return userList.promoteUser(currentUser, player, resume, degree);
     }
 
     public boolean demoteUser(Contributor contributor) {
-        if (!isLoggedIn() || !currentUser.isAdmin()) {
+        if (userList == null) {
             return false;
         }
-        // Replace the Contributor with a plain Player in UserList
-        Player demoted = new Player(contributor.getUserId(), contributor.getUsername(),
-                contributor.getPasswordHash(), contributor.getEmail(),
-                contributor.getDateOfBirth(), contributor.getAccountStatus(),
-                contributor.getCreatedAt(), contributor.getCurrentStreak(),
-                contributor.getLongestStreak(), contributor.getLastActivityDate(),
-                contributor.getQuestionsPerDay(), contributor.getCurrentProgress(),
-                contributor.getGoalDate(), contributor.getAttemptedQuestions(),
-                contributor.getSolutions(), contributor.getBookmarkedQuestions());
-        userList.updateUser(demoted);
-        return true;
+        return userList.demoteUser(currentUser, contributor);
     }
 
     public boolean suspendUser(User user) {
-        if (!isLoggedIn() || !currentUser.isAdmin() || user == null) {
+        if (userList == null) {
             return false;
         }
-        user.setAccountStatus(AccountStatus.SUSPENDED);
-        return true;
+        return userList.suspendUser(currentUser, user);
     }
 
     public boolean banUser(User user) {
-        if (!isLoggedIn() || !currentUser.isAdmin() || user == null) {
+        if (userList == null) {
             return false;
         }
-        user.setAccountStatus(AccountStatus.BANNED);
-        return true;
+        return userList.banUser(currentUser, user);
     }
 
     public boolean reactivateUser(User user) {
-        if (!isLoggedIn() || !currentUser.isAdmin() || user == null) {
+        if (userList == null) {
             return false;
         }
-        user.setAccountStatus(AccountStatus.ACTIVE);
-        return true;
+        return userList.reactivateUser(currentUser, user);
     }
 
     public boolean grantAdmin(User user) {
-        if (!isLoggedIn() || !currentUser.isAdmin() || user == null) {
+        if (userList == null) {
             return false;
         }
-        // Prevent granting admin to yourself (redundant) or to banned users
-        if (user.getUserId().equals(currentUser.getUserId())) {
-            return false;
-        }
-        if (user.getAccountStatus() == AccountStatus.BANNED) {
-            return false;
-        }
-        user.setAdmin(true);
-        return true;
+        return userList.grantAdmin(currentUser, user);
     }
 
     public boolean revokeAdmin(User user) {
-        if (!isLoggedIn() || !currentUser.isAdmin() || user == null) {
+        if (userList == null) {
             return false;
         }
-        // Prevent revoking your own admin privileges
-        if (user.getUserId().equals(currentUser.getUserId())) {
-            return false;
-        }
-        user.setAdmin(false);
-        return true;
+        return userList.revokeAdmin(currentUser, user);
     }
 
     // --- Registration ---
