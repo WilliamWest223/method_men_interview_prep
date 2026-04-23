@@ -859,3 +859,68 @@
 .profile-page-root .profile-tab-button-active {
     -fx-text-fill: #00d4aa;
 }
+
+/* QUESTIONS PAGE */
+
+.question-card {
+    -fx-background-color: #161f34;
+    -fx-background-radius: 16;
+    -fx-border-color: #273249;
+    -fx-border-radius: 16;
+    -fx-padding: 18;
+    -fx-spacing: 10;
+}
+
+.question-card:hover {
+    -fx-background-color: #1b2740;
+    -fx-border-color: #3a4d70;
+}
+
+.question-card-title {
+    -fx-text-fill: #f0f6fc;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+.question-card-description {
+    -fx-text-fill: #aeb9c9;
+    -fx-font-size: 13px;
+    -fx-line-spacing: 2px;
+}
+
+.question-meta {
+    -fx-text-fill: #8fa2bc;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.question-tag {
+    -fx-background-color: #202d48;
+    -fx-text-fill: #9eb0cb;
+    -fx-background-radius: 999;
+    -fx-padding: 6 10;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+
+.question-badge {
+    -fx-padding: 6 12;
+    -fx-background-radius: 999;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+
+.question-badge-easy {
+    -fx-background-color: #183f3a;
+    -fx-text-fill: #58f0c8;
+}
+
+.question-badge-medium {
+    -fx-background-color: #4b3417;
+    -fx-text-fill: #ffcc75;
+}
+
+.question-badge-hard {
+    -fx-background-color: #4a1f26;
+    -fx-text-fill: #ff8e8e;
+}
