@@ -11,6 +11,8 @@ import java.util.UUID;
  * @author Will West
  */
 public class Player extends User {
+    private String contributorApplicationStatement;
+    private String contributorApplicationFilePath;
 
     public Player(String userId, String username, String passwordHash, String email,
             LocalDate dateOfBirth, AccountStatus status, LocalDate createdAt,
@@ -21,6 +23,8 @@ public class Player extends User {
         super(userId, username, passwordHash, email, dateOfBirth, status, createdAt,
                 currentStreak, longestStreak, lastActivityDate, questionsPerDay, currentProgress,
                 goalDate, attemptedQuestions, solutions, bookmarkedQuestions);
+        this.contributorApplicationStatement = null;
+        this.contributorApplicationFilePath = null;
     }
 
     public Player(String userId, String username, String passwordHash, String email,
@@ -31,6 +35,8 @@ public class Player extends User {
         super(userId, username, passwordHash, email, dateOfBirth, status, createdAt,
                 currentStreak, longestStreak, lastActivityDate, questionsPerDay, currentProgress,
                 goalDate, isAdmin, solutions);
+        this.contributorApplicationStatement = null;
+        this.contributorApplicationFilePath = null;
     }
 
     public Player(String username, String password, String email, LocalDate dateOfBirth) {
@@ -39,5 +45,33 @@ public class Player extends User {
                 email, dateOfBirth, AccountStatus.ACTIVE, LocalDate.now(),
                 0, 0, null, 0, 0, null,
                 new HashMap<>(), new ArrayList<>(), new ArrayList<>());
+        this.contributorApplicationStatement = null;
+        this.contributorApplicationFilePath = null;
+    }
+
+    public String getContributorApplicationStatement() {
+        return contributorApplicationStatement;
+    }
+
+    public void setContributorApplicationStatement(String contributorApplicationStatement) {
+        this.contributorApplicationStatement = contributorApplicationStatement;
+    }
+
+    public String getContributorApplicationFilePath() {
+        return contributorApplicationFilePath;
+    }
+
+    public void setContributorApplicationFilePath(String contributorApplicationFilePath) {
+        this.contributorApplicationFilePath = contributorApplicationFilePath;
+    }
+
+    public boolean hasPendingContributorApplication() {
+        return contributorApplicationStatement != null && !contributorApplicationStatement.isBlank()
+                && contributorApplicationFilePath != null && !contributorApplicationFilePath.isBlank();
+    }
+
+    public void clearContributorApplication() {
+        contributorApplicationStatement = null;
+        contributorApplicationFilePath = null;
     }
 }

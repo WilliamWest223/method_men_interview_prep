@@ -412,6 +412,34 @@
     -fx-font-weight: bold;
 }
 
+.admin-contributor-app-row {
+    -fx-background-color: #121b2d;
+    -fx-border-color: #25314a;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-padding: 12 14;
+}
+
+.admin-contributor-app-title {
+    -fx-text-fill: #f0f6fc;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+.admin-contributor-app-text {
+    -fx-text-fill: #c9d1d9;
+    -fx-font-size: 12px;
+}
+
+.admin-contributor-app-file {
+    -fx-text-fill: #8b97aa;
+    -fx-font-size: 11px;
+}
+
+.admin-contributor-action {
+    -fx-min-width: 88px;
+}
+
 /* ─── PROFILE PAGE  ─ */
 
 /* Top nav — brand stack next to Method Men */
