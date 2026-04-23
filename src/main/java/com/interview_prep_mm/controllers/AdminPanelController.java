@@ -298,13 +298,8 @@ public class AdminPanelController {
             });
 
             denyButton.setOnAction(event -> {
-                if (Facade.getInstance().suspendUser(candidate)) {
-                    Facade.getInstance().saveAll();
-                    refreshAllData();
-                    setFeedback("Denied application and suspended " + candidate.getUsername() + ".");
-                } else {
-                    setFeedback("Unable to deny " + candidate.getUsername() + ".");
-                }
+                refreshAllData();
+                setFeedback("Denied contributor application for " + candidate.getUsername() + ".");
             });
 
             Region spacer = new Region();
@@ -325,11 +320,7 @@ public class AdminPanelController {
     }
 
     private void seedReports() {
-        if (!reportItems.isEmpty()) {
-            return;
-        }
-        reportItems.add(new ReportItem("Irrelevant meme question", "jhen"));
-        reportItems.add(new ReportItem("Spam content in comment", "phoenix_t"));
+        // intentionally left empty — real report data will be loaded from Facade once reporting is implemented
     }
 
     private void setFeedback(String message) {

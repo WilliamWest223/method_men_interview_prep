@@ -8,7 +8,8 @@
 <VBox prefHeight="720.0" prefWidth="1280.0" spacing="16.0" styleClass="dashboard-root" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.interview_prep_mm.controllers.ContributorApplicationController">
     <children>
         <Label styleClass="profile-section-title" text="Become a Contributor" />
-        <Label styleClass="dashboard-card-title" text="Contributor application will be completed here. For now, use this placeholder screen." wrapText="true" />
+        <Label styleClass="dashboard-card-title" text="Submit your contributor application below. An admin will review your request." wrapText="true" />
+        <Button onAction="#handleSubmitApplication" styleClass="primary-button" text="Submit Application" />
         <Button onAction="#handleBackToProfile" styleClass="dashboard-secondary-button" text="Back to Profile" />
     </children>
     <padding>

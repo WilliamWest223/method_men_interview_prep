@@ -102,7 +102,7 @@ public class DataLoader extends DataConstants {
                 }
 
                 User user;
-                if ("CONTRIBUTOR".equals(userType)) {
+                if ("CONTRIBUTOR".equalsIgnoreCase(userType) || "ADMIN".equalsIgnoreCase(userType)) {
                     user = new Contributor(userId, username, passwordHash, email, dateOfBirth,
                             status, createdAt, currentStreak, longestStreak, lastActivityDate,
                             questionsPerDay, currentProgress, goalDate, isAdmin, solutions);
@@ -300,6 +300,21 @@ public class DataLoader extends DataConstants {
                 }
 
                 questions.add(q);
+            }
+
+            // Rehydrate each Contributor's createdQuestions list so "My Questions" shows
+            // the questions they authored after a restart.
+            for (Question q : questions) {
+                if (q.getAuthor() instanceof Contributor authorContrib) {
+                    ArrayList<String> created = authorContrib.getCreatedQuestions();
+                    if (created == null) {
+                        created = new ArrayList<>();
+                        authorContrib.setCreatedQuestions(created);
+                    }
+                    if (!created.contains(q.getQuestionId())) {
+                        created.add(q.getQuestionId());
+                    }
+                }
             }
 
             return questions;

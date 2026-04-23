@@ -109,7 +109,7 @@ public class Comment implements Votable {
     @Override
     public String toString() {
         return "Comment{"
-                + ", author=" + author.getUsername()
+                + ", author=" + (author != null ? author.getUsername() : "unknown")
                 + ", content='" + content + '\''
                 + ", createdAt=" + createdAt
                 + ", score=" + getVoteScore()
