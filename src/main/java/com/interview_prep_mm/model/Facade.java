@@ -55,6 +55,10 @@ public class Facade {
         }
         User user = userList.findUserByUsername(username);
         if (user != null && user.verifyPassword(password)) {
+            // Block suspended/banned accounts from logging in
+            if (user.getAccountStatus() != AccountStatus.ACTIVE) {
+                return null;
+            }
             currentUser = user;
             return user;
         }
@@ -266,7 +270,7 @@ public class Facade {
         return questionList.getQuestionsCreatedByUser(user);
     }
 
-    // Contributor-specific actions — still require instanceof Contributor
+    // Contributor-specific actions — allow admins (who may be stored as Contributor or Player)
     public Question createQuestion(String name, String description, QuestionType type,
             ArrayList<String> tags, ArrayList<String> hints,
             Difficulty difficulty, int goalTime,
@@ -324,11 +328,13 @@ public class Facade {
         if (!isLoggedIn() || !currentUser.isAdmin()) {
             return false;
         }
-        if (!(currentUser instanceof Contributor)) {
-            return false;
+        Contributor promoted;
+        if (currentUser instanceof Contributor admin) {
+            promoted = admin.promoteUser(resume, degree, player);
+        } else {
+            // Admin stored as Player — create the Contributor directly
+            promoted = new Contributor(player, "APPROVED", resume, degree);
         }
-        Contributor admin = (Contributor) currentUser;
-        Contributor promoted = admin.promoteUser(resume, degree, player);
         if (promoted != null) {
             userList.updateUser(promoted);
             return true;

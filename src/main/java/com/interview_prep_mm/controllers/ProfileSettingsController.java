@@ -18,6 +18,10 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ProgressBar;
 import javafx.scene.control.TextField;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Alert.AlertType;
+import javafx.scene.control.ButtonType;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 
 public class ProfileSettingsController {
@@ -64,6 +68,7 @@ public class ProfileSettingsController {
     @FXML private VBox myQuestionsTabPanel;
     @FXML private VBox attemptedContainer;
     @FXML private VBox myQuestionsContainer;
+    @FXML private HBox activityTabBar;
 
     @FXML
     public void initialize() {
@@ -217,7 +222,7 @@ public class ProfileSettingsController {
 
     @FXML
     private void handleSidebarAccount() {
-        setFeedback("Account settings view is coming soon. You are still on Overview content.");
+        setFeedback("");
         setSidebarNavActive(false);
     }
 
@@ -255,8 +260,11 @@ public class ProfileSettingsController {
             return;
         }
         if (cur && neu) {
-            setFeedback("Password change is not implemented yet.");
-            return;
+            if (!currentUser.verifyPassword(pwdCurrent)) {
+                setFeedback("Current password is incorrect.");
+                return;
+            }
+            currentUser.setPasswordHash(String.valueOf(pwdNew.hashCode()));
         }
 
         String goalText = dailyGoalField != null ? dailyGoalField.getText().trim() : "";
@@ -311,8 +319,21 @@ public class ProfileSettingsController {
     }
 
     @FXML
-    private void handleDeleteAccount() {
-        setFeedback("Delete account is not implemented yet.");
+    private void handleDeleteAccount() throws IOException {
+        Alert confirm = new Alert(AlertType.CONFIRMATION);
+        confirm.setTitle("Delete Account");
+        confirm.setHeaderText("Are you sure you want to delete your account?");
+        confirm.setContentText("This action cannot be undone. All your data will be removed.");
+        if (confirm.showAndWait().orElse(ButtonType.CANCEL) != ButtonType.OK) {
+            return;
+        }
+        User currentUser = Facade.getInstance().getCurrentUser();
+        if (currentUser != null) {
+            currentUser.deleteAccount();
+            Facade.getInstance().saveAll();
+        }
+        Facade.getInstance().logout();
+        App.setRoot("home");
     }
 
     @FXML

@@ -72,6 +72,9 @@ public class DashboardController {
     private Button createQuestionButton;
 
     @FXML
+    private Button myQuestionsNavButton;
+
+    @FXML
     private TextField searchField;
 
     private ArrayList<Question> bookmarkedQuestions = new ArrayList<>();
@@ -90,9 +93,15 @@ public class DashboardController {
             navUsernameLabel.setText(username);
         }
 
-        if (createQuestionButton != null && currentUser instanceof Contributor) {
-            createQuestionButton.setVisible(true);
-            createQuestionButton.setManaged(true);
+        if (currentUser instanceof Contributor) {
+            if (createQuestionButton != null) {
+                createQuestionButton.setVisible(true);
+                createQuestionButton.setManaged(true);
+            }
+            if (myQuestionsNavButton != null) {
+                myQuestionsNavButton.setVisible(true);
+                myQuestionsNavButton.setManaged(true);
+            }
         }
 
         if (adminNavButton != null) {
@@ -196,6 +205,11 @@ public class DashboardController {
     }
 
     @FXML
+    private void handleMyQuestionsNav() throws IOException {
+        App.setRoot("contributor-dashboard");
+    }
+
+    @FXML
     private void handleDashboardNav() {
         setFeedback("You are already on Dashboard.");
     }
@@ -240,15 +254,13 @@ public class DashboardController {
             return;
         }
         Facade.getInstance().setSelectedQuestion(dailyQuestion);
-        challengeTitleLabel.setText(dailyQuestion.getName());
-        challengeDescriptionLabel.setText(dailyQuestion.getDescription());
         App.setRoot("question-detail");
     }
 
     @FXML
-    private void handleViewAllBookmarks() {
-        refreshBookmarks();
-        setFeedback("Loaded " + bookmarkedQuestions.size() + " bookmark(s).");
+    private void handleViewAllBookmarks() throws IOException {
+        // TODO: navigate to a dedicated bookmarks page once it is built
+        App.setRoot("questions");
     }
 
     @FXML
@@ -284,11 +296,6 @@ public class DashboardController {
         if (actionFeedbackLabel != null) {
             actionFeedbackLabel.setText(message);
         }
-    }
-
-    @FXML
-    private void goToHome() throws IOException {
-        App.setRoot("home");
     }
 
     @FXML
