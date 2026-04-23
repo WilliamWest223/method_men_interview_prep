@@ -2,6 +2,9 @@ package com.interview_prep_mm.model;
 
 import java.io.FileWriter;
 import java.io.PrintWriter;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -465,6 +468,38 @@ public class Facade {
             pw.println("========================================");
             pw.println("  Exported on " + LocalDate.now());
             pw.println("========================================");
+            return true;
+        } catch (Exception e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
+
+    public boolean submitContributorApplication(String statement, String sourceFilePath) {
+        if (!isLoggedIn() || !(currentUser instanceof Player player)) {
+            return false;
+        }
+        if (statement == null || statement.isBlank() || sourceFilePath == null || sourceFilePath.isBlank()) {
+            return false;
+        }
+
+        try {
+            Path sourcePath = Path.of(sourceFilePath);
+            if (!Files.exists(sourcePath) || Files.isDirectory(sourcePath)) {
+                return false;
+            }
+
+            Path uploadDirectory = Path.of("uploads", "contributor-applications");
+            Files.createDirectories(uploadDirectory);
+
+            String originalName = sourcePath.getFileName().toString();
+            String safeName = originalName.replaceAll("[^a-zA-Z0-9._-]", "_");
+            Path destinationPath = uploadDirectory.resolve(player.getUserId() + "_" + System.currentTimeMillis() + "_" + safeName);
+            Files.copy(sourcePath, destinationPath, StandardCopyOption.REPLACE_EXISTING);
+
+            player.setContributorApplicationStatement(statement.trim());
+            player.setContributorApplicationFilePath(destinationPath.toAbsolutePath().toString());
+            saveAll();
             return true;
         } catch (Exception e) {
             e.printStackTrace();

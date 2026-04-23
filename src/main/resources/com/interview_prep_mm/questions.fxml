@@ -10,7 +10,11 @@
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox prefHeight="720.0" prefWidth="1280.0" styleClass="dashboard-root" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.interview_prep_mm.controllers.QuestionsController">
+<VBox prefHeight="720.0" prefWidth="1280.0" styleClass="dashboard-root"
+      xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.interview_prep_mm.controllers.QuestionsController">
+
     <children>
         <HBox alignment="CENTER_LEFT" prefHeight="72.0" spacing="16.0" styleClass="dashboard-nav">
             <children>
@@ -21,9 +25,6 @@
                 <Button onAction="#handleProfileNav" styleClass="dashboard-nav-button" text="Profile" />
                 <Button fx:id="adminNavButton" onAction="#handleAdminNav" styleClass="dashboard-nav-button" text="Admin" />
                 <Region HBox.hgrow="ALWAYS" />
-                <TextField fx:id="searchField" onAction="#handleSearch" promptText="Search questions..." styleClass="dashboard-search" />
-                <Button onAction="#handleSearch" styleClass="dashboard-secondary-button" text="Search" />
-                <Button onAction="#clearSearch" styleClass="dashboard-secondary-button" text="Clear" />
                 <Button onAction="#handleLogout" styleClass="dashboard-secondary-button" text="Logout" />
             </children>
             <padding>
@@ -31,24 +32,45 @@
             </padding>
         </HBox>
 
-        <VBox spacing="14.0" VBox.vgrow="ALWAYS">
-            <children>
+        <ScrollPane fitToWidth="true" styleClass="dashboard-scroll" VBox.vgrow="ALWAYS">
+            <content>
+                <VBox spacing="20.0">
+                    <children>
 
-                <ScrollPane fitToWidth="true" styleClass="dashboard-scroll" VBox.vgrow="ALWAYS">
-                    <content>
-                        <VBox fx:id="questionListContainer" spacing="10.0">
+                        <VBox spacing="6.0">
+                            <children>
+                                <Label text="Question Bank" styleClass="dashboard-greeting-title" />
+                                <Label text="Browse practice problems, search quickly, and jump into solutions."
+                                       styleClass="dashboard-greeting-subtitle" />
+                            </children>
+                        </VBox>
+
+                        <HBox spacing="12.0" alignment="CENTER_LEFT" styleClass="dashboard-card">
+                            <children>
+                                <TextField fx:id="searchField"
+                                           promptText="Search by keyword..."
+                                           onAction="#handleSearch"
+                                           styleClass="dashboard-search"
+                                           HBox.hgrow="ALWAYS" />
+                                <Button text="Search" onAction="#handleSearch" styleClass="primary-button" />
+                                <Button text="Clear" onAction="#clearSearch" styleClass="dashboard-secondary-button" />
+                            </children>
+                        </HBox>
+
+                        <Label fx:id="feedbackLabel" styleClass="dashboard-feedback" text="" />
+
+                        <VBox fx:id="questionListContainer" spacing="14.0">
                             <padding>
-                                <Insets bottom="8.0" left="4.0" right="4.0" top="8.0" />
+                                <Insets bottom="8.0" left="2.0" right="2.0" top="2.0" />
                             </padding>
                         </VBox>
-                    </content>
-                </ScrollPane>
 
-                <Label fx:id="feedbackLabel" styleClass="dashboard-feedback" text="" />
-            </children>
-            <padding>
-                <Insets bottom="24.0" left="32.0" right="32.0" top="24.0" />
-            </padding>
-        </VBox>
+                    </children>
+                    <padding>
+                        <Insets bottom="24.0" left="32.0" right="32.0" top="24.0" />
+                    </padding>
+                </VBox>
+            </content>
+        </ScrollPane>
     </children>
 </VBox>

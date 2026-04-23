@@ -36,6 +36,8 @@ public abstract class DataConstants {
     protected static final String USER_IS_ADMIN = "isAdmin";
     protected static final String USER_SOLUTIONS = "solutions";
     protected static final String USER_BOOKMARKED_QUESTIONS = "bookmarkedQuestions";
+    protected static final String USER_CONTRIBUTOR_APPLICATION_STATEMENT = "contributorApplicationStatement";
+    protected static final String USER_CONTRIBUTOR_APPLICATION_FILE_PATH = "contributorApplicationFilePath";
 
     // Question fields
     protected static final String QUESTION_ID = "questionId";
