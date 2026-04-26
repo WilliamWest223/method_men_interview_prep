@@ -121,17 +121,23 @@ public abstract class User {
             currentStreak = 1;
         } else if (lastActivityDate.equals(yesterday)) {
             currentStreak++;
-            if (currentStreak > longestStreak) {
-                longestStreak = currentStreak;
-            }
         } else if (lastActivityDate.equals(today)) {
-            // already counted today, do nothing
+            // Same day should usually be a no-op, but repair invalid zero streak data.
+            if (currentStreak <= 0) {
+                currentStreak = 1;
+                if (currentStreak > longestStreak) {
+                    longestStreak = currentStreak;
+                }
+            }
             return currentStreak;
         } else {
             // streak broken
             currentStreak = 1;
         }
 
+        if (currentStreak > longestStreak) {
+            longestStreak = currentStreak;
+        }
         lastActivityDate = today;
         return currentStreak;
     }

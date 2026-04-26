@@ -100,16 +100,16 @@
 
                                 <VBox prefWidth="320.0" spacing="12.0" styleClass="dashboard-card">
                                     <children>
-                                        <HBox alignment="CENTER_LEFT">
+                                        <HBox alignment="CENTER_LEFT" spacing="8.0">
                                             <children>
-                                                <Label styleClass="dashboard-card-value" text="Bookmarked Questions" />
+                                                <Label maxWidth="1.7976931348623157E308" styleClass="dashboard-card-title" text="Bookmarked Questions" wrapText="true" HBox.hgrow="ALWAYS" />
                                                 <Region HBox.hgrow="ALWAYS" />
                                                 <Button onAction="#handleViewAllBookmarks" styleClass="dashboard-link-button" text="View all" />
                                             </children>
                                         </HBox>
-                                        <Button fx:id="bookmarkOneButton" maxWidth="1.7976931348623157E308" onAction="#openBookmarkOne" styleClass="dashboard-list-button" text="No bookmarks yet" />
-                                        <Button fx:id="bookmarkTwoButton" maxWidth="1.7976931348623157E308" onAction="#openBookmarkTwo" styleClass="dashboard-list-button" text="No bookmarks yet" />
-                                        <Button fx:id="bookmarkThreeButton" maxWidth="1.7976931348623157E308" onAction="#openBookmarkThree" styleClass="dashboard-list-button" text="No bookmarks yet" />
+                                        <Button fx:id="bookmarkOneButton" maxWidth="1.7976931348623157E308" onAction="#openBookmarkOne" styleClass="dashboard-list-button" text="No bookmarks yet" wrapText="true" />
+                                        <Button fx:id="bookmarkTwoButton" maxWidth="1.7976931348623157E308" onAction="#openBookmarkTwo" styleClass="dashboard-list-button" text="No bookmarks yet" wrapText="true" />
+                                        <Button fx:id="bookmarkThreeButton" maxWidth="1.7976931348623157E308" onAction="#openBookmarkThree" styleClass="dashboard-list-button" text="No bookmarks yet" wrapText="true" />
                                     </children>
                                 </VBox>
                             </children>

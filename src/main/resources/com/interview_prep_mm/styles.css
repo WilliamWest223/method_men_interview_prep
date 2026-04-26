@@ -389,6 +389,11 @@
     -fx-background-radius: 8;
     -fx-border-radius: 8;
     -fx-alignment: CENTER_LEFT;
+    -fx-wrap-text: true;
+    -fx-text-overrun: clip;
+    -fx-text-alignment: left;
+    -fx-padding: 10 12;
+    -fx-min-height: 44;
 }
 
 .dashboard-list-button:hover {
@@ -882,6 +887,23 @@
     -fx-text-fill: #00d4aa;
     -fx-border-color: transparent transparent #00d4aa transparent;
     -fx-border-width: 0 0 2 0;
+}
+
+.account-setting-row {
+    -fx-background-color: #121a28;
+    -fx-border-color: #243044;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-padding: 10 14;
+}
+
+.account-setting-toggle {
+    -fx-text-fill: #dce4ee;
+    -fx-font-size: 12px;
+}
+
+.account-setting-toggle:selected {
+    -fx-text-fill: #00d4aa;
 }
 
 .profile-page-root .profile-tab-button-active {

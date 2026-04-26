@@ -267,5 +267,80 @@
       "bst-insert-001"
     ],
     "attemptedQuestions": {}
+  },
+  {
+    "userId": "70c77e86-386b-4c3b-827f-47b9d0d74f0f",
+    "username": "toonpz63",
+    "passwordHash": "-916247807",
+    "email": "pzctoon@gmail.com",
+    "dateOfBirth": "2004-05-24",
+    "status": "ACTIVE",
+    "createdAt": "2026-04-26",
+    "currentStreak": 1,
+    "longestStreak": 1,
+    "lastActivityDate": "2026-04-26",
+    "questionsPerDay": 1,
+    "currentProgress": 2,
+    "goalDate": "2027-04-26",
+    "isAdmin": false,
+    "userType": "PLAYER",
+    "solutions": [
+      {
+        "content": "yo",
+        "submittedAt": "2026-04-26",
+        "timeSpent": 0,
+        "upvotes": 0,
+        "downvotes": 0,
+        "author": {
+          "userId": "unknown",
+          "username": "unknown"
+        },
+        "comments": []
+      },
+      {
+        "content": "yo2",
+        "submittedAt": "2026-04-26",
+        "timeSpent": 0,
+        "upvotes": 0,
+        "downvotes": 0,
+        "author": {
+          "userId": "unknown",
+          "username": "unknown"
+        },
+        "comments": []
+      },
+      {
+        "content": "yo take 3",
+        "submittedAt": "2026-04-26",
+        "timeSpent": 0,
+        "upvotes": 0,
+        "downvotes": 0,
+        "author": {
+          "userId": "unknown",
+          "username": "unknown"
+        },
+        "comments": []
+      },
+      {
+        "content": "yo t 4",
+        "submittedAt": "2026-04-26",
+        "timeSpent": 0,
+        "upvotes": 0,
+        "downvotes": 1,
+        "author": {
+          "userId": "unknown",
+          "username": "unknown"
+        },
+        "comments": []
+      }
+    ],
+    "bookmarkedQuestions": [
+      "1583679633"
+    ],
+    "attemptedQuestions": {
+      "bst-insert-001": 2
+    },
+    "contributorApplicationStatement": "yo",
+    "contributorApplicationFilePath": "C:\\Users\\Phoenix\\OneDrive\\CSCE247\\method_men_interview_prep\\uploads\\contributor-applications\\70c77e86-386b-4c3b-827f-47b9d0d74f0f_1777236484018_70c77e86-386b-4c3b-827f-47b9d0d74f0f_1777236446150_HW6.pdf.docx"
   }
 ]

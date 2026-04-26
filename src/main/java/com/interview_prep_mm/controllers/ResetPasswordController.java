@@ -11,6 +11,8 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 
 public class ResetPasswordController {
 
@@ -24,8 +26,20 @@ public class ResetPasswordController {
     private Label feedbackLabel;
 
     @FXML
+    private ImageView logoImageView;
+
+    @FXML
     private void initialize() {
         Facade.getInstance().initialize();
+        if (logoImageView != null) {
+            var logoUrl = App.class.getResource("/images/MethodMenLogo.png");
+            if (logoUrl != null) {
+                logoImageView.setImage(new Image(logoUrl.toExternalForm()));
+            }
+        }
+        if (feedbackLabel != null) {
+            feedbackLabel.setText("");
+        }
     }
 
     @FXML

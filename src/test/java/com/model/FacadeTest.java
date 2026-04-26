@@ -501,6 +501,28 @@ public class FacadeTest {
     }
 
     @Test
+    public void testSubmitSolution_loggedIn_updatesCurrentProgress() {
+        Facade facade = makeFacadeWithData();
+        Question question = QuestionList.getInstance().findQuestionById("q-001");
+        facade.login("alice", "alicepass");
+
+        facade.submitSolution(question, "my answer", null, null);
+
+        assertEquals(1, facade.getCurrentUser().getCurrentProgress());
+    }
+
+    @Test
+    public void testSubmitSolution_loggedIn_updatesCurrentStreak() {
+        Facade facade = makeFacadeWithData();
+        Question question = QuestionList.getInstance().findQuestionById("q-001");
+        facade.login("alice", "alicepass");
+
+        facade.submitSolution(question, "my answer", null, null);
+
+        assertEquals(1, facade.getCurrentUser().getCurrentStreak());
+    }
+
+    @Test
     public void testSubmitSolution_notLoggedIn_returnsNull() {
         Facade facade = makeFacadeWithData();
         Question question = QuestionList.getInstance().findQuestionById("q-001");

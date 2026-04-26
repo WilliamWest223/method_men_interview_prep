@@ -11,6 +11,8 @@ import com.interview_prep_mm.model.Question;
 import com.interview_prep_mm.model.User;
 
 import javafx.fxml.FXML;
+import javafx.scene.layout.Region;
+import javafx.scene.control.OverrunStyle;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
@@ -160,9 +162,17 @@ public class DashboardController {
         }
         if (bookmarkedQuestions != null && index < bookmarkedQuestions.size()) {
             button.setText(bookmarkedQuestions.get(index).getName());
+            button.setWrapText(true);
+            button.setTextOverrun(OverrunStyle.CLIP);
+            button.setPrefHeight(Region.USE_COMPUTED_SIZE);
+            button.setMinHeight(Region.USE_PREF_SIZE);
             button.setDisable(false);
         } else {
             button.setText("No bookmarks yet");
+            button.setWrapText(true);
+            button.setTextOverrun(OverrunStyle.CLIP);
+            button.setPrefHeight(Region.USE_COMPUTED_SIZE);
+            button.setMinHeight(Region.USE_PREF_SIZE);
             button.setDisable(true);
         }
     }
