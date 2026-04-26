@@ -2,6 +2,7 @@
 
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.TextField?>
@@ -10,7 +11,7 @@
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox prefHeight="720.0" prefWidth="1280.0" styleClass="dashboard-root"
+<VBox prefHeight="720.0" prefWidth="1280.0" styleClass="dashboard-root questions-page-root"
       xmlns="http://javafx.com/javafx/21"
       xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="com.interview_prep_mm.controllers.QuestionsController">
@@ -34,26 +35,56 @@
 
         <ScrollPane fitToWidth="true" styleClass="dashboard-scroll" VBox.vgrow="ALWAYS">
             <content>
-                <VBox spacing="20.0">
+                <VBox spacing="18.0">
                     <children>
 
-                        <VBox spacing="6.0">
+                        <VBox spacing="2.0">
                             <children>
-                                <Label text="Question Bank" styleClass="dashboard-greeting-title" />
-                                <Label text="Browse practice problems, search quickly, and jump into solutions."
+                                <Label text="Question Library" styleClass="questions-page-title" />
+                                <Label text="247 questions available"
                                        styleClass="dashboard-greeting-subtitle" />
                             </children>
                         </VBox>
 
-                        <HBox spacing="12.0" alignment="CENTER_LEFT" styleClass="dashboard-card">
+                        <HBox spacing="10.0" alignment="CENTER_LEFT" styleClass="dashboard-card questions-filters-card">
                             <children>
+                                <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                                    <children>
+                                        <Label text="Topic" styleClass="questions-filter-label" />
+                                        <ComboBox fx:id="topicFilterBox" onAction="#handleFiltersChanged" styleClass="questions-filter-select" maxWidth="1.7976931348623157E308" />
+                                    </children>
+                                </VBox>
+                                <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                                    <children>
+                                        <Label text="Course" styleClass="questions-filter-label" />
+                                        <ComboBox fx:id="courseFilterBox" onAction="#handleFiltersChanged" styleClass="questions-filter-select" maxWidth="1.7976931348623157E308" />
+                                    </children>
+                                </VBox>
+                                <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                                    <children>
+                                        <Label text="Difficulty" styleClass="questions-filter-label" />
+                                        <ComboBox fx:id="difficultyFilterBox" onAction="#handleFiltersChanged" styleClass="questions-filter-select" maxWidth="1.7976931348623157E308" />
+                                    </children>
+                                </VBox>
+                                <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                                    <children>
+                                        <Label text="Type" styleClass="questions-filter-label" />
+                                        <ComboBox fx:id="typeFilterBox" onAction="#handleFiltersChanged" styleClass="questions-filter-select" maxWidth="1.7976931348623157E308" />
+                                    </children>
+                                </VBox>
+                            </children>
+                        </HBox>
+
+                        <HBox spacing="8.0" alignment="CENTER_LEFT">
+                            <children>
+                                <HBox fx:id="activeFiltersContainer" spacing="8.0" />
+                                <Button text="Clear all" onAction="#clearSearch" styleClass="questions-clear-button" />
+                                <Region HBox.hgrow="ALWAYS" />
                                 <TextField fx:id="searchField"
                                            promptText="Search by keyword..."
                                            onAction="#handleSearch"
-                                           styleClass="dashboard-search"
-                                           HBox.hgrow="ALWAYS" />
-                                <Button text="Search" onAction="#handleSearch" styleClass="primary-button" />
-                                <Button text="Clear" onAction="#clearSearch" styleClass="dashboard-secondary-button" />
+                                           styleClass="dashboard-search questions-search-field" />
+                                <Button text="Search" onAction="#handleSearch" styleClass="dashboard-secondary-button" />
                             </children>
                         </HBox>
 
@@ -64,6 +95,16 @@
                                 <Insets bottom="8.0" left="2.0" right="2.0" top="2.0" />
                             </padding>
                         </VBox>
+
+                        <HBox alignment="CENTER" spacing="14.0" styleClass="questions-pagination-wrap">
+                            <children>
+                                <Button fx:id="previousPageButton" text="Previous" onAction="#handlePreviousPage" styleClass="questions-page-button" />
+                                <Label fx:id="pageOneLabel" text="1" onMouseClicked="#handlePageOne" styleClass="questions-page-number questions-page-number-active" />
+                                <Label fx:id="pageTwoLabel" text="2" onMouseClicked="#handlePageTwo" styleClass="questions-page-number" />
+                                <Label fx:id="pageThreeLabel" text="3" onMouseClicked="#handlePageThree" styleClass="questions-page-number" />
+                                <Button fx:id="nextPageButton" text="Next" onAction="#handleNextPage" styleClass="questions-page-button" />
+                            </children>
+                        </HBox>
 
                     </children>
                     <padding>
