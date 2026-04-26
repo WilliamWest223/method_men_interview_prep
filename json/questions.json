@@ -24,7 +24,7 @@
       "RECURSION"
     ],
     "createdAt": "2026-02-10",
-    "upvotes": 15,
+    "upvotes": 16,
     "downvotes": 1,
     "isDailyQuestion": false,
     "template": "",
@@ -249,37 +249,5 @@
         "comments": []
       }
     ]
-  },
-  {
-    "questionId": "708077737",
-    "name": "Ayeeeeeeeee",
-    "description": "AHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
-    "questionType": "FREE_RESPONSE",
-    "tags": [
-      "arrays"
-    ],
-    "hints": [
-      "Booyah"
-    ],
-    "difficulty": "MEDIUM",
-    "goalTime": 10,
-    "course": "CSCE240",
-    "topics": [],
-    "createdAt": "2026-04-21",
-    "upvotes": 0,
-    "downvotes": 0,
-    "isDailyQuestion": false,
-    "template": "",
-    "correctAnswerIndex": -1,
-    "choices": [],
-    "blanks": [],
-    "author": {
-      "userId": "c3ff6740-99be-4c7d-ab46-b44b2fc2c682",
-      "username": "DawsonPrewett"
-    },
-    "officialSolution": {},
-    "solutions": [],
-    "sections": [],
-    "comments": []
   }
 ]
