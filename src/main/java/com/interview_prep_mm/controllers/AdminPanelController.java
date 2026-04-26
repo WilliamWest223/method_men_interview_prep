@@ -20,6 +20,8 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
@@ -377,8 +379,38 @@ public class AdminPanelController {
         Alert alert = new Alert(AlertType.INFORMATION);
         alert.setTitle("Contributor Application File");
         alert.setHeaderText("Application file for " + candidate.getUsername());
-        alert.setContentText(path);
-        alert.showAndWait();
+
+        try {
+            File file = new File(path);
+            if (!file.exists()) {
+                alert.setContentText("File not found at:\n" + path);
+                alert.showAndWait();
+                return;
+            }
+
+            Image image = new Image(file.toURI().toString(), true);
+            if (image.isError()) {
+                alert.setContentText("Unable to preview file.\nPath:\n" + path);
+                alert.showAndWait();
+                return;
+            }
+
+            ImageView imageView = new ImageView(image);
+            imageView.setPreserveRatio(true);
+            imageView.setFitWidth(540);
+            imageView.setFitHeight(420);
+
+            VBox content = new VBox(10);
+            Label pathLabel = new Label(path);
+            pathLabel.setWrapText(true);
+            content.getChildren().addAll(imageView, pathLabel);
+
+            alert.getDialogPane().setContent(content);
+            alert.showAndWait();
+        } catch (Exception e) {
+            alert.setContentText("Unable to preview file.\nPath:\n" + path);
+            alert.showAndWait();
+        }
     }
 
     private Button createActionButton(String label) {
