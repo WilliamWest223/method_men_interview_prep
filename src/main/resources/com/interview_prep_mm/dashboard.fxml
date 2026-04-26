@@ -5,6 +5,7 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Priority?>
 <?import javafx.scene.layout.Region?>
@@ -14,7 +15,13 @@
     <children>
         <HBox alignment="CENTER_LEFT" prefHeight="72.0" spacing="16.0" styleClass="dashboard-nav">
             <children>
-                <Label fx:id="navUsernameLabel" styleClass="dashboard-nav-user" text="User" />
+            <HBox alignment="CENTER_LEFT" spacing="8.0">
+                    <children>
+                        <ImageView fx:id="navLogoImageView" fitHeight="40.0" fitWidth="40.0" preserveRatio="true" />
+                        <Label fx:id="navUsernameLabel" styleClass="dashboard-nav-user" text="User" />
+                    </children>
+                </HBox>
+
 
                 <Region HBox.hgrow="ALWAYS" />
 

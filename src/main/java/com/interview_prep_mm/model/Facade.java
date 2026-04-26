@@ -58,8 +58,8 @@ public class Facade {
         }
         User user = userList.findUserByUsername(username);
         if (user != null && user.verifyPassword(password)) {
-            // Block suspended/banned accounts from logging in
-            if (user.getAccountStatus() != AccountStatus.ACTIVE) {
+            // Block non-admin accounts unless ACTIVE, but never lock admins out.
+            if (!user.isAdmin() && user.getAccountStatus() != AccountStatus.ACTIVE) {
                 return null;
             }
             currentUser = user;
