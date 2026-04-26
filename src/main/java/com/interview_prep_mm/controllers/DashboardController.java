@@ -11,11 +11,13 @@ import com.interview_prep_mm.model.Question;
 import com.interview_prep_mm.model.User;
 
 import javafx.fxml.FXML;
-import javafx.scene.layout.Region;
-import javafx.scene.control.OverrunStyle;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.OverrunStyle;
 import javafx.scene.control.TextField;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import javafx.scene.layout.Region;
 
 public class DashboardController {
 
@@ -79,6 +81,9 @@ public class DashboardController {
     @FXML
     private TextField searchField;
 
+    @FXML 
+    private ImageView navLogoImageView;
+
     private ArrayList<Question> bookmarkedQuestions = new ArrayList<>();
 
     @FXML
@@ -91,8 +96,16 @@ public class DashboardController {
             username = currentUser.getUsername();
         }
 
+
+        
         if (navUsernameLabel != null) {
             navUsernameLabel.setText(username);
+            if (navLogoImageView != null) {
+             var logoUrl = App.class.getResource("/images/MethodMenLogo.png");
+             if (logoUrl != null) {
+            navLogoImageView.setImage(new Image(logoUrl.toExternalForm()));
+    }
+}
         }
 
         if (currentUser instanceof Contributor) {
