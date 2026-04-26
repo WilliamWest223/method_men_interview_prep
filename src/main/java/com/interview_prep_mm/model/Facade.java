@@ -167,6 +167,8 @@ public class Facade {
             return null;
         }
         currentUser.submitSolution(question, content, codeFilePath, imagePath);
+        // Count a solution submission as an attempt so streak/goal stats update.
+        currentUser.attemptQuestion(question);
         ArrayList<Solution> solutions = currentUser.getSolutions();
         return solutions.isEmpty() ? null : solutions.get(solutions.size() - 1);
     }

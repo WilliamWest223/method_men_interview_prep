@@ -221,9 +221,9 @@ public class ProfileSettingsController {
     }
 
     @FXML
-    private void handleSidebarAccount() {
+    private void handleSidebarAccount() throws IOException {
         setFeedback("");
-        setSidebarNavActive(false);
+        App.setRoot("account-settings");
     }
 
     @FXML

@@ -110,6 +110,14 @@ public class StreakAndGoalTest {
         p.updateStreak();
         assertEquals(LocalDate.now(), p.getLastActivityDate());
     }
+
+    /** First activity should also establish longest streak at 1. */
+    @Test
+    public void testUpdateStreak_firstActivity_setsLongestStreakToOne() {
+        Player p = makePlayer(0, 0, null, 0, 1);
+        p.updateStreak();
+        assertEquals(1, p.getLongestStreak());
+    }
  
     /** Activity on consecutive days so streak increments. */
     @Test
@@ -127,6 +135,16 @@ public class StreakAndGoalTest {
         int result = p.updateStreak();
         assertEquals(5, result);   // unchanged
         assertEquals(5, p.getCurrentStreak());
+    }
+
+    /** If persisted data has same-day activity with 0 streak, repair to 1. */
+    @Test
+    public void testUpdateStreak_sameDayZeroStreak_repairsToOne() {
+        Player p = makePlayer(0, 0, LocalDate.now(), 0, 1);
+        int result = p.updateStreak();
+        assertEquals(1, result);
+        assertEquals(1, p.getCurrentStreak());
+        assertEquals(1, p.getLongestStreak());
     }
  
     /** Activity after a gap of 2+ days resets streak to 1. */
