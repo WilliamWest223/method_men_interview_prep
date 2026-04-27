@@ -190,7 +190,7 @@
     "passwordHash": "1216985755",
     "email": "player@demo.com",
     "dateOfBirth": "2000-01-01",
-    "status": "ACTIVE",
+    "status": "SUSPENDED",
     "createdAt": "2026-04-21",
     "currentStreak": 0,
     "longestStreak": 0,
@@ -342,5 +342,56 @@
     },
     "contributorApplicationStatement": "yo",
     "contributorApplicationFilePath": "C:\\Users\\Phoenix\\OneDrive\\CSCE247\\method_men_interview_prep\\uploads\\contributor-applications\\70c77e86-386b-4c3b-827f-47b9d0d74f0f_1777236484018_70c77e86-386b-4c3b-827f-47b9d0d74f0f_1777236446150_HW6.pdf.docx"
+  },
+  {
+    "userId": "5abc61b0-87e6-4f65-8ab3-6183e17f9930",
+    "username": "jordan",
+    "passwordHash": "1216985755",
+    "email": "jordan@demo.com",
+    "dateOfBirth": "2000-01-01",
+    "status": "ACTIVE",
+    "createdAt": "2026-04-26",
+    "currentStreak": 1,
+    "longestStreak": 1,
+    "lastActivityDate": "2026-04-26",
+    "questionsPerDay": 1,
+    "currentProgress": 2,
+    "goalDate": "2027-04-26",
+    "isAdmin": false,
+    "userType": "CONTRIBUTOR",
+    "solutions": [
+      {
+        "content": "solution",
+        "submittedAt": "2026-04-26",
+        "timeSpent": 0,
+        "upvotes": 0,
+        "downvotes": 0,
+        "author": {
+          "userId": "5abc61b0-87e6-4f65-8ab3-6183e17f9930",
+          "username": "jordan"
+        },
+        "comments": []
+      },
+      {
+        "content": "sol",
+        "submittedAt": "2026-04-26",
+        "timeSpent": 0,
+        "upvotes": 0,
+        "downvotes": 0,
+        "author": {
+          "userId": "5abc61b0-87e6-4f65-8ab3-6183e17f9930",
+          "username": "jordan"
+        },
+        "comments": []
+      }
+    ],
+    "bookmarkedQuestions": [
+      "bst-insert-001",
+      "1583679633"
+    ],
+    "attemptedQuestions": {
+      "1583679633": 1,
+      "bst-insert-001": 1
+    }
   }
 ]
