@@ -12,3 +12,8 @@ target/
 
 # OS files
 .DS_Store
+
+# Runtime data and archives
+uploads/
+json/*_temp.json
+*.zip
