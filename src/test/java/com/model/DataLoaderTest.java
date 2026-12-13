@@ -12,6 +12,8 @@ package com.model;
  * | noMarks                        | missing bookmarkedQuestions -> empty list                               |
  * | noAttempts                     | missing attemptedQuestions -> empty map                                 |
  * | validThenBad                   | invalid record after valid one -> keep only earlier valid user          |
+ * | corruptFile...                | unparseable file -> DataLoadException, never a partial list             |
+ * | skippedRecord...               | skipped record -> original file backed up before any later save         |
  * | badStatus                      | invalid AccountStatus enum -> empty list, no throw                      |
  * | badFirstOk                     | bad first record then valid second -> still load second (robustness)    |
  * | nullLastAct                    | null lastActivityDate -> still load user (robustness)                   |
@@ -34,6 +36,7 @@ import org.json.simple.JSONObject;
 import org.junit.jupiter.api.AfterEach;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -41,6 +44,7 @@ import org.junit.jupiter.api.Test;
 import com.interview_prep_mm.model.AccountStatus;
 import com.interview_prep_mm.model.Contributor;
 import com.interview_prep_mm.model.DataConstants;
+import com.interview_prep_mm.model.DataLoadException;
 import com.interview_prep_mm.model.DataLoader;
 import com.interview_prep_mm.model.Database;
 import com.interview_prep_mm.model.Player;
@@ -161,6 +165,39 @@ public class DataLoaderTest extends DataConstants {
 
         assertEquals(1, loaded.size());
         assertEquals("validUser", loaded.get(0).getUsername());
+    }
+
+    @Test
+    public void corruptFileThrowsInsteadOfReturningPartialList() throws Exception {
+        Files.writeString(usersPath, "[{\"userId\": \"u-1\", ", StandardCharsets.UTF_8);
+
+        assertThrows(DataLoadException.class, DataLoader::getUsers);
+    }
+
+    @Test
+    public void skippedRecordTriggersBackupOfOriginal() throws Exception {
+        JSONObject invalid = createBaseUser("u-bad", "badOne", "PLAYER");
+        invalid.put(USER_DATE_OF_BIRTH, "invalid-date");
+        JSONArray users = new JSONArray();
+        users.add(invalid);
+        users.add(createBaseUser("u-ok", "okOne", "PLAYER"));
+        writeUsersFixture(users);
+        String original = Files.readString(usersPath, StandardCharsets.UTF_8);
+
+        assertEquals(1, DataLoader.getUsers().size());
+
+        try (var files = Files.list(usersPath.getParent())) {
+            boolean found = files
+                    .filter(f -> f.getFileName().toString().startsWith(usersPath.getFileName() + ".skipped-"))
+                    .anyMatch(f -> {
+                        try {
+                            return Files.readString(f, StandardCharsets.UTF_8).equals(original);
+                        } catch (Exception e) {
+                            return false;
+                        }
+                    });
+            assertTrue(found);
+        }
     }
 
     @Test

@@ -34,6 +34,9 @@ public class Section {
     }
 
     public void addSolution(Solution solution) {
+        if (solution == null) {
+            return;
+        }
         if (solutions == null) {
             solutions = new ArrayList<>();
         }

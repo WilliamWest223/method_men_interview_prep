@@ -30,6 +30,9 @@ public class Comment implements Votable {
     }
 
     public void addReply(Comment reply) {
+        if (reply == null) {
+            return;
+        }
         if (replies == null) {
             replies = new ArrayList<>();
         }

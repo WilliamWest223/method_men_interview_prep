@@ -34,103 +34,134 @@ public class DataLoader extends DataConstants {
      * user.
      *
      * @return an {@code ArrayList} containing all users loaded from the file;
-     *         returns an empty list if no users are found or if an error occurs
+     *         returns an empty list only when no data file exists yet.
+     *         Unreadable records are skipped (original file is backed up);
+     *         an unparseable file throws {@link DataLoadException}
      */
 
     public static ArrayList<User> getUsers() {
         ArrayList<User> users = new ArrayList<User>();
 
-        try {
-            BufferedReader reader = Database.getReaderFromFile(USER_FILE_NAME, USER_FILE_NAME_CLASSPATH);
-            if (reader == null) {
-                return users;
-            }
-            try (reader) {
-                JSONArray usersJSON = (JSONArray) new JSONParser().parse(reader);
-
-                for (int i = 0; i < usersJSON.size(); i++) {
-                    JSONObject userJSON = (JSONObject) usersJSON.get(i);
-
-                    String userId = (String) userJSON.get(USER_ID);
-                String username = (String) userJSON.get(USER_USERNAME);
-                String passwordHash = (String) userJSON.get(USER_PASSWORD_HASH);
-                String email = (String) userJSON.get(USER_EMAIL);
-                LocalDate dateOfBirth = LocalDate.parse((String) userJSON.get(USER_DATE_OF_BIRTH));
-                AccountStatus status = AccountStatus.valueOf((String) userJSON.get(USER_STATUS));
-                LocalDate createdAt = LocalDate.parse((String) userJSON.get(USER_CREATED_AT));
-                int currentStreak = ((Long) userJSON.get(USER_CURRENT_STREAK)).intValue();
-                int longestStreak = ((Long) userJSON.get(USER_LONGEST_STREAK)).intValue();
-                LocalDate lastActivityDate = LocalDate.parse((String) userJSON.get(USER_LAST_ACTIVITY_DATE));
-                int questionsPerDay = ((Long) userJSON.get(USER_QUESTIONS_PER_DAY)).intValue();
-                int currentProgress = ((Long) userJSON.get(USER_CURRENT_PROGRESS)).intValue();
-                LocalDate goalDate = LocalDate.parse((String) userJSON.get(USER_GOAL_DATE));
-                String userType = (String) userJSON.get(USER_TYPE);
-                Object isAdminObj = userJSON.get(USER_IS_ADMIN);
-                boolean isAdmin = isAdminObj != null && (boolean) isAdminObj;
-                if ("ADMIN".equalsIgnoreCase(userType)) {
-                    isAdmin = true;
-                }
-
-                // Solutions
-                ArrayList<Solution> solutions = new ArrayList<>();
-                JSONArray solutionsJSON = (JSONArray) userJSON.get(USER_SOLUTIONS);
-                if (solutionsJSON != null) {
-                    for (int j = 0; j < solutionsJSON.size(); j++) {
-                        JSONObject solutionJSON = (JSONObject) solutionsJSON.get(j);
-                        Solution solution = parseSolution(solutionJSON);
-                        if (solution != null) {
-                            solutions.add(solution);
-                        }
-                    }
-                }
-
-                // Bookmarked question IDs
-                ArrayList<String> bookmarkedQuestionIds = new ArrayList<>();
-                JSONArray bookmarksJSON = (JSONArray) userJSON.get(USER_BOOKMARKED_QUESTIONS);
-                if (bookmarksJSON != null) {
-                    for (Object id : bookmarksJSON) {
-                        bookmarkedQuestionIds.add((String) id);
-                    }
-                }
-
-                HashMap<String, Integer> attemptedQuestions = new HashMap<>();
-                JSONObject attemptedJSON = (JSONObject) userJSON.get(USER_ATTEMPTED_QUESTIONS);
-                if (attemptedJSON != null) {
-                    for (Object key : attemptedJSON.keySet()) {
-                        attemptedQuestions.put((String) key, ((Long) attemptedJSON.get(key)).intValue());
-                    }
-                }
-
-                User user;
-                if ("CONTRIBUTOR".equalsIgnoreCase(userType) || "ADMIN".equalsIgnoreCase(userType)) {
-                    user = new Contributor(userId, username, passwordHash, email, dateOfBirth,
-                            status, createdAt, currentStreak, longestStreak, lastActivityDate,
-                            questionsPerDay, currentProgress, goalDate, isAdmin, solutions);
-                } else {
-                    user = new Player(userId, username, passwordHash, email, dateOfBirth,
-                            status, createdAt, currentStreak, longestStreak, lastActivityDate,
-                            questionsPerDay, currentProgress, goalDate, isAdmin, solutions);
-                }
-
-                user.setBookmarkedQuestions(bookmarkedQuestionIds);
-                user.setAttemptedQuestions(attemptedQuestions);
-                if (user instanceof Player player) {
-                    player.setContributorApplicationStatement(
-                            (String) userJSON.get(USER_CONTRIBUTOR_APPLICATION_STATEMENT));
-                    player.setContributorApplicationFilePath(
-                            (String) userJSON.get(USER_CONTRIBUTOR_APPLICATION_FILE_PATH));
-                }
-                users.add(user);
-            }
-
+        BufferedReader reader = Database.getReaderFromFile(USER_FILE_NAME, USER_FILE_NAME_CLASSPATH);
+        if (reader == null) {
+            // No data file yet (first run): genuinely empty.
             return users;
-            }
+        }
+        JSONArray usersJSON = readArray(reader, USER_FILE_NAME);
 
-        } catch (Exception e) {
-            e.printStackTrace();
+        int skipped = 0;
+        for (int i = 0; i < usersJSON.size(); i++) {
+            try {
+                users.add(parseUser((JSONObject) usersJSON.get(i)));
+            } catch (RuntimeException e) {
+                skipped++;
+                System.err.println("Skipping unreadable user record #" + i + ": " + e);
+            }
+        }
+        if (skipped > 0) {
+            // The next save will not contain the skipped records, so keep the original file.
+            java.nio.file.Path backup = Database.backupDataFile(USER_FILE_NAME, USER_FILE_NAME_CLASSPATH);
+            System.err.println("Skipped " + skipped + " user record(s); original saved at " + backup);
+        }
+        return users;
+    }
+
+    private static User parseUser(JSONObject userJSON) {
+        String userId = (String) userJSON.get(USER_ID);
+        String username = (String) userJSON.get(USER_USERNAME);
+        String passwordHash = (String) userJSON.get(USER_PASSWORD_HASH);
+        String email = (String) userJSON.get(USER_EMAIL);
+        LocalDate dateOfBirth = parseDate(userJSON.get(USER_DATE_OF_BIRTH));
+        AccountStatus status = AccountStatus.valueOf((String) userJSON.get(USER_STATUS));
+        LocalDate createdAt = parseDate(userJSON.get(USER_CREATED_AT));
+        int currentStreak = toInt(userJSON.get(USER_CURRENT_STREAK));
+        int longestStreak = toInt(userJSON.get(USER_LONGEST_STREAK));
+        LocalDate lastActivityDate = parseDate(userJSON.get(USER_LAST_ACTIVITY_DATE));
+        int questionsPerDay = toInt(userJSON.get(USER_QUESTIONS_PER_DAY));
+        int currentProgress = toInt(userJSON.get(USER_CURRENT_PROGRESS));
+        LocalDate goalDate = parseDate(userJSON.get(USER_GOAL_DATE));
+        String userType = (String) userJSON.get(USER_TYPE);
+        Object isAdminObj = userJSON.get(USER_IS_ADMIN);
+        boolean isAdmin = Boolean.TRUE.equals(isAdminObj);
+        if ("ADMIN".equalsIgnoreCase(userType)) {
+            isAdmin = true;
         }
 
-        return users;
+        // Solutions
+        ArrayList<Solution> solutions = new ArrayList<>();
+        JSONArray solutionsJSON = (JSONArray) userJSON.get(USER_SOLUTIONS);
+        if (solutionsJSON != null) {
+            for (int j = 0; j < solutionsJSON.size(); j++) {
+                JSONObject solutionJSON = (JSONObject) solutionsJSON.get(j);
+                Solution solution = parseSolution(solutionJSON);
+                if (solution != null) {
+                    solutions.add(solution);
+                }
+            }
+        }
+
+        // Bookmarked question IDs
+        ArrayList<String> bookmarkedQuestionIds = new ArrayList<>();
+        JSONArray bookmarksJSON = (JSONArray) userJSON.get(USER_BOOKMARKED_QUESTIONS);
+        if (bookmarksJSON != null) {
+            for (Object id : bookmarksJSON) {
+                if (id instanceof String) {
+                    bookmarkedQuestionIds.add((String) id);
+                }
+            }
+        }
+
+        HashMap<String, Integer> attemptedQuestions = new HashMap<>();
+        JSONObject attemptedJSON = (JSONObject) userJSON.get(USER_ATTEMPTED_QUESTIONS);
+        if (attemptedJSON != null) {
+            for (Object key : attemptedJSON.keySet()) {
+                Object value = attemptedJSON.get(key);
+                if (key instanceof String && value instanceof Number) {
+                    attemptedQuestions.put((String) key, ((Number) value).intValue());
+                }
+            }
+        }
+
+        User user;
+        if ("CONTRIBUTOR".equalsIgnoreCase(userType) || "ADMIN".equalsIgnoreCase(userType)) {
+            user = new Contributor(userId, username, passwordHash, email, dateOfBirth,
+            status, createdAt, currentStreak, longestStreak, lastActivityDate,
+            questionsPerDay, currentProgress, goalDate, isAdmin, solutions);
+        } else {
+            user = new Player(userId, username, passwordHash, email, dateOfBirth,
+            status, createdAt, currentStreak, longestStreak, lastActivityDate,
+            questionsPerDay, currentProgress, goalDate, isAdmin, solutions);
+        }
+
+        user.setBookmarkedQuestions(bookmarkedQuestionIds);
+        user.setAttemptedQuestions(attemptedQuestions);
+        if (user instanceof Player player) {
+            player.setContributorApplicationStatement(
+            (String) userJSON.get(USER_CONTRIBUTOR_APPLICATION_STATEMENT));
+            player.setContributorApplicationFilePath(
+            (String) userJSON.get(USER_CONTRIBUTOR_APPLICATION_FILE_PATH));
+        }
+        return user;
+    }
+
+    private static JSONArray readArray(BufferedReader reader, String name) {
+        try (reader) {
+            return (JSONArray) new JSONParser().parse(reader);
+        } catch (Exception e) {
+            // Includes malformed JSON and a non-array root. Never return a partial list.
+            throw new DataLoadException("Cannot parse " + name + "; refusing to load so it is not overwritten", e);
+        }
+    }
+
+    private static LocalDate parseDate(Object value) {
+        return value == null ? null : LocalDate.parse((String) value);
+    }
+
+    private static int toInt(Object value) {
+        if (value instanceof Number) {
+            return ((Number) value).intValue();
+        }
+        return Integer.parseInt(((String) value).trim());
     }
 
     /**
@@ -148,15 +179,15 @@ public class DataLoader extends DataConstants {
     public static ArrayList<Question> getQuestions() {
         ArrayList<Question> questions = new ArrayList<Question>();
 
-        try {
-            BufferedReader reader = Database.getReaderFromFile(QUESTION_FILE_NAME, QUESTION_FILE_NAME_CLASSPATH);
-            if (reader == null) {
-                return questions;
-            }
-            try (reader) {
-            JSONArray questionsJSON = (JSONArray) new JSONParser().parse(reader);
-
+        BufferedReader reader = Database.getReaderFromFile(QUESTION_FILE_NAME, QUESTION_FILE_NAME_CLASSPATH);
+        if (reader == null) {
+            return questions;
+        }
+        JSONArray questionsJSON = readArray(reader, QUESTION_FILE_NAME);
+        int skipped = 0;
+        {
             for (int i = 0; i < questionsJSON.size(); i++) {
+                try {
                 JSONObject questionJSON = (JSONObject) questionsJSON.get(i);
 
                 String questionId = (String) questionJSON.get(QUESTION_ID);
@@ -306,30 +337,18 @@ public class DataLoader extends DataConstants {
                 }
 
                 questions.add(q);
-            }
-
-            // Rehydrate each Contributor's createdQuestions list so "My Questions" shows
-            // the questions they authored after a restart.
-            for (Question q : questions) {
-                if (q.getAuthor() instanceof Contributor authorContrib) {
-                    ArrayList<String> created = authorContrib.getCreatedQuestions();
-                    if (created == null) {
-                        created = new ArrayList<>();
-                        authorContrib.setCreatedQuestions(created);
-                    }
-                    if (!created.contains(q.getQuestionId())) {
-                        created.add(q.getQuestionId());
-                    }
+                } catch (RuntimeException e) {
+                    skipped++;
+                    System.err.println("Skipping unreadable question record #" + i + ": " + e);
                 }
             }
 
-            return questions;
+            if (skipped > 0) {
+                java.nio.file.Path backup = Database.backupDataFile(QUESTION_FILE_NAME, QUESTION_FILE_NAME_CLASSPATH);
+                System.err.println("Skipped " + skipped + " question record(s); original saved at " + backup);
             }
 
-        } catch (Exception e) {
-            e.printStackTrace();
         }
-
         return questions;
     }
 
