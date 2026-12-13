@@ -41,7 +41,7 @@ public class Player extends User {
 
     public Player(String username, String password, String email, LocalDate dateOfBirth) {
         super(UUID.randomUUID().toString(), username,
-                String.valueOf(password.hashCode()), // TODO: Replace with BCrypt hashing
+                PasswordHasher.hash(password),
                 email, dateOfBirth, AccountStatus.ACTIVE, LocalDate.now(),
                 0, 0, null, 0, 0, null,
                 new HashMap<>(), new ArrayList<>(), new ArrayList<>());

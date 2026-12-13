@@ -101,8 +101,7 @@ public abstract class User {
     }
 
     public boolean verifyPassword(String password) {
-        // TODO: Replace with BCrypt hashing
-        return Objects.equals(passwordHash, String.valueOf(password.hashCode()));
+        return PasswordHasher.verify(password, passwordHash);
     }
 
     public boolean deleteAccount() {
