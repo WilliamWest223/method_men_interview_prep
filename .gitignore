@@ -12,3 +12,14 @@ target/
 
 # OS files
 .DS_Store
+
+# Runtime uploads (user-supplied files must never be committed)
+uploads/*
+!uploads/
+!uploads/**/
+!uploads/**/.gitkeep
+
+# Archives and temp data
+*.zip
+json/*.tmp
+json/*.bak
