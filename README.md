@@ -1,6 +1,25 @@
 # Interview Prep MM
 
-Interview Prep MM is a Java application designed to help users practice interview-style and course-related questions in an organized system. Users can browse questions, submit solutions, comment on posts, vote on content, bookmark questions, and track progress over time. The project uses object-oriented design patterns and JSON-based data persistence to manage users and questions.
+Interview Prep MM (a JavaFX desktop app built with Maven, storing data as JSON files) is a Java application designed to help users practice interview-style and course-related questions in an organized system. Users can browse questions, submit solutions, comment on posts, vote on content, bookmark questions, and track progress over time. The project uses object-oriented design patterns and JSON-based data persistence to manage users and questions.
+
+## Build, Run and Test
+
+Requirements: JDK 21 or newer and Apache Maven 3.9+. Run every command from the repository root, because the app reads and writes `json/users.json` and `json/questions.json` relative to the working directory.
+
+```bash
+mvn compile          # build
+mvn javafx:run       # launch the JavaFX app (main class com.interview_prep_mm.App)
+mvn test             # run the JUnit test suite (use `mvn -o test` to work offline)
+```
+
+Notes:
+
+- Tests read and write copies of the data under `target/test-classes/json/`; they do not touch `json/`.
+- Passwords are stored as salted PBKDF2 hashes (`pbkdf2$iterations$salt$hash`). Older accounts with the previous unsalted hash are upgraded the first time they log in.
+- Demo accounts used by the console demos (`Driver`, `ScenarioDriver`): `codewarrior67` / `warrior123`, `SallySparrow` / `SallyPass1!`, `JimmyBauer` / `JimmyB123!`. These are for local demos only.
+- Resetting a password requires the account's current password (or an admin signed in).
+- Files uploaded through the app are saved under `uploads/` and are git-ignored. Do not commit them.
+- If `json/users.json` or `json/questions.json` cannot be parsed, the app refuses to load instead of overwriting it. Records that cannot be read are skipped and the original file is first copied to `<file>.skipped-<timestamp>.bak`.
 
 ## Implementation Presentation Video
 https://youtu.be/7nblbT_5eB0 
