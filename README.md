@@ -1,6 +1,6 @@
 # Interview Prep MM
 
-Interview Prep MM is a Java application designed to help users practice interview-style and course-related questions in an organized system. Users can browse questions, submit solutions, comment on posts, vote on content, bookmark questions, and track progress over time. The project uses object-oriented design patterns and JSON-based data persistence to manage users and questions.
+Interview Prep MM is a Java app for practicing interview-style and course-related questions. Users can browse questions, submit solutions, comment on posts, vote, bookmark questions, and track their progress over time. Under the hood it uses object-oriented design patterns, and users and questions are saved to JSON files.
 
 ## Implementation Presentation Video
 https://youtu.be/7nblbT_5eB0 
@@ -21,7 +21,7 @@ https://youtu.be/Gs1KkqioMas
 
 ## Project Purpose
 
-The purpose of this project is to provide a structured interview preparation platform where users can:
+We wanted one place to prep for interviews, where users can:
 
 - create and solve practice questions
 - submit and review solutions
@@ -29,7 +29,7 @@ The purpose of this project is to provide a structured interview preparation pla
 - vote on questions, solutions, and comments
 - track activity streaks and progress goals
 
-This project was developed as part of a software engineering course and demonstrates object-oriented analysis, design, persistence, and testing.
+We built it for a software engineering course, and it covers object-oriented analysis, design, persistence, and testing.
 
 ## Features
 
@@ -72,12 +72,12 @@ This project was developed as part of a software engineering course and demonstr
 
 ## Design Overview
 
-The project uses a layered object-oriented design centered around the `Facade` class.
+The design is layered and object-oriented, and it's built around the `Facade` class.
 
 ### Main Classes
 
 - `Facade`  
-  Provides a simplified interface for interacting with the system. Handles login, registration, searching, submitting solutions, voting, bookmarking, question management, and admin actions.
+  The one simple entry point into the system. Handles login, registration, searching, submitting solutions, voting, bookmarking, question management, and admin actions.
 
 - `User`  
   Abstract parent class for all users. Stores account information, streak data, progress, attempted questions, bookmarks, and submitted solutions.
@@ -114,7 +114,7 @@ The project uses a layered object-oriented design centered around the `Facade` c
 
 ## UML and Design Patterns
 
-This project includes an updated UML diagram based on the final implementation.
+The repo includes an updated UML diagram that matches the final implementation.
 
 Patterns used include:
 
