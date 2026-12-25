@@ -167,8 +167,8 @@
   {
     "userId": "18180af5-079e-4f45-87cb-d325f5cc9afb",
     "username": "haydengregoire",
-    "passwordHash": "pbkdf2$210000$RP3jH8mi1eR7QU4U1HaOxw==$aKj/qM+bB3O5Cg9MuFPAlvts5YpE1T6x3t3mpdMf0Eo=",
-    "email": "haydengregoire@example.com",
+    "passwordHash": "pbkdf2$210000$ml/qEbZVXs5BUcLJp+Y99w==$GXsys2je5rBCMyhmmLU04fCqVCJhAIr5dpWbwnJlqX8=",
+    "email": "hayden@demo.com",
     "dateOfBirth": "2000-01-01",
     "status": "ACTIVE",
     "createdAt": "2026-04-15",
@@ -209,8 +209,8 @@
   {
     "userId": "c3ff6740-99be-4c7d-ab46-b44b2fc2c682",
     "username": "DawsonPrewett",
-    "passwordHash": "pbkdf2$210000$83p76lsClNn9kuM6VcEZOA==$SA0PZz/52IVVjhlF1WvAUdIkdx9l7Z39/zkSxWgA1U8=",
-    "email": "dawsonprewett@example.com",
+    "passwordHash": "pbkdf2$210000$ml/qEbZVXs5BUcLJp+Y99w==$GXsys2je5rBCMyhmmLU04fCqVCJhAIr5dpWbwnJlqX8=",
+    "email": "dawson@demo.com",
     "dateOfBirth": "2000-01-01",
     "status": "ACTIVE",
     "createdAt": "2026-04-21",
@@ -271,8 +271,8 @@
   {
     "userId": "70c77e86-386b-4c3b-827f-47b9d0d74f0f",
     "username": "toonpz63",
-    "passwordHash": "pbkdf2$210000$/CM7LquOywUbRJxFWMky7w==$XXR/63fuZOqa2SK837MbK2EyeXeGDkx203+p+p9vsGI=",
-    "email": "toonpz63@example.com",
+    "passwordHash": "pbkdf2$210000$ml/qEbZVXs5BUcLJp+Y99w==$GXsys2je5rBCMyhmmLU04fCqVCJhAIr5dpWbwnJlqX8=",
+    "email": "toon@demo.com",
     "dateOfBirth": "2000-01-01",
     "status": "ACTIVE",
     "createdAt": "2026-04-26",
