@@ -272,7 +272,6 @@ public class ScenarioDriver {
         User jimmyLogin = facade.login("JimmyBauer", "JimmyB123!");
         if (jimmyLogin == null) {
             System.out.println("FAIL: Login as JimmyBauer failed.");
-            System.out.println("Note: Verify passwordHash '6752919' matches String.valueOf(\"JimmyB123!\".hashCode())");
             return;
         }
         User jimmy = jimmyLogin;

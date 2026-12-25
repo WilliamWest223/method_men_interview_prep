@@ -5,8 +5,8 @@ package com.model;
  * +--------------------------------+-------------------------------------------------------------------------+
  * | Test                           | Reasoning                                                               |
  * +--------------------------------+-------------------------------------------------------------------------+
- * | usersTmp                       | saveUsers writes temp file, returns true, content contains username     |
- * | qsTmp                          | saveQuestions writes temp file, returns true, content contains title    |
+ * | usersTmp                       | saveUsers writes main file atomically, no stray .tmp, has username      |
+ * | qsTmp                          | saveQuestions writes main file atomically, no stray .tmp, has title     |
  * | nullDob                        | null dateOfBirth -> save still succeeds (robustness)                    |
  * | nullUser                       | null User in list -> must not NPE (robustness)                          |
  * | nullQ                          | null Question in list -> must not NPE (robustness)                      |
@@ -24,6 +24,7 @@ import java.util.List;
 import java.util.Map;
 
 import org.junit.jupiter.api.AfterEach;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -73,10 +74,12 @@ public class DataWriterTest extends DataConstants {
 
         boolean success = DataWriter.saveUsers(users);
 
-        Path usersTempPath = resolvePath(USER_TEMP_FILE_NAME, USER_FILE_NAME_CLASSPATH);
-        String content = Files.readString(usersTempPath, StandardCharsets.UTF_8);
+        // Writes are atomic: data is staged in "<file>.tmp" and moved over the real file.
+        Path usersPath = resolvePath(USER_FILE_NAME, USER_FILE_NAME_CLASSPATH);
+        String content = Files.readString(usersPath, StandardCharsets.UTF_8);
         assertTrue(success);
         assertTrue(content.contains("writerUser"));
+        assertFalse(Files.exists(usersPath.resolveSibling(usersPath.getFileName() + ".tmp")));
     }
 
     @Test
@@ -86,10 +89,11 @@ public class DataWriterTest extends DataConstants {
 
         boolean success = DataWriter.saveQuestions(questions);
 
-        Path questionsTempPath = resolvePath(QUESTION_TEMP_FILE_NAME, QUESTION_FILE_NAME_CLASSPATH);
-        String content = Files.readString(questionsTempPath, StandardCharsets.UTF_8);
+        Path questionsPath = resolvePath(QUESTION_FILE_NAME, QUESTION_FILE_NAME_CLASSPATH);
+        String content = Files.readString(questionsPath, StandardCharsets.UTF_8);
         assertTrue(success);
         assertTrue(content.contains("Binary Search"));
+        assertFalse(Files.exists(questionsPath.resolveSibling(questionsPath.getFileName() + ".tmp")));
     }
 
     @Test

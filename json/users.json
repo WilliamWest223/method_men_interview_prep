@@ -2,7 +2,7 @@
   {
     "userId": "00000000-0000-0000-0000-000000000000",
     "username": "codewarrior67",
-    "passwordHash": "1180409264",
+    "passwordHash": "pbkdf2$210000$40AFyeVgswa2Is6l+CE1iA==$fHGQ4aQNlRP3W8v964+MQgpgpelxIfeG7/3jj0AOpwM=",
     "email": "johndoe@email.sc.edu",
     "dateOfBirth": "2004-05-15",
     "status": "ACTIVE",
@@ -39,7 +39,7 @@
   {
     "userId": "00000000-0000-0000-0000-000000000001",
     "username": "ILOVECOMPSCI",
-    "passwordHash": "-343029944",
+    "passwordHash": "pbkdf2$210000$e4xbayMPZKWJQJxiTKA0cw==$9k1aLh3zS9ZAZSF3T8U5F8ObuERiTONtanP5sgmh7pQ=",
     "email": "janedoe@email.sc.edu",
     "dateOfBirth": "2005-05-15",
     "status": "ACTIVE",
@@ -76,7 +76,7 @@
   {
     "userId": "00000000-0000-0000-0000-000000000003",
     "username": "SullivanSparrow",
-    "passwordHash": "-720388180",
+    "passwordHash": "pbkdf2$210000$OCFodT2dUVccXHQWexy8Mg==$OliEeJkWGKPMlbJ342s58Slm7ABuGck+cg3LuRrfMOc=",
     "email": "sullivan@email.sc.edu",
     "dateOfBirth": "2003-06-15",
     "status": "ACTIVE",
@@ -96,7 +96,7 @@
   {
     "userId": "00000000-0000-0000-0000-000000000004",
     "username": "JimmyBauer",
-    "passwordHash": "6752919",
+    "passwordHash": "pbkdf2$210000$boEfTC7o2dv83sDPTiy6CA==$jebF4eBq9JXyebju6QYuZlb9jRlvMfgo0JaMkiPLDVE=",
     "email": "jimmy@email.sc.edu",
     "dateOfBirth": "2004-03-22",
     "status": "ACTIVE",
@@ -120,7 +120,7 @@
   {
     "userId": "09721270-b19f-462a-9975-24bca5710843",
     "username": "SallySparrow",
-    "passwordHash": "-994432116",
+    "passwordHash": "pbkdf2$210000$yaNHHks6DLXDfeseIWlzeg==$x8kPtwwxnTaBPKfBnlP1066jeywu/kw7E4RLVNt68xI=",
     "email": "sally@email.sc.edu",
     "dateOfBirth": "2003-08-20",
     "status": "ACTIVE",
@@ -167,7 +167,7 @@
   {
     "userId": "18180af5-079e-4f45-87cb-d325f5cc9afb",
     "username": "haydengregoire",
-    "passwordHash": "1216985755",
+    "passwordHash": "pbkdf2$210000$ml/qEbZVXs5BUcLJp+Y99w==$GXsys2je5rBCMyhmmLU04fCqVCJhAIr5dpWbwnJlqX8=",
     "email": "hayden@demo.com",
     "dateOfBirth": "2000-01-01",
     "status": "ACTIVE",
@@ -187,7 +187,7 @@
   {
     "userId": "10000000-0000-0000-0000-000000000000",
     "username": "player",
-    "passwordHash": "1216985755",
+    "passwordHash": "pbkdf2$210000$ml/qEbZVXs5BUcLJp+Y99w==$GXsys2je5rBCMyhmmLU04fCqVCJhAIr5dpWbwnJlqX8=",
     "email": "player@demo.com",
     "dateOfBirth": "2000-01-01",
     "status": "SUSPENDED",
@@ -209,7 +209,7 @@
   {
     "userId": "c3ff6740-99be-4c7d-ab46-b44b2fc2c682",
     "username": "DawsonPrewett",
-    "passwordHash": "1216985755",
+    "passwordHash": "pbkdf2$210000$ml/qEbZVXs5BUcLJp+Y99w==$GXsys2je5rBCMyhmmLU04fCqVCJhAIr5dpWbwnJlqX8=",
     "email": "dawson@demo.com",
     "dateOfBirth": "2000-01-01",
     "status": "ACTIVE",
@@ -229,7 +229,7 @@
   {
     "userId": "20000000-0000-0000-0000-000000000000",
     "username": "contributor",
-    "passwordHash": "1216985755",
+    "passwordHash": "pbkdf2$210000$ml/qEbZVXs5BUcLJp+Y99w==$GXsys2je5rBCMyhmmLU04fCqVCJhAIr5dpWbwnJlqX8=",
     "email": "contributor@demo.com",
     "dateOfBirth": "2000-01-01",
     "status": "ACTIVE",
@@ -249,7 +249,7 @@
   {
     "userId": "30000000-0000-0000-0000-000000000000",
     "username": "admin",
-    "passwordHash": "1216985755",
+    "passwordHash": "pbkdf2$210000$ml/qEbZVXs5BUcLJp+Y99w==$GXsys2je5rBCMyhmmLU04fCqVCJhAIr5dpWbwnJlqX8=",
     "email": "admin@demo.com",
     "dateOfBirth": "2000-01-01",
     "status": "ACTIVE",
@@ -271,7 +271,7 @@
   {
     "userId": "70c77e86-386b-4c3b-827f-47b9d0d74f0f",
     "username": "toonpz63",
-    "passwordHash": "1216985755",
+    "passwordHash": "pbkdf2$210000$ml/qEbZVXs5BUcLJp+Y99w==$GXsys2je5rBCMyhmmLU04fCqVCJhAIr5dpWbwnJlqX8=",
     "email": "toon@demo.com",
     "dateOfBirth": "2000-01-01",
     "status": "ACTIVE",
@@ -346,7 +346,7 @@
   {
     "userId": "5abc61b0-87e6-4f65-8ab3-6183e17f9930",
     "username": "jordan",
-    "passwordHash": "1216985755",
+    "passwordHash": "pbkdf2$210000$ml/qEbZVXs5BUcLJp+Y99w==$GXsys2je5rBCMyhmmLU04fCqVCJhAIr5dpWbwnJlqX8=",
     "email": "jordan@demo.com",
     "dateOfBirth": "2000-01-01",
     "status": "ACTIVE",

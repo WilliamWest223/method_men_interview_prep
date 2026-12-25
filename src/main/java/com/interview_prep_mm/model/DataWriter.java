@@ -1,12 +1,15 @@
 package com.interview_prep_mm.model;
 
-import java.io.FileWriter;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.AtomicMoveNotSupportedException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 
 /**
@@ -16,7 +19,8 @@ import com.google.gson.GsonBuilder;
  * {@link Question}, {@link Solution}, and {@link Comment} into JSON-ready map
  * structures and saves them to the file names defined in {@link DataConstants}.
  *
- * Save methods write directly to the main data files.
+ * Save methods write atomically: a temp file in the same directory is moved over
+ * the main data file.
  *
  * @author Hayden Gregoire
  */
@@ -33,6 +37,9 @@ public class DataWriter extends DataConstants {
         ArrayList<Map<String, Object>> usersJSON = new ArrayList<>();
 
         for (User user : users) {
+            if (user == null) {
+                continue;
+            }
             usersJSON.add(getUserJSON(user));
         }
 
@@ -50,6 +57,9 @@ public class DataWriter extends DataConstants {
         ArrayList<Map<String, Object>> questionsJSON = new ArrayList<>();
 
         for (Question question : questions) {
+            if (question == null) {
+                continue;
+            }
             questionsJSON.add(getQuestionJSON(question));
         }
 
@@ -72,15 +82,15 @@ public class DataWriter extends DataConstants {
         userJSON.put(USER_USERNAME, user.getUsername());
         userJSON.put(USER_PASSWORD_HASH, user.getPasswordHash());
         userJSON.put(USER_EMAIL, user.getEmail());
-        userJSON.put(USER_DATE_OF_BIRTH, user.getDateOfBirth().toString());
+        userJSON.put(USER_DATE_OF_BIRTH, iso(user.getDateOfBirth()));
         userJSON.put(USER_STATUS, user.getAccountStatus().toString());
-        userJSON.put(USER_CREATED_AT, user.getCreatedAt().toString());
+        userJSON.put(USER_CREATED_AT, iso(user.getCreatedAt()));
         userJSON.put(USER_CURRENT_STREAK, user.getCurrentStreak());
         userJSON.put(USER_LONGEST_STREAK, user.getLongestStreak());
-        userJSON.put(USER_LAST_ACTIVITY_DATE, user.getLastActivityDate().toString());
+        userJSON.put(USER_LAST_ACTIVITY_DATE, iso(user.getLastActivityDate()));
         userJSON.put(USER_QUESTIONS_PER_DAY, user.getQuestionsPerDay());
         userJSON.put(USER_CURRENT_PROGRESS, user.getCurrentProgress());
-        userJSON.put(USER_GOAL_DATE, user.getGoalDate().toString());
+        userJSON.put(USER_GOAL_DATE, iso(user.getGoalDate()));
         userJSON.put(USER_IS_ADMIN, user.isAdmin());
 
         if (user.isAdmin()) {
@@ -133,7 +143,7 @@ public class DataWriter extends DataConstants {
         solutionJSON.put(SOLUTION_CONTENT, solution.getContent());
         solutionJSON.put(SOLUTION_CODE_FILE, solution.getCodeFile());
         solutionJSON.put(SOLUTION_IMAGE_PATH, solution.getImagePath());
-        solutionJSON.put(SOLUTION_SUBMITTED_AT, solution.getSubmittedAt().toString());
+        solutionJSON.put(SOLUTION_SUBMITTED_AT, iso(solution.getSubmittedAt()));
         solutionJSON.put(SOLUTION_TIME_SPENT, solution.getTimeSpent());
         solutionJSON.put(SOLUTION_UPVOTES, solution.getUpvotes());
         solutionJSON.put(SOLUTION_DOWNVOTES, solution.getDownvotes());
@@ -204,7 +214,7 @@ public class DataWriter extends DataConstants {
         }
         questionJSON.put(QUESTION_TOPICS, topicsJSON);
 
-        questionJSON.put(QUESTION_CREATED_AT, question.getCreatedAt().toString());
+        questionJSON.put(QUESTION_CREATED_AT, iso(question.getCreatedAt()));
         questionJSON.put(QUESTION_UPVOTES, question.getUpvotes());
         questionJSON.put(QUESTION_DOWNVOTES, question.getDownvotes());
         questionJSON.put(QUESTION_IS_DAILY, question.isDailyQuestion());
@@ -292,7 +302,7 @@ public class DataWriter extends DataConstants {
         commentJSON.put(COMMENT_CONTENT, comment.getContent());
         commentJSON.put(COMMENT_UPVOTES, comment.getUpvotes());
         commentJSON.put(COMMENT_DOWNVOTES, comment.getDownvotes());
-        commentJSON.put(COMMENT_CREATED_AT, comment.getCreatedAt().toString());
+        commentJSON.put(COMMENT_CREATED_AT, iso(comment.getCreatedAt()));
 
         // Author
         Map<String, Object> authorJSON = new LinkedHashMap<>();
@@ -325,17 +335,32 @@ public class DataWriter extends DataConstants {
      * @return {@code true} if the file was written successfully; {@code false}
      * otherwise
      */
+    private static String iso(java.time.LocalDate date) {
+        return date == null ? null : date.toString();
+    }
+
     private static boolean writeToFile(String fileName, ArrayList<Map<String, Object>> data, String classpathAnchor) {
-        String path = Database.resolveWritePath(fileName, classpathAnchor);
-        try (FileWriter file = new FileWriter(path)) {
-            Gson gson = new GsonBuilder()
-                    .setPrettyPrinting()
-                    .create();
-            file.write(gson.toJson(data));
-            file.flush();
+        Path target = Path.of(Database.resolveWritePath(fileName, classpathAnchor)).toAbsolutePath();
+        Path temp = target.resolveSibling(target.getFileName() + ".tmp");
+        try {
+            // Serialize fully before touching the disk, then write a temp file in the same
+            // directory and move it over the real one, so a crash never leaves a half-written file.
+            String json = new GsonBuilder().setPrettyPrinting().create().toJson(data);
+            Files.createDirectories(target.getParent());
+            Files.writeString(temp, json, StandardCharsets.UTF_8);
+            try {
+                Files.move(temp, target, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
+            } catch (AtomicMoveNotSupportedException e) {
+                Files.move(temp, target, StandardCopyOption.REPLACE_EXISTING);
+            }
             return true;
         } catch (IOException e) {
             e.printStackTrace();
+            try {
+                Files.deleteIfExists(temp);
+            } catch (IOException ignored) {
+                // best effort cleanup
+            }
             return false;
         }
     }

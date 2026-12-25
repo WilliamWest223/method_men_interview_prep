@@ -2,9 +2,9 @@ package com.model;
 
 import com.interview_prep_mm.model.*;
 
-import static org.junit.Assert.*;
-import org.junit.Before;
-import org.junit.Test;
+import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -53,7 +53,7 @@ public class UserListTest {
     private Player alice;
     private Player bob;
 
-    @Before
+    @BeforeEach
     public void setUp() {
         TestHelper.resetAllSingletons();
         userList = UserList.getInstance();

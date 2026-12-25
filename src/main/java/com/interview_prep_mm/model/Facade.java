@@ -62,10 +62,47 @@ public class Facade {
             if (!user.isAdmin() && user.getAccountStatus() != AccountStatus.ACTIVE) {
                 return null;
             }
+            if (PasswordHasher.needsUpgrade(user.getPasswordHash())) {
+                // Legacy (unsalted hashCode) or weak hash: upgrade now that we know the password.
+                user.setPasswordHash(PasswordHasher.hash(password));
+                saveAll();
+            }
             currentUser = user;
             return user;
         }
         return null;
+    }
+
+    /**
+     * Resets a user's password. Allowed only when the caller proves they own the
+     * account by supplying its current password, or when the signed-in user is an admin.
+     *
+     * @param targetUsername account whose password changes
+     * @param currentPassword the target account's current password (may be null for an admin actor)
+     * @param newPassword the new password
+     * @return true if the password was changed
+     */
+    public boolean resetPassword(String targetUsername, String currentPassword, String newPassword) {
+        if (userList == null || targetUsername == null || targetUsername.isBlank()
+                || newPassword == null || newPassword.isEmpty()) {
+            return false;
+        }
+        User target = userList.findUserByUsername(targetUsername.trim());
+        if (target == null) {
+            return false;
+        }
+        boolean actorIsAdmin = currentUser != null && currentUser.isAdmin();
+        boolean actorIsTarget = currentUser != null && currentUser.getUserId() != null
+                && currentUser.getUserId().equals(target.getUserId());
+        boolean provesOwnership = currentPassword != null && target.verifyPassword(currentPassword);
+        // The target's current password is always sufficient; otherwise only an admin may reset others.
+        // A signed-in non-admin acting on their own account must still supply their current password.
+        if (!(provesOwnership || (actorIsAdmin && !actorIsTarget))) {
+            return false;
+        }
+        target.setPasswordHash(PasswordHasher.hash(newPassword));
+        saveAll();
+        return true;
     }
 
     public void logout() {
@@ -394,7 +431,7 @@ public class Facade {
         if (ul.findUserByEmail(email) != null) return null;
 
         Contributor newUser = new Contributor(
-                UUID.randomUUID().toString(), username, String.valueOf(password.hashCode()), email,
+                UUID.randomUUID().toString(), username, PasswordHasher.hash(password), email,
                 dateOfBirth, AccountStatus.ACTIVE, LocalDate.now(),
                 0, 0, LocalDate.now(), 1, 0, LocalDate.now().plusYears(1),
                 new HashMap<>(), new ArrayList<>(), new ArrayList<>(), new ArrayList<>(),
@@ -533,7 +570,7 @@ public class Facade {
             return null;
         }
 
-        User newUser = new Player(UUID.randomUUID().toString(), username, String.valueOf(passwordHash.hashCode()), email,
+        User newUser = new Player(UUID.randomUUID().toString(), username, PasswordHasher.hash(passwordHash), email,
                 dateOfBirth, AccountStatus.ACTIVE, LocalDate.now(),
                 0, 0, LocalDate.now(), 1, 0, LocalDate.now().plusYears(1),
                 false, new ArrayList<Solution>());

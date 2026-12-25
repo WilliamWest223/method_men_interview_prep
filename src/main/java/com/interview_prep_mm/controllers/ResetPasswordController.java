@@ -4,8 +4,6 @@ import java.io.IOException;
 
 import com.interview_prep_mm.App;
 import com.interview_prep_mm.model.Facade;
-import com.interview_prep_mm.model.User;
-import com.interview_prep_mm.model.UserList;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
@@ -18,6 +16,9 @@ public class ResetPasswordController {
 
     @FXML
     private TextField usernameField;
+
+    @FXML
+    private PasswordField currentPasswordField;
 
     @FXML
     private PasswordField newPasswordField;
@@ -45,10 +46,17 @@ public class ResetPasswordController {
     @FXML
     private void handleSendResetLink() {
         String username = usernameField != null ? usernameField.getText() : null;
+        String currentPassword = currentPasswordField != null ? currentPasswordField.getText() : null;
         String newPassword = newPasswordField != null ? newPasswordField.getText() : null;
 
         if (username == null || username.trim().isEmpty()) {
             setFeedback("Please enter a username.");
+            return;
+        }
+        boolean adminActor = Facade.getInstance().getCurrentUser() != null
+                && Facade.getInstance().getCurrentUser().isAdmin();
+        if (!adminActor && (currentPassword == null || currentPassword.isEmpty())) {
+            setFeedback("Please enter your current password.");
             return;
         }
         if (newPassword == null || newPassword.isEmpty()) {
@@ -56,14 +64,11 @@ public class ResetPasswordController {
             return;
         }
 
-        User user = UserList.getInstance().findUserByUsername(username.trim());
-        if (user == null) {
-            setFeedback("No account found for that username.");
+        // Same message for unknown user and wrong password: do not reveal which usernames exist.
+        if (!Facade.getInstance().resetPassword(username.trim(), currentPassword, newPassword)) {
+            setFeedback("Could not reset password. Check the username and current password.");
             return;
         }
-
-        user.setPasswordHash(String.valueOf(newPassword.hashCode()));
-        Facade.getInstance().saveAll();
         setFeedback("Password reset successful. You may now sign in.");
     }
 

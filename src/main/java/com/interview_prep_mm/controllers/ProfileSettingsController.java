@@ -5,6 +5,7 @@ import java.io.IOException;
 import com.interview_prep_mm.App;
 import com.interview_prep_mm.model.Contributor;
 import com.interview_prep_mm.model.Facade;
+import com.interview_prep_mm.model.PasswordHasher;
 import com.interview_prep_mm.model.Player;
 import com.interview_prep_mm.model.Question;
 import com.interview_prep_mm.model.User;
@@ -259,12 +260,13 @@ public class ProfileSettingsController {
             setFeedback("To change password, fill both current and new password, or leave both empty.");
             return;
         }
+        String newPasswordHash = null;
         if (cur && neu) {
             if (!currentUser.verifyPassword(pwdCurrent)) {
                 setFeedback("Current password is incorrect.");
                 return;
             }
-            currentUser.setPasswordHash(String.valueOf(pwdNew.hashCode()));
+            newPasswordHash = PasswordHasher.hash(pwdNew);
         }
 
         String goalText = dailyGoalField != null ? dailyGoalField.getText().trim() : "";
@@ -280,6 +282,9 @@ public class ProfileSettingsController {
             return;
         }
 
+        if (newPasswordHash != null) {
+            currentUser.setPasswordHash(newPasswordHash);
+        }
         currentUser.setUsername(newUsername);
         currentUser.setEmail(newEmail);
         Facade.getInstance().saveAll();
